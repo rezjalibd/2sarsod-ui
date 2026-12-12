@@ -75,7 +75,7 @@ export function head(title, desc='', extraCss='') {
 <title>${title} | دوسر سود</title>
 <meta name="description" content="${desc || 'دوسر سود: بازار آنلاین کالای خانه و جهیزیه، از چند فروشنده، با امکان خرید اقساطی.'}">
 <link rel="icon" href="${R}assets/logo/2sarsoud-logo.svg">
-<link rel="stylesheet" href="${R}assets/css/main.css">${extraCss}
+<link rel="stylesheet" href="${R}assets/css/main.css?v=3">${extraCss}
 </head>`;
 }
 
@@ -496,7 +496,7 @@ export function panelShell({ title, kind, active, body, desc='' }) {
       : `<a href="${url(it[0])}" class="${it[0]===active?'on':''}">${icon(it[2])}${it[1]}${it[3]?`<span class="n">${it[3]}</span>`:''}</a>`).join('')}
     </nav>
   </aside>`;
-  const html = head(title, desc, `\n<link rel="stylesheet" href="${R}assets/css/panel.css">`) + `<body>
+  const html = head(title, desc, `\n<link rel="stylesheet" href="${R}assets/css/panel.css?v=3">`) + `<body>
 <div class="panel">
   ${side}
   <div class="panel__main">
