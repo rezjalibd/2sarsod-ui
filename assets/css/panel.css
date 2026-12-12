@@ -4,7 +4,7 @@
 .panel__side::-webkit-scrollbar{display:none}
 .panel__brand{display:flex;align-items:center;gap:11px;padding:4px 10px 20px;border-bottom:1px solid var(--line-d);margin-bottom:16px}
 .panel__brand img{width:74px}
-.panel__brand div strong{font-family:Peyda;color:#fff;display:block;font-size:15.5px}
+.panel__brand div strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:#fff;display:block;font-size:15.5px}
 .panel__brand div span{font-size:11.5px;color:#AFC0D6}
 .panel__group{font-size:11.5px;color:#7E93B0;font-weight:700;padding:16px 12px 7px}
 .panel__side nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;font-size:14px;color:#C9D6E8;min-height:42px}
@@ -22,7 +22,7 @@
 .panel__body{padding:30px 32px 64px}
 .panel__user{display:flex;align-items:center;gap:10px}
 .panel__user .avatar{width:40px;height:40px;font-size:16px;border-radius:11px}
-.panel__user strong{font-family:Peyda;color:var(--navy);font-size:14px;display:block;line-height:1.5}
+.panel__user strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);font-size:14px;display:block;line-height:1.5}
 .panel__user span{font-size:11.5px;color:var(--muted)}
 .burger{display:none}
 
@@ -33,11 +33,11 @@
 .chart .col.hot .bar-v i{background:var(--orange)}
 .chart span{font-size:11.5px;color:var(--muted)}
 .donut{width:168px;height:168px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:conic-gradient(var(--navy) 0 46%,var(--steel) 46% 74%,var(--orange) 74% 88%,#D8DEE6 88% 100%)}
-.donut i{width:112px;height:112px;background:#fff;border-radius:50%;display:grid;place-items:center;font-style:normal;text-align:center;font-family:Peyda;color:var(--navy);font-weight:700;line-height:1.5;padding:8px}
+.donut i{width:112px;height:112px;background:#fff;border-radius:50%;display:grid;place-items:center;font-style:normal;text-align:center;font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);font-weight:700;line-height:1.5;padding:8px}
 .legend{display:grid;gap:8px;font-size:13.5px;margin-top:18px}
 .legend li{display:flex;gap:9px;align-items:center}
 .legend .sw{width:13px;height:13px;border-radius:4px;flex:none}
-.legend b{margin-right:auto;font-family:Peyda;color:var(--navy)}
+.legend b{margin-right:auto;font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy)}
 .progress{height:8px;background:var(--tint);border-radius:5px;overflow:hidden}
 .progress i{display:block;height:100%;background:var(--navy);border-radius:5px}
 .progress i.orange{background:var(--orange)}
@@ -51,7 +51,7 @@
 .seg a.on{background:#fff;color:var(--navy);font-weight:700;box-shadow:var(--shadow-s)}
 .upload{border:2px dashed #C9D0D9;border-radius:var(--r-m);padding:38px 24px;text-align:center;background:#FBFAF8;cursor:pointer}
 .upload:hover{border-color:var(--steel)}
-.upload strong{font-family:Peyda;color:var(--navy);display:block;font-size:16px;margin-bottom:6px}
+.upload strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);display:block;font-size:16px;margin-bottom:6px}
 .upload p{color:var(--muted);font-size:13.5px}
 .tree{font-size:14.5px}
 .tree li{padding:9px 0;border-bottom:1px solid var(--line)}
@@ -63,7 +63,7 @@
 .chat-list{border-left:1px solid var(--line);overflow-y:auto}
 .chat-list a{display:flex;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);align-items:flex-start}
 .chat-list a:hover,.chat-list a.on{background:var(--canvas)}
-.chat-list strong{font-family:Peyda;color:var(--navy);font-size:14px;display:block}
+.chat-list strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);font-size:14px;display:block}
 .chat-list p{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
 .chat-pane{display:flex;flex-direction:column}
 .chat-pane__body{flex:1;padding:22px;display:grid;gap:12px;align-content:start;background:var(--canvas);overflow-y:auto}

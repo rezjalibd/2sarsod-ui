@@ -17,7 +17,7 @@
   /* scrim + drawer + modal */
   const scrim = $('[data-scrim]');
   function closeAll() {
-    $$('.drawer.on,.modal.on').forEach(el => { el.classList.remove('on'); el.setAttribute('aria-hidden', 'true'); });
+    $$('.drawer.on,.modal.on,.mdrawer.on').forEach(el => { el.classList.remove('on'); el.setAttribute('aria-hidden', 'true'); });
     const f = $('#filters'); if (f) f.classList.remove('on');
     const ps = $('#panel-side'); if (ps) ps.classList.remove('on');
     if (scrim) scrim.classList.remove('on');
@@ -32,6 +32,16 @@
   if (scrim) scrim.addEventListener('click', closeAll);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
   $$('[data-close]').forEach(b => b.addEventListener('click', closeAll));
+  $$('[data-open-menu]').forEach(b => b.addEventListener('click', () => {
+    const d = $('#mobile-menu'); if (d) { openEl(d); b.setAttribute('aria-expanded', 'true'); }
+  }));
+  /* mobile category accordion */
+  $$('[data-mcat]').forEach(b => b.addEventListener('click', () => {
+    const item = b.closest('.mcat');
+    const was = item.classList.contains('open');
+    $$('.mcat.open').forEach(i => { i.classList.remove('open'); $('[data-mcat]', i).setAttribute('aria-expanded', 'false'); });
+    if (!was) { item.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  }));
   $$('[data-open-cart]').forEach(b => b.addEventListener('click', () => { const d = $('#cart-drawer'); if (d) openEl(d); }));
   $$('[data-open-modal]').forEach(b => b.addEventListener('click', () => { const m = document.getElementById(b.dataset.openModal); if (m) openEl(m); }));
   $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeAll(); }));
@@ -43,6 +53,7 @@
     const show = () => { clearTimeout(timer); mega.classList.add('on'); megaBtn.setAttribute('aria-expanded', 'true'); };
     const hide = () => { timer = setTimeout(() => { mega.classList.remove('on'); megaBtn.setAttribute('aria-expanded', 'false'); }, 180); };
     megaBtn.addEventListener('mouseenter', show); megaBtn.addEventListener('mouseleave', hide);
+    megaBtn.addEventListener('focus', show); megaBtn.addEventListener('blur', hide);
     mega.addEventListener('mouseenter', show); mega.addEventListener('mouseleave', hide);
     megaBtn.addEventListener('click', e => { if (window.innerWidth > 760) { e.preventDefault(); mega.classList.toggle('on'); } });
     $$('[data-mega]').forEach(a => a.addEventListener('mouseenter', () => {
@@ -149,8 +160,11 @@
   $$('.acc__btn').forEach(b => b.addEventListener('click', () => {
     const item = b.closest('.acc__item');
     const was = item.classList.contains('open');
-    $$('.acc__item', b.closest('.acc')).forEach(i => i.classList.remove('open'));
-    if (!was) item.classList.add('open');
+    $$('.acc__item', b.closest('.acc')).forEach(i => {
+      i.classList.remove('open');
+      const btn = $('.acc__btn', i); if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+    if (!was) { item.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
   }));
 
   /* gallery */
