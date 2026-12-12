@@ -218,7 +218,7 @@ function dashboard() {
     `<div class="grid grid--3">${queues.map(([t, n, sub, href, ic]) => `
       <a class="card" href="${url(href)}" style="padding:18px;display:block">
         <div class="row row--between"><span style="color:var(--steel)">${icon(ic)}</span>${badge(fa(n) + ' کار باز', 'warn')}</div>
-        <strong style="font-family:Peyda;color:var(--navy);display:block;margin:12px 0 4px;font-size:15.5px">${t}</strong>
+        <strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);display:block;margin:12px 0 4px;font-size:15.5px">${t}</strong>
         <span class="small muted">${sub}</span></a>`).join('')}</div>`)}
   <div class="grid grid--2" style="align-items:start">
     <div>
@@ -276,7 +276,7 @@ function userDetail() {
     <div>
       ${card('مشخصات خریدار', '', `
         <div class="row mb"><span class="avatar" style="width:60px;height:60px;font-size:24px">س</span>
-          <div><strong style="font-family:Peyda;color:var(--navy);font-size:19px;display:block">سارا محمدی</strong>
+          <div><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);font-size:19px;display:block">سارا محمدی</strong>
           ${statusBadge('فعال')} ${badge('سطح طلایی باشگاه', 'orange')}</div></div>
         ${kv([['شماره‌ی موبایل', '۰۹۱۲ ـــ ۴۸۳۱'], ['ایمیل', 'sara.m@example.com'],
           ['کد ملی', '۰۰۱ ـــ ـــ ۴۵ (پوشیده)'], ['شهر', 'تهران'],
@@ -440,7 +440,7 @@ function sellerDetail() {
     <div>
       ${card('مشخصات و مدارک', '', `
         <div class="row mb"><span class="avatar" style="width:60px;height:60px;font-size:24px">${s.initial}</span>
-          <div><strong style="font-family:Peyda;color:var(--navy);font-size:19px;display:block">${s.name}</strong>
+          <div><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);font-size:19px;display:block">${s.name}</strong>
           ${statusBadge('فعال')} ${badge(s.city)} ${badge('از سال ' + s.since)}</div></div>
         ${kv([['نوع فروشنده', 'حقوقی'], ['دسته‌بندی‌ها', 'کالای خواب، آشپزخانه و ظروف، لوازم خانگی'],
           ['نشانی محل فعالیت', 'تهران، خیابان جمهوری (نشانی کامل پوشیده است)'],
@@ -551,7 +551,7 @@ function products() {
   </div>
   ${modal('modal-product', 'بررسی کالا پیش از انتشار', `
     <div class="row mb"><img src="${img(PRODUCTS[0].img)}" alt="" style="width:96px;height:84px;object-fit:cover;border-radius:12px">
-      <div><strong style="font-family:Peyda;color:var(--navy);display:block">${PRODUCTS[0].name}</strong>
+      <div><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);display:block">${PRODUCTS[0].name}</strong>
       <span class="small muted">${sellerById('s5').name} · ${toman(PRODUCTS[0].price)}</span></div></div>
     ${chk('عنوان و توضیحات روشن و درست است', true)}
     ${chk('عکس‌ها واقعی و باکیفیت‌اند', true)}
@@ -995,7 +995,7 @@ function marketing() {
            ['بنرها', 'جایگاه‌های تبلیغی سایت', 'admin/banners/'],
            ['پیام گروهی', 'پیامک، ایمیل و اعلان', 'admin/broadcast/']]
           .map(([t, sub, href]) => `<a class="card" href="${url(href)}" style="padding:16px;display:block">
-            <strong style="font-family:Peyda;color:var(--navy);display:block">${t}</strong>
+            <strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);display:block">${t}</strong>
             <span class="small muted">${sub}</span></a>`).join('')}
       </div>`)}
   </div>
@@ -1373,7 +1373,7 @@ function chat() {
     <div class="chat-pane">
       <div class="row row--between" style="padding:16px 20px;border-bottom:1px solid var(--line)">
         <div class="row"><span class="avatar" style="width:44px;height:44px;font-size:17px;border-radius:12px">س</span>
-          <div><strong style="font-family:Peyda;color:var(--navy);display:block">سارا محمدی</strong>
+          <div><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);display:block">سارا محمدی</strong>
           <span class="small muted">تهران · سطح طلایی باشگاه · سفارش DS-10518 در حال آماده‌سازی</span></div></div>
         <div class="row">${abtn('پرونده‌ی کاربر', 'admin/user/')}${abtn('سفارش', 'admin/order/')}</div>
       </div>
@@ -1498,7 +1498,7 @@ function reports() {
     `<div class="grid grid--3">${reportTypes.map(([t, sub, ic]) => `
       <a class="card" href="#" data-demo-toast="گزارش ${t} در نسخه‌ی بررسی طراحی نمونه است." style="padding:18px;display:block">
         <span style="color:var(--steel)">${icon(ic)}</span>
-        <strong style="font-family:Peyda;color:var(--navy);display:block;margin:10px 0 4px">${t}</strong>
+        <strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);display:block;margin:10px 0 4px">${t}</strong>
         <span class="small muted" style="line-height:1.85">${sub}</span></a>`).join('')}</div>`)}
   ${card('شاخص‌های کلیدی و تعریف آن‌ها', 'هیچ شاخصی بدون تعریف روشن گزارش نمی‌شود تا همه‌ی تیم‌ها یک عدد را یک جور بفهمند',
     tbl(['شاخص', 'تعریف روشن شاخص', 'مقدار نمونه‌ی این ماه', 'دوره‌ی قبل'],

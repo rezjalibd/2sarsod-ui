@@ -1870,7 +1870,7 @@ const CSS = `<style>
 .fact-row--5{grid-template-columns:repeat(5,1fr)}
 .step-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .step-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:24px;position:relative}
-.step-card b.n{width:38px;height:38px;border-radius:50%;border:2px solid var(--orange);color:var(--navy);font-family:Peyda;display:grid;place-items:center;margin-bottom:14px}
+.step-card b.n{width:38px;height:38px;border-radius:50%;border:2px solid var(--orange);color:var(--navy);font-family:Peyda,IRANSansX,Tahoma,sans-serif;display:grid;place-items:center;margin-bottom:14px}
 .step-card h3{font-size:17px;margin-bottom:8px}
 .step-card p{color:var(--muted);font-size:14.5px;line-height:1.9}
 .step-card .link{display:inline-block;margin-top:12px}
@@ -1887,7 +1887,7 @@ const CSS = `<style>
 .err{min-height:100dvh;display:grid;place-items:center;padding:48px 20px;background:var(--canvas)}
 .err__in{text-align:center;max-width:620px;width:100%}
 .err__art{width:210px;height:170px;margin:0 auto 10px;position:relative}
-.err__art .hx{position:absolute;right:8px;top:26px;width:118px;height:104px;background:var(--navy);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);display:grid;place-items:center;color:#fff;font-family:Peyda;font-weight:700;font-size:30px}
+.err__art .hx{position:absolute;right:8px;top:26px;width:118px;height:104px;background:var(--navy);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);display:grid;place-items:center;color:#fff;font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-weight:700;font-size:30px}
 .err__art .rg{position:absolute;left:6px;top:40px;width:88px;height:88px;border:15px solid var(--orange);border-radius:50%}
 .err__art .ln{position:absolute;right:112px;left:82px;top:82px;height:3px;background:repeating-linear-gradient(to left,var(--steel) 0 10px,transparent 10px 18px);opacity:.6}
 .err h1{font-size:34px;margin:14px 0 12px}
@@ -1900,7 +1900,7 @@ const CSS = `<style>
 .job .meta svg{width:16px;height:16px;vertical-align:-3px}
 .store-btn{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border:0;border-radius:14px;padding:13px 20px;cursor:pointer;text-align:right}
 .store-btn small{display:block;color:#C9D6E8;font-size:11.5px}
-.store-btn strong{font-family:Peyda;font-size:16px}
+.store-btn strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:16px}
 .store-btn svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .smap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
 .smap .card h3{font-size:17px;margin-bottom:12px}
@@ -2573,11 +2573,11 @@ ${hero('اپ موبایل', 'دانلود اپ دوسر سود', 'همه‌ی ب
       </div>
     </div>
     <div class="phone" aria-label="نمای اپ دوسر سود روی گوشی"><div class="phone__screen" style="height:700px">
-      <div class="appbar"><strong style="font-family:Peyda;color:var(--navy)">دوسر سود</strong><span style="flex:1"></span>${icon('bell')}</div>
+      <div class="appbar"><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy)">دوسر سود</strong><span style="flex:1"></span>${icon('bell')}</div>
       <div style="padding:16px">
         <div class="search" style="min-height:46px">${icon('search')}<input placeholder="جست‌وجو در کالاهای خانه" aria-label="جست‌وجو در اپ"></div>
         <img src="${img('hero.webp')}" alt="" style="border-radius:16px;margin:16px 0;aspect-ratio:16/10;object-fit:cover;width:100%">
-        <strong style="font-family:Peyda;color:var(--navy)">پرفروش‌های جهیزیه</strong>
+        <strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy)">پرفروش‌های جهیزیه</strong>
         <div class="products" style="grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
           ${PRODUCTS.slice(0, 4).map(p => `<article class="pc" style="padding:8px">
             <div class="pc__img"><img src="${img(p.img)}" alt="" loading="lazy"></div>

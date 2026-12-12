@@ -915,7 +915,7 @@ function invoicePrint() {
     <div class="print-sheet">
       <div class="row row--between" style="align-items:flex-start;border-bottom:2px solid var(--navy);padding-bottom:20px">
         <div class="row"><img src="${root()}assets/logo/2sarsoud-logo.svg" alt="دوسر سود" width="110" height="42">
-          <div><strong style="font-family:Peyda;color:var(--navy);font-size:19px;display:block">فاکتور فروش</strong>
+          <div><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);font-size:19px;display:block">فاکتور فروش</strong>
           <span class="small muted">بازار آنلاین کالای خانه و جهیزیه</span></div></div>
         <dl class="kv" style="grid-template-columns:110px auto;font-size:13.5px">
           <dt>شماره‌ی فاکتور</dt><dd>INV-۱۰۵۲۱</dd>
@@ -1399,7 +1399,7 @@ function messages() {
     </div>
     <div class="chat-pane">
       <div class="row row--between" style="padding:16px 20px;border-bottom:1px solid var(--line)">
-        <div><strong style="font-family:Peyda;color:var(--navy)">سارا محمدی</strong>
+        <div><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy)">سارا محمدی</strong>
           <span class="small muted" style="display:block">درباره‌ی سرویس غذاخوری چینی ۶ نفره · مهلت پاسخ تا امروز ساعت ۲۱</span></div>
         <a class="btn btn--line" href="${url('product/')}">دیدن کالا</a>
       </div>

@@ -163,6 +163,7 @@ export const PAGES = [
   ['system/emails/', 'قالب ایمیل‌های سیستمی', 'system', '152-system-emails'],
   ['system/sms/', 'قالب پیامک‌ها', 'system', '153-system-sms'],
   ['components/', 'کامپوننت‌های مشترک', 'system', '154-components'],
+  ['ui-index/', 'فهرست همه‌ی صفحه‌ها', 'system', '155-ui-index'],
 ].map(([path, title, group, shot]) => ({ path, title, group, shot }));
 
 export const GROUPS = {
