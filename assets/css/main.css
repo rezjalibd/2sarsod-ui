@@ -1,8 +1,8 @@
-@font-face{font-family:Peyda,IRANSansX,Tahoma,sans-serif;src:url(../fonts/PeydaWebFaNum-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Peyda,IRANSansX,Tahoma,sans-serif;src:url(../fonts/PeydaWebFaNum-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Peyda;src:url(../fonts/PeydaWebFaNum-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Peyda;src:url(../fonts/PeydaWebFaNum-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Manrope;src:url(../fonts/Manrope-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
-@font-face{font-family:IRANSansX,Tahoma,sans-serif;src:url(../fonts/IRANSansXFaNum-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:IRANSansX,Tahoma,sans-serif;src:url(../fonts/IRANSansXFaNum-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:IRANSansX;src:url(../fonts/IRANSansXFaNum-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:IRANSansX;src:url(../fonts/IRANSansXFaNum-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 
 :root{
   --navy:#0F213A; --orange:#F54927; --orange-d:#D43819; --steel:#1E4273;
