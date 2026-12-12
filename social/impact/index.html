@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صندوق اثر و گزارش اثر | دوسر سود</title>
+<meta name="description" content="دوسر سود: بازار آنلاین کالای خانه و جهیزیه، از چند فروشنده، با امکان خرید اقساطی.">
+<link rel="icon" href="../../assets/logo/2sarsoud-logo.svg">
+<link rel="stylesheet" href="../../assets/css/main.css"><style>
+.c-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}
+.c-aside{position:sticky;top:150px;display:grid;gap:16px}
+.c-aside img{border-radius:var(--r-m);aspect-ratio:4/3;object-fit:cover;width:100%}
+.toc{display:grid;gap:2px}
+.toc a{padding:7px 10px;border-radius:8px;font-size:14px;color:var(--muted)}
+.toc a:hover{background:var(--canvas);color:var(--navy)}
+.c-aside h3{font-size:16px;margin-bottom:10px}
+.rel{display:grid;gap:8px}
+.rel a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border:1.5px solid var(--line);border-radius:11px;font-size:14px;font-weight:700;color:var(--navy);background:#fff}
+.rel a:hover{border-color:var(--navy)}
+.rel a span{color:var(--orange-d)}
+.fact-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:36px}
+.fact-row--5{grid-template-columns:repeat(5,1fr)}
+.step-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:24px;position:relative}
+.step-card b.n{width:38px;height:38px;border-radius:50%;border:2px solid var(--orange);color:var(--navy);font-family:Peyda;display:grid;place-items:center;margin-bottom:14px}
+.step-card h3{font-size:17px;margin-bottom:8px}
+.step-card p{color:var(--muted);font-size:14.5px;line-height:1.9}
+.step-card .link{display:inline-block;margin-top:12px}
+.feat{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:22px}
+.feat .ic{width:48px;height:48px;border-radius:14px;background:var(--tint);display:grid;place-items:center;flex:none}
+.feat .ic svg{width:24px;height:24px;fill:none;stroke:var(--steel);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{font-size:16.5px;margin-bottom:6px}
+.feat p{color:var(--muted);font-size:14px;line-height:1.9}
+.cta-band{background:var(--navy);color:#fff;border-radius:var(--r-l);padding:40px 44px;display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:relative;overflow:hidden;margin-top:56px}
+.cta-band::after{content:"";position:absolute;left:-46px;top:-46px;width:150px;height:150px;border:20px solid var(--orange);border-radius:50%}
+.cta-band h2{color:#fff;font-size:25px}
+.cta-band p{color:#C9D6E8;margin-top:8px;max-width:36em}
+.cta-band .row{position:relative;z-index:1}
+.err{min-height:100dvh;display:grid;place-items:center;padding:48px 20px;background:var(--canvas)}
+.err__in{text-align:center;max-width:620px;width:100%}
+.err__art{width:210px;height:170px;margin:0 auto 10px;position:relative}
+.err__art .hx{position:absolute;right:8px;top:26px;width:118px;height:104px;background:var(--navy);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);display:grid;place-items:center;color:#fff;font-family:Peyda;font-weight:700;font-size:30px}
+.err__art .rg{position:absolute;left:6px;top:40px;width:88px;height:88px;border:15px solid var(--orange);border-radius:50%}
+.err__art .ln{position:absolute;right:112px;left:82px;top:82px;height:3px;background:repeating-linear-gradient(to left,var(--steel) 0 10px,transparent 10px 18px);opacity:.6}
+.err h1{font-size:34px;margin:14px 0 12px}
+.err p{color:var(--muted);line-height:2;max-width:34em;margin:0 auto}
+.err .row{justify-content:center;margin-top:28px}
+.err .logo{width:110px;margin:0 auto 8px}
+.job{display:flex;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:22px 24px;flex-wrap:wrap}
+.job h3{font-size:17.5px}
+.job .meta{color:var(--muted);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.job .meta svg{width:16px;height:16px;vertical-align:-3px}
+.store-btn{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border:0;border-radius:14px;padding:13px 20px;cursor:pointer;text-align:right}
+.store-btn small{display:block;color:#C9D6E8;font-size:11.5px}
+.store-btn strong{font-family:Peyda;font-size:16px}
+.store-btn svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.smap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.smap .card h3{font-size:17px;margin-bottom:12px}
+.smap a{display:block;padding:6px 0;font-size:14px;color:var(--muted)}
+.smap a:hover{color:var(--navy);font-weight:700}
+.seal-card{text-align:center;padding:30px 24px}
+.seal-art{width:120px;height:120px;margin:0 auto 18px;border:1.5px dashed #B9C2CE;border-radius:16px;display:grid;place-items:center;position:relative;background:var(--canvas)}
+.seal-art .hx{width:44px;height:39px;background:var(--navy);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.seal-art .rg{position:absolute;bottom:16px;left:18px;width:30px;height:30px;border:6px solid var(--orange);border-radius:50%}
+.acc__btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.phone{width:min(390px,100%)}
+.phone .appbar>svg{width:22px;height:22px;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.grid>*{min-width:0}
+.skel-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:14px;display:grid;gap:12px}
+@media(max-width:1100px){.fact-row,.fact-row--5{grid-template-columns:repeat(2,1fr)}.step-cards{grid-template-columns:repeat(2,1fr)}.smap{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.c-grid{grid-template-columns:1fr}.c-aside{position:static}}
+@media(max-width:760px){.step-cards,.smap{grid-template-columns:1fr}.cta-band{padding:28px 22px}.err h1{font-size:27px}.fact-row,.fact-row--5{grid-template-columns:1fr 1fr;gap:10px}}
+</style>
+</head><body>
+
+<a class="skip" href="#main">رفتن به محتوای اصلی</a>
+<div class="topbar"><div class="wrap topbar__in">
+  <span>ارسال رایگان برای خریدهای بالای ۵ میلیون تومان</span><span class="dot" aria-hidden="true"></span>
+  <span>پشتیبانی شبانه‌روزی، همه‌ی روزهای هفته</span><span class="dot hide-sm" aria-hidden="true"></span>
+  <span class="hide-sm">ارسال در تهران و اصفهان</span>
+</div></div>
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="../../" aria-label="دوسر سود، صفحه‌ی اصلی">
+      <img src="../../assets/logo/2sarsoud-logo.svg" alt="" width="92" height="35">
+      <span class="brand__name">دوسر سود</span>
+    </a>
+    <div class="search" role="search">
+      <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="جست‌وجو در کالاهای خانه، مثلاً یخچال دوقلو" aria-label="جست‌وجو" autocomplete="off">
+      <div class="suggest" id="suggest" role="listbox" aria-label="پیشنهادهای جست‌وجو"></div>
+    </div>
+    <div class="header__actions">
+      <a class="icon-btn" href="../../account/notifications/" aria-label="اعلان‌ها"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0112 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 004 0"/></svg></a>
+      <a class="btn btn--line" href="../../login/">ورود | ثبت‌نام</a>
+      <button class="cart" type="button" data-open-cart aria-label="سبد خرید">
+        <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="cart__n" data-cart-count>۲</span>
+      </button>
+    </div>
+  </div>
+  <nav class="nav" aria-label="دسته‌بندی‌ها"><div class="wrap nav__in">
+    <a class="nav__all" href="../../category/" data-mega-btn aria-expanded="false"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>همه‌ی دسته‌ها</a>
+    <a href="../../jahizieh/" class="nav__hl">جهیزیه</a><a href="../../category/" class="">لوازم خانگی بزرگ</a><a href="../../category/" class="">مبلمان</a><a href="../../category/" class="">آشپزخانه</a><a href="../../category/" class="">فرش</a><a href="../../category/" class="">کالای خواب</a><a href="../../category/" class="">روشنایی</a><a href="../../offers/" class="">پیشنهادهای شگفت‌انگیز</a><a href="../../instalments/" class="">خرید اقساطی</a><a href="../../aris/" class="">آریس</a>
+    <a href="../../sell/" style="margin-right:auto;font-weight:700;color:var(--navy)">فروشنده شوید</a>
+  </div></nav>
+  <div class="mega" id="mega"><div class="wrap mega__in">
+    <div class="mega__cats"><a href="../../category/" data-mega="appliances" class="on">لوازم خانگی بزرگ<span>‹</span></a><a href="../../category/" data-mega="furniture" class="">مبلمان<span>‹</span></a><a href="../../category/" data-mega="carpet" class="">فرش و گلیم<span>‹</span></a><a href="../../category/" data-mega="kitchen" class="">آشپزخانه و ظروف<span>‹</span></a><a href="../../category/" data-mega="bedroom" class="">کالای خواب<span>‹</span></a><a href="../../category/" data-mega="lighting" class="">روشنایی<span>‹</span></a><a href="../../category/" data-mega="tv" class="">صوتی و تصویری<span>‹</span></a><a href="../../category/" data-mega="small" class="">لوازم برقی کوچک<span>‹</span></a></div>
+    <div>
+    <div class="mega__panel" data-mega-panel="appliances" >
+      <h3>لوازم خانگی بزرگ</h3>
+      <div class="mega__links"><a href="../../category/">یخچال و فریزر</a><a href="../../category/">ماشین لباسشویی</a><a href="../../category/">اجاق گاز</a><a href="../../category/">ماشین ظرفشویی</a><a href="../../category/">کولر گازی</a><a href="../../category/" style="font-weight:700;color:var(--steel)">همه‌ی لوازم خانگی بزرگ</a></div>
+    </div>
+    <div class="mega__panel" data-mega-panel="furniture" hidden>
+      <h3>مبلمان</h3>
+      <div class="mega__links"><a href="../../category/">مبل راحتی</a><a href="../../category/">میز ناهارخوری</a><a href="../../category/">کمد و دراور</a><a href="../../category/">میز تلویزیون</a><a href="../../category/">کتابخانه</a><a href="../../category/" style="font-weight:700;color:var(--steel)">همه‌ی مبلمان</a></div>
+    </div>
+    <div class="mega__panel" data-mega-panel="carpet" hidden>
+      <h3>فرش و گلیم</h3>
+      <div class="mega__links"><a href="../../category/">فرش ماشینی</a><a href="../../category/">فرش دستباف</a><a href="../../category/">گلیم و جاجیم</a><a href="../../category/">پادری</a><a href="../../category/" style="font-weight:700;color:var(--steel)">همه‌ی فرش و گلیم</a></div>
+    </div>
+    <div class="mega__panel" data-mega-panel="kitchen" hidden>
+      <h3>آشپزخانه و ظروف</h3>
+      <div class="mega__links"><a href="../../category/">سرویس قابلمه</a><a href="../../category/">سرویس غذاخوری</a><a href="../../category/">لوازم پذیرایی</a><a href="../../category/">ابزار آشپزخانه</a><a href="../../category/" style="font-weight:700;color:var(--steel)">همه‌ی آشپزخانه و ظروف</a></div>
+    </div>
+    <div class="mega__panel" data-mega-panel="bedroom" hidden>
+      <h3>کالای خواب</h3>
+      <div class="mega__links"><a href="../../category/">تخت و سرویس خواب</a><a href="../../category/">تشک</a><a href="../../category/">روتختی و ملحفه</a><a href="../../category/">بالش و پتو</a><a href="../../category/" style="font-weight:700;color:var(--steel)">همه‌ی کالای خواب</a></div>
+    </div>
+    <div class="mega__panel" data-mega-panel="lighting" hidden>
+      <h3>روشنایی</h3>
+      <div class="mega__links"><a href="../../category/">لوستر</a><a href="../../category/">آباژور</a><a href="../../category/">چراغ دیواری</a><a href="../../category/">لامپ و ریسه</a><a href="../../category/" style="font-weight:700;color:var(--steel)">همه‌ی روشنایی</a></div>
+    </div>
+    <div class="mega__panel" data-mega-panel="tv" hidden>
+      <h3>صوتی و تصویری</h3>
+      <div class="mega__links"><a href="../../category/">تلویزیون</a><a href="../../category/">ساندبار</a><a href="../../category/">هدفون و اسپیکر</a><a href="../../category/" style="font-weight:700;color:var(--steel)">همه‌ی صوتی و تصویری</a></div>
+    </div>
+    <div class="mega__panel" data-mega-panel="small" hidden>
+      <h3>لوازم برقی کوچک</h3>
+      <div class="mega__links"><a href="../../category/">جاروبرقی و رباتیک</a><a href="../../category/">قهوه‌ساز</a><a href="../../category/">غذاساز</a><a href="../../category/">اتو و بخارشوی</a><a href="../../category/" style="font-weight:700;color:var(--steel)">همه‌ی لوازم برقی کوچک</a></div>
+    </div></div>
+  </div></div>
+</header>
+<main id="main">
+
+<section class="content-hero"><div class="wrap">
+  <p class="eyebrow eyebrow--light"><span class="motif" aria-hidden="true"><i class="hx"></i><i class="ln"></i><i class="rg"></i></span>سمت اجتماعی</p>
+  <h1>صندوق اثر و گزارش اثر</h1>
+  <p>بخشی از سود دوسر سود برای کارهایی خرج می‌شود که برای جامعه اثر خوب دارند و نتیجه‌اش شفاف گزارش می‌شود.</p>
+</div></section>
+<section class="page"><div class="wrap">
+  <nav class="crumbs" aria-label="مسیر صفحه"><a href="../../">خانه</a><span class="sep">‹</span><a href="../../social/">سمت اجتماعی</a><span class="sep">‹</span><span aria-current="page">صندوق اثر</span></nav>
+  <div class="c-grid">
+    <article class="prose">
+      <h2>صندوق اثر چیست؟</h2>
+      <p>دوسر سود از اول قرار بوده فقط یک فروشگاه نباشد. صندوق اثر، بخشی از سود بازار را به کارهایی می‌رساند که زندگی خانواده‌ها را بهتر می‌کند؛ از کمک به چیدن خانه‌ی خانواده‌هایی که دستشان تنگ‌تر است تا پشتیبانی از کسب‌وکارهای محلی شهرها.</p>
+      <p>کارهای صندوق با گزارش اثر همراه است: چه کاری انجام شد، چقدر برایش خرج شد و نتیجه‌اش چه بود. گزارش‌ها همین صفحه منتشر می‌شوند تا هر خریدار و فروشنده‌ای ببیند سود دو سر خرید، کجا به جامعه برگشته است.</p>
+      <h2>گزارش اثر چطور خوانده می‌شود؟</h2>
+      <p>هر گزارش سه بخش دارد: کار انجام‌شده، مبلغ و منبع آن، و نتیجه‌ی قابل دیدن کار. عددهای گزارش واقعی‌اند و از اسناد همان دوره می‌آیند؛ تا وقتی گزارش واقعی یک دوره آماده نشده، نمونه‌ی آن با برچسب «نمونه» نشان داده می‌شود.</p>
+    </article>
+    <aside class="c-aside">
+      <img src="../../assets/img/house.webp" alt="خانه‌ای روشن و مرتب" loading="lazy">
+      <div><h3 style="font-size:16px;margin-bottom:12px">صفحه‌های مرتبط</h3>
+        <div class="rel">
+          <a href="../../social/">سمت اجتماعی<span>‹</span></a>
+          <a href="../../social/agents/">شبکه‌ی نمایندگان<span>‹</span></a>
+          <a href="../../about/">درباره‌ی دوسر سود<span>‹</span></a>
+        </div></div>
+      <div class="card">
+  <h3>پرسشی دارید؟</h3>
+  <p class="small muted" style="line-height:1.95">پشتیبانی ما ۲۴ ساعته و همه‌ی روزهای هفته پاسخ‌گوی شماست: تلفن، گفت‌وگوی آنلاین و تیکت.</p>
+  <p class="mt-s"><a class="link" dir="ltr" href="tel:+982182804980">۰۲۱-۸۲۸۰۴۹۸۰</a> تا ۸۴</p>
+  <p class="mt-s"><a class="link" href="../../contact/">راه‌های تماس با ما</a></p>
+</div>
+    </aside>
+  </div>
+
+  <section class="sec" style="padding-bottom:0">
+    <div class="sec__head"><div><h2 style="font-size:27px">گزارش نمونه‌ی اثر</h2>
+      <p class="sec__note">این گزارش برای نشان دادن قالب گزارش است و عددهایش نمونه‌اند.</p></div>
+      <span class="badge badge--warn">عددهای نمونه</span></div>
+    <div class="fact-row">
+      <div class="stat"><span>خانواده‌ی همراهی‌شده</span><strong>۱۲۰ خانواده</strong><small>عدد نمونه</small></div>
+      <div class="stat"><span>کسب‌وکار محلی</span><strong>۱۸ کسب‌وکار</strong><small>عدد نمونه</small></div>
+      <div class="stat"><span>مبلغ صندوق در دوره</span><strong>۴۵۰ میلیون تومان</strong><small>عدد نمونه</small></div>
+      <div class="stat"><span>شهرهای زیر پوشش</span><strong>۲ شهر</strong><small>تهران و اصفهان</small></div>
+    </div>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>کار انجام‌شده</th><th>شهر</th><th>مبلغ (نمونه)</th><th>نتیجه (نمونه)</th></tr></thead>
+      <tbody>
+        <tr><td>کمک به چیدن جهیزیه‌ی خانواده‌های کم‌درآمد</td><td>اصفهان</td><td>۱۸۰ میلیون تومان</td><td>۴۰ خانواده خانه‌شان را چیدند</td></tr>
+        <tr><td>آموزش و راه‌اندازی نمایندگان محلی</td><td>تهران و اصفهان</td><td>۹۰ میلیون تومان</td><td>۱۸ کسب‌وکار محلی نماینده شدند</td></tr>
+        <tr><td>محتوای درمانگری مالی برای خرید قسطی</td><td>آنلاین</td><td>۶۰ میلیون تومان</td><td>راهنمای خرید بدون فشار مالی منتشر شد</td></tr>
+        <tr><td>پشتیبانی از تولیدکنندگان کوچک کالای خانه</td><td>اصفهان</td><td>۱۲۰ میلیون تومان</td><td>کالای تولیدکنندگان کوچک به بازار رسید</td></tr>
+      </tbody></table></div>
+    <p class="small muted mt-s">عددها و نتیجه‌های این جدول نمونه‌اند و برای نشان دادن قالب گزارش اثر آمده‌اند. گزارش واقعی هر دوره، با عددهای همان دوره و بدون برچسب نمونه منتشر می‌شود.</p>
+  </section>
+  
+<div class="cta-band"><div><h2>سود دو سر خرید، به جامعه هم می‌رسد</h2><p>با خرید از دوسر سود، هم خانه‌تان را می‌چینید و هم در این چرخه‌ی خوب شریک می‌شوید.</p></div>
+  <div class="row"><a class="btn btn--primary" href="../../category/">شروع خرید</a>
+  <a class="btn btn--white" href="../../social/">سمت اجتماعی</a></div></div>
+</div></section></main>
+
+<footer class="footer">
+  <div class="wrap footer__top">
+    <div class="footer__brand">
+      <img src="../../assets/logo/2sarsoud-logo-white.svg" alt="دوسر سود" width="120" height="45" loading="lazy">
+      <p>بازار آنلاین کالای خانه و جهیزیه، از چند فروشنده، با امکان خرید اقساطی.</p>
+      <ul class="footer__contact">
+        <li>تلفن پشتیبانی: <a href="tel:+982182804980" dir="ltr">۰۲۱-۸۲۸۰۴۹۸۰</a> تا <a href="tel:+982182804984" dir="ltr">۸۴</a></li>
+        <li>ایمیل: <a href="mailto:info@2sarsod.com" dir="ltr" class="lat">info@2sarsod.com</a></li>
+        <li>شبکه‌های اجتماعی: <span dir="ltr" class="lat">@2sarsod</span></li>
+      </ul>
+    </div>
+    <nav class="footer__col" aria-label="خرید"><h3>خرید</h3>
+      <a href="../../buying-guide/">راهنمای خرید</a>
+      <a href="../../instalments/">راهنمای خرید اقساطی</a>
+      <a href="../../shipping/">ارسال و تحویل</a>
+      <a href="../../returns/">شرایط بازگشت کالا</a>
+      <a href="../../faq/">پرسش‌های پرتکرار</a>
+      <a href="../../track-order/">پیگیری سفارش</a>
+    </nav>
+    <nav class="footer__col" aria-label="قوانین"><h3>قوانین</h3>
+      <a href="../../terms-buyer/">قوانین خرید</a>
+      <a href="../../privacy/">حریم خصوصی</a>
+      <a href="../../terms-seller/">قوانین فروشندگان</a>
+      <a href="../../pricing/">شیوه‌ی قیمت‌گذاری</a>
+      <a href="../../licenses/">نمادها و مجوزها</a>
+    </nav>
+    <nav class="footer__col" aria-label="دوسر سود"><h3>دوسر سود</h3>
+      <a href="../../about/">درباره‌ی ما</a>
+      <a href="../../contact/">تماس با ما</a>
+      <a href="../../sell/">فروشنده شوید</a>
+      <a href="../../blog/">مجله‌ی دوسر سود</a>
+      <a href="../../jobs/">فرصت‌های شغلی</a>
+      <a href="../../sitemap/">نقشه‌ی سایت</a>
+    </nav>
+    <div class="footer__seals">
+      <div class="seal">جای نماد اعتماد الکترونیکی</div>
+      <div class="seal">جای نشان اتحادیه‌ی کسب‌وکارهای مجازی</div>
+    </div>
+  </div>
+  <div class="wrap footer__bottom">
+    <p>همه‌ی حقوق برای شرکت «کسب و کار ارزش آفرینی رشد و نوآوری» محفوظ است. این نسخه برای بررسی طراحی است و داده‌های آن نمونه‌اند.</p>
+    <p dir="ltr" class="lat">2sarsod.com</p>
+  </div>
+</footer>
+
+<div class="scrim" data-scrim></div>
+<aside class="drawer" id="cart-drawer" aria-label="سبد خرید" aria-hidden="true">
+  <div class="drawer__head"><strong>سبد خرید شما</strong>
+    <button class="icon-btn" type="button" data-close aria-label="بستن"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="drawer__body">
+    
+    <div class="row" style="align-items:flex-start;margin-bottom:18px">
+      <img src="../../assets/img/fridge.webp" alt="" width="76" height="68" style="border-radius:10px;object-fit:cover;background:var(--canvas)">
+      <div style="flex:1;min-width:0">
+        <strong style="font-size:14px;color:var(--navy);display:block;line-height:1.7">یخچال و فریزر ساید بای ساید اسنوا، نقره‌ای</strong>
+        <span class="small muted">لوازم خانگی پارس</span>
+        <div class="row row--between mt-s">
+          <span class="qty"><button type="button" data-qty="-1" aria-label="کم کردن">−</button><output>۱</output><button type="button" data-qty="1" aria-label="زیاد کردن">+</button></span>
+          <strong class="num">۹۲٬۰۰۰٬۰۰۰ تومان</strong>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="align-items:flex-start;margin-bottom:18px">
+      <img src="../../assets/img/cat-dishes.webp" alt="" width="76" height="68" style="border-radius:10px;object-fit:cover;background:var(--canvas)">
+      <div style="flex:1;min-width:0">
+        <strong style="font-size:14px;color:var(--navy);display:block;line-height:1.7">سرویس غذاخوری چینی ۶ نفره، سفید</strong>
+        <span class="small muted">فروشگاه خانه‌ی سبز</span>
+        <div class="row row--between mt-s">
+          <span class="qty"><button type="button" data-qty="-1" aria-label="کم کردن">−</button><output>۱</output><button type="button" data-qty="1" aria-label="زیاد کردن">+</button></span>
+          <strong class="num">۶٬۹۰۰٬۰۰۰ تومان</strong>
+        </div>
+      </div>
+    </div>
+    <div class="alert alert--ok" style="margin-top:6px"><span>سبد شما به سقف ارسال رایگان رسیده است؛ ارسال این سفارش رایگان است.</span></div>
+  </div>
+  <div class="drawer__foot">
+    <div class="price-line"><span>جمع کالاها</span><span>۹۸٬۹۰۰٬۰۰۰ تومان</span></div>
+    <div class="price-line"><span>هزینه‌ی ارسال</span><span class="free-ship">رایگان</span></div>
+    <a class="btn btn--primary btn--block mt-s" href="../../checkout/">ادامه و تسویه</a>
+    <a class="btn btn--line btn--block mt-s" href="../../cart/">دیدن سبد خرید</a>
+  </div>
+</aside>
+
+<div class="modal" id="modal-login" role="dialog" aria-modal="true" aria-label="ورود سریع">
+  <div class="modal__box">
+    <button class="icon-btn modal__close" type="button" data-close aria-label="بستن"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 style="font-size:22px;margin-bottom:8px">ورود به دوسر سود</h2>
+    <p class="muted" style="margin-bottom:22px">شماره‌ی موبایلتان را وارد کنید تا کد ورود برایتان پیامک شود.</p>
+    <form data-demo-form data-toast="کد ورود برایتان پیامک شد.">
+      <div class="field"><label for="ml-phone">شماره‌ی موبایل</label>
+        <input class="input" id="ml-phone" inputmode="tel" placeholder="۰۹۱۲ ـــ ـــ ـــ" dir="ltr" style="text-align:left"></div>
+      <button class="btn btn--primary btn--block" type="submit">دریافت کد ورود</button>
+    </form>
+    <p class="small muted" style="margin-top:16px;text-align:center">ورود شما به معنای پذیرش <a class="link" href="../../terms-buyer/">قوانین خرید</a> و <a class="link" href="../../privacy/">حریم خصوصی</a> است.</p>
+  </div>
+</div>
+
+<div class="modal" id="modal-city" role="dialog" aria-modal="true" aria-label="انتخاب شهر">
+  <div class="modal__box">
+    <button class="icon-btn modal__close" type="button" data-close aria-label="بستن"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 style="font-size:22px;margin-bottom:8px">شهرتان را انتخاب کنید</h2>
+    <p class="muted" style="margin-bottom:20px">فعلاً در تهران و اصفهان ارسال داریم و شهرهای دیگر به‌زودی اضافه می‌شوند.</p>
+    <div class="grid grid--2">
+      <button class="chip on" type="button" data-city="تهران" style="justify-content:center;min-height:52px">تهران</button>
+      <button class="chip" type="button" data-city="اصفهان" style="justify-content:center;min-height:52px">اصفهان</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-share" role="dialog" aria-modal="true" aria-label="اشتراک‌گذاری">
+  <div class="modal__box">
+    <button class="icon-btn modal__close" type="button" data-close aria-label="بستن"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 style="font-size:22px;margin-bottom:18px">اشتراک‌گذاری</h2>
+    <div class="field"><label for="share-link">پیوند این صفحه</label>
+      <div class="input-wrap"><input class="input lat" id="share-link" value="https://2sarsod.com" readonly dir="ltr" style="text-align:left;padding-left:110px">
+      <button class="btn btn--navy" type="button" data-copy style="position:absolute;left:6px;top:6px;min-height:36px;padding:0 16px">کپی</button></div></div>
+  </div>
+</div>
+
+<button class="chat-fab" type="button" data-chat-btn aria-expanded="false"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>پشتیبانی ۲۴ ساعته</button>
+<div class="chat-box" id="chat-box" aria-label="گفت‌وگوی پشتیبانی">
+  <div class="chat-box__head"><strong>پشتیبانی دوسر سود</strong><span>شبانه‌روزی پاسخ‌گوی شما هستیم</span></div>
+  <div class="chat-box__body" data-chat-body>
+    <p class="bubble">سلام، به دوسر سود خوش آمدید. چطور می‌توانیم کمکتان کنیم؟</p>
+  </div>
+  <form class="chat-box__foot" data-chat-form>
+    <input class="input" placeholder="پیامتان را بنویسید" aria-label="پیام">
+    <button class="btn btn--navy" type="submit" aria-label="ارسال" style="min-height:44px;padding:0 16px"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></button>
+  </form>
+</div>
+<button class="to-top" type="button" data-to-top aria-label="بازگشت به بالا"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="cookie" id="cookie" role="region" aria-label="حریم خصوصی">
+  <p style="flex:1">برای بهتر شدن تجربه‌ی خریدتان از کوکی استفاده می‌کنیم. جزئیات در <a class="link link--light" href="../../privacy/">حریم خصوصی</a> آمده است.</p>
+  <button class="btn btn--white" type="button" data-cookie-ok style="min-height:42px">متوجه شدم</button>
+</div>
+<div class="toasts" data-toasts aria-live="polite"></div>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>
