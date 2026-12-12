@@ -18,7 +18,7 @@ h1,h2,h3,.stat strong,.num,.kv b,.gift .amt,.timeline strong,.ocard__head strong
 .hero-card .row{position:relative;z-index:1}
 .ocard{background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:20px;margin-bottom:14px}
 .ocard__head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
-.ocard__head strong{font-family:Peyda;color:var(--navy)}
+.ocard__head strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy)}
 .irow{display:flex;gap:14px;align-items:center;padding:10px 0}
 .irow+.irow{border-top:1px dashed var(--line)}
 .irow img{width:72px;height:64px;border-radius:10px;object-fit:cover;background:var(--canvas);flex:none}
@@ -47,7 +47,7 @@ h1,h2,h3,.stat strong,.num,.kv b,.gift .amt,.timeline strong,.ocard__head strong
 .gift::after{content:"";position:absolute;left:-34px;bottom:-54px;width:150px;height:150px;border:20px solid rgba(245,73,39,.85);border-radius:50%}
 .gift.used{background:#fff;color:var(--muted);border:1px solid var(--line)}
 .gift.used::after{border-color:var(--tint)}
-.gift .amt{font-family:Peyda;font-size:30px;font-weight:700;color:#fff}
+.gift .amt{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:30px;font-weight:700;color:#fff}
 .gift.used .amt{color:var(--navy)}
 .favgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .favgrid .pc__btn{margin-top:10px}
@@ -287,7 +287,7 @@ function returns() {
 /* ================= نشانی‌ها ================= */
 function addresses() {
   const addr = (title, def, text, postal, who) => `<div class="addr-card${def ? ' on' : ''}">
-    <div class="row row--between"><strong style="font-family:Peyda;color:var(--navy)">${icon('pin')} ${title}</strong>
+    <div class="row row--between"><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy)">${icon('pin')} ${title}</strong>
     ${def ? badge('نشانی پیش‌فرض', 'navy') : ''}</div>
     <p class="muted mt-s">${text}</p>
     <p class="small muted">کد پستی: ${postal} · گیرنده: ${who}</p>
@@ -572,7 +572,7 @@ function reviews() {
 /* ================= تیکت‌ها ================= */
 function tickets() {
   const ticket = (id, t, when, status, kind) => `<article class="ocard" style="margin-bottom:10px;padding:16px 18px">
-    <div class="row row--between"><strong style="font-family:Peyda;color:var(--navy)">${t}</strong>${badge(status, kind)}</div>
+    <div class="row row--between"><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy)">${t}</strong>${badge(status, kind)}</div>
     <p class="small muted mt-s">شماره‌ی پیگیری: <span class="lat" dir="ltr">${id}</span> · ${when}</p></article>`;
   const body = `${head('تیکت و پشتیبانی', 'پشتیبانی دوسر سود شبانه‌روزی و همه‌ی روزهای هفته پاسخ‌گوی شماست: تلفن، گفت‌وگوی آنلاین و تیکت.')}
   <div class="alert alert--ok mb"><span>${icon('phone')} <strong>اگر عجله دارید</strong> با <a class="link" href="tel:+982182804980">۰۲۱-۸۲۸۰۴۹۸۰</a> تا ۸۴ تماس بگیرید؛ هر ساعت از شبانه‌روز پاسخ می‌دهیم.</span></div>
@@ -657,7 +657,7 @@ function profile() {
   <div class="grid grid--2">
     <div class="card">
       <div class="row mb"><span class="avatar" style="width:64px;height:64px;font-size:26px">س</span>
-        <div><strong style="font-family:Peyda;color:var(--navy);font-size:18px">سارا محمدی</strong>
+        <div><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);font-size:18px">سارا محمدی</strong>
         <div class="small muted">عضو باشگاه نقره‌ای از آذر ۱۴۰۵</div></div>
         <button class="btn btn--line" type="button" data-demo-toast="عکس پروفایل شما به‌روز شد." style="margin-right:auto">تغییر عکس</button></div>
       <form data-demo-form data-toast="اطلاعات پروفایل شما ذخیره شد.">

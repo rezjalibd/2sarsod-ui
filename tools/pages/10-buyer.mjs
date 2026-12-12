@@ -21,7 +21,7 @@ p svg,.small svg{width:18px;height:18px;vertical-align:-4px;flex:none}
 .b-trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
 .b-trust li{background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:20px}
 .b-trust svg{width:28px;height:28px;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
-.b-trust strong{font-family:Peyda;color:var(--navy);display:block;font-size:15.5px}
+.b-trust strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);display:block;font-size:15.5px}
 .b-trust span{font-size:13px;color:var(--muted);line-height:1.85}
 .b-mini{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .b-mini:last-child{border-bottom:0}
@@ -45,9 +45,9 @@ p svg,.small svg{width:18px;height:18px;vertical-align:-4px;flex:none}
 .b-result__icon svg{width:44px;height:44px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .b-gift{border-radius:var(--r-l);padding:34px;color:#fff;background:linear-gradient(135deg,var(--navy),var(--steel));position:relative;overflow:hidden;min-height:250px;display:flex;flex-direction:column}
 .b-gift::after{content:"";position:absolute;left:-50px;top:-50px;width:180px;height:180px;border:20px solid var(--orange);border-radius:50%}
-.b-gift strong{font-family:Peyda;font-size:34px;position:relative;z-index:1}
+.b-gift strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:34px;position:relative;z-index:1}
 .b-plan{position:relative;display:flex;flex-direction:column;gap:10px}
-.b-plan .price{font-family:Peyda;font-weight:700;font-size:30px;color:var(--navy)}
+.b-plan .price{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-weight:700;font-size:30px;color:var(--navy)}
 .b-plan ul{display:grid;gap:8px;color:var(--muted);font-size:14px;margin:6px 0 14px}
 .b-plan--hot{border:2px solid var(--navy);box-shadow:var(--shadow-m)}
 .b-land{padding:64px 0 72px;overflow:hidden}
@@ -497,7 +497,7 @@ function cart() {
       <div>
         ${cartGroups.map(([sid, items]) => { const s = sellerById(sid); return `
         <h2 style="font-size:18px;margin:6px 0 14px" class="row"><span class="avatar" style="width:40px;height:40px;font-size:16px">${s.initial}</span>
-          <a href="${url('shop/')}">${s.name}</a> <span class="small muted" style="font-family:IRANSansX;font-weight:400">${s.city} · ${s.ship}</span></h2>
+          <a href="${url('shop/')}">${s.name}</a> <span class="small muted" style="font-family:IRANSansX,Tahoma,sans-serif;font-weight:400">${s.city} · ${s.ship}</span></h2>
         ${items.map(([p, n]) => cartItem(p, n, sid)).join('')}`; }).join('')}
         <div class="alert alert--ok"><span>سبد شما به سقف ارسال رایگان رسیده است؛ ارسال این سفارش رایگان است. کالای حجیم پس‌کرایه ارسال می‌شود.</span></div>
         <section class="sec" style="padding-bottom:0">
@@ -584,11 +584,11 @@ function checkout() {
           ${cartGroups.map(([sid, items], gi) => { const s = sellerById(sid); return `
           <h3 style="font-size:16px;margin:18px 0 10px">مرسوله‌ی ${fa(gi + 1)} از ${s.name}</h3>
           <p class="small muted mb">${items.map(([p, n]) => p.name + ' × ' + fa(n)).join(' · ')}</p>
-          <label class="pay-opt${gi === 0 ? ' on' : ''}"><input type="radio" name="ship${gi}" checked style="margin-top:6px">
+          <label class="pay-opt${gi === 0 ? ' on' : ''}"><input type="radio" name="ship${gi}" checked>
             <span style="flex:1"><strong style="color:var(--navy)">ارسال عادی</strong>
             <span class="small muted" style="display:block">تحویل در ۱ تا ۳ روز کاری، در بازه‌ای که انتخاب می‌کنید.</span></span>
             <span class="free-ship">رایگان</span></label>
-          <label class="pay-opt"><input type="radio" name="ship${gi}" style="margin-top:6px">
+          <label class="pay-opt"><input type="radio" name="ship${gi}">
             <span style="flex:1"><strong style="color:var(--navy)">ارسال سریع</strong>
             <span class="small muted" style="display:block">تحویل زودتر، در اولین بازه‌ی آزاد. هزینه‌اش پیش از ثبت سفارش روشن است.</span></span>
             <strong class="num">${toman(250000)}</strong></label>`; }).join('')}
@@ -600,15 +600,15 @@ function checkout() {
 
         <div class="card">
           <h2 style="font-size:20px;margin-bottom:16px">۴. روش پرداخت</h2>
-          <label class="pay-opt on"><input type="radio" name="pay" checked style="margin-top:6px">
+          <label class="pay-opt on"><input type="radio" name="pay" checked>
             <span style="flex:1"><strong style="color:var(--navy)">پرداخت نقدی از درگاه بانکی</strong>
             <span class="small muted" style="display:block">بعد از ثبت سفارش به درگاه امن بانکی می‌روید. بخشی از مبلغ می‌تواند از کیف پول و امتیازتان باشد.</span></span>
-            ${icon('card')}</label>
-          <label class="pay-opt"><input type="radio" name="pay" style="margin-top:6px">
+            <span class="pay-ic" aria-hidden="true">${icon('card')}</span></label>
+          <label class="pay-opt"><input type="radio" name="pay">
             <span style="flex:1"><strong style="color:var(--navy)">خرید اقساطی</strong>
             <span class="small muted" style="display:block">تأمین‌کننده‌ی اعتبارتان را انتخاب کنید. تعداد و مبلغ قسط‌ها، پیش‌پرداخت و همه‌ی هزینه‌ها پیش از پرداخت و طبق شرایط همان تأمین‌کننده نشان داده می‌شود.</span></span>
-            ${icon('wallet')}</label>
-          <fieldset class="calc__prov" style="margin:4px 0 18px"><legend>تأمین‌کننده‌ی اعتبار</legend>
+            <span class="pay-ic" aria-hidden="true">${icon('wallet')}</span></label>
+          <fieldset class="calc__prov prov-grid" style="margin:4px 0 18px"><legend>تأمین‌کننده‌ی اعتبار</legend>
             ${['بانک تجارت', 'بانک مهر', 'دیجی‌پی', 'تارا'].map((t, i) =>
               `<label><input type="radio" name="co-pv" value="${t}" ${i === 0 ? 'checked' : ''}><span>${t}</span></label>`).join('')}
           </fieldset>
@@ -955,7 +955,7 @@ function deliverySubscription() {
              ['gear', 'مدیریت در حساب شما', 'تمدید خودکار و لغو اشتراک هر وقت خواستید، از حساب کاربری‌تان انجام می‌شود.']]
             .map(([ic, t, d]) => `<li class="row" style="flex-wrap:nowrap;align-items:flex-start">
               <span class="avatar avatar--steel" style="width:44px;height:44px">${icon(ic)}</span>
-              <span><strong style="color:var(--navy);font-family:Peyda;display:block">${t}</strong>
+              <span><strong style="color:var(--navy);font-family:Peyda,IRANSansX,Tahoma,sans-serif;display:block">${t}</strong>
               <span class="muted small" style="line-height:1.9">${d}</span></span></li>`).join('')}
         </ul>
       </div>
@@ -1181,7 +1181,7 @@ function landingJahizieh() {
           </ol>
         </div>
         <div class="calc">
-          <strong style="font-family:Peyda;color:var(--navy);font-size:18px">تأمین‌کننده‌های اعتبار</strong>
+          <strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);font-size:18px">تأمین‌کننده‌های اعتبار</strong>
           <ul class="providers__list mt" style="display:grid;grid-template-columns:1fr 1fr">
             <li style="text-align:center">بانک تجارت</li><li style="text-align:center">بانک مهر</li>
             <li style="text-align:center">دیجی‌پی</li><li style="text-align:center">تارا</li>

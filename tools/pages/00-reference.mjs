@@ -221,7 +221,7 @@ function product() {
     return `<div class="offer${i===0?' best':''}">
       <span class="avatar">${s.initial}</span>
       <div>
-        <strong style="font-family:Peyda;color:var(--navy)"><a href="${url('shop/')}">${s.name}</a></strong>
+        <strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy)"><a href="${url('shop/')}">${s.name}</a></strong>
         ${i===0?badge('بهترین پیشنهاد','ok'):''}
         <div class="small muted" style="margin-top:4px">${stars(s.rating)} ${fa(s.rating)} از ${fa(s.reviews)} نظر · ${s.city}</div>
         <div class="small muted">${icon('truck')} ${o.ship} · ${o.warranty}</div>

@@ -57,7 +57,7 @@ const ICONS = {
   briefcase:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 016 0v2M3 13h18"/>',
 };
 export const icon = (name, cls='') =>
-  `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||''}</svg>`;
+  `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||''}</svg>`;
 
 export const stars = r => {
   const full = Math.round(r);
@@ -82,15 +82,30 @@ export function head(title, desc='', extraCss='') {
 const NAV = [
   ['jahizieh/','جهیزیه','nav__hl'],['category/','لوازم خانگی بزرگ'],['category/','مبلمان'],
   ['category/','آشپزخانه'],['category/','فرش'],['category/','کالای خواب'],['category/','روشنایی'],
-  ['offers/','پیشنهادهای شگفت‌انگیز'],['instalments/','خرید اقساطی'],['aris/','آریس'],
+  ['offers/','پیشنهادهای شگفت‌انگیز','nav__quick'],['instalments/','خرید اقساطی','nav__quick'],['aris/','آریس','nav__quick'],
 ];
 
 export function header(active='') {
-  const megaCats = CATS.map((c,i)=>`<a href="${url('category/')}" data-mega="${c.slug}" class="${i===0?'on':''}">${c.name}<span>‹</span></a>`).join('');
+  const megaCats = CATS.map((c,i)=>`<a href="${url('category/')}" data-mega="${c.slug}" class="${i===0?'on':''}"><img src="${img(c.img)}" alt="" loading="lazy">${c.name}<span class="mega__chev" aria-hidden="true">‹</span></a>`).join('');
   const megaPanels = CATS.map((c,i)=>`
     <div class="mega__panel" data-mega-panel="${c.slug}" ${i?'hidden':''}>
-      <h3>${c.name}</h3>
-      <div class="mega__links">${c.subs.map(s=>`<a href="${url('category/')}">${s}</a>`).join('')}<a href="${url('category/')}" style="font-weight:700;color:var(--steel)">همه‌ی ${c.name}</a></div>
+      <div class="mega__panel-head"><h3>${c.name}</h3><a href="${url('category/')}">مشاهده‌ی همه</a></div>
+      <div class="mega__links">${c.subs.map(sub=>`<a href="${url('category/')}">${sub}</a>`).join('')}</div>
+      <div class="mega__quick">
+        <a class="chip" href="${url('offers/')}">پیشنهادهای شگفت‌انگیز</a>
+        <a class="chip" href="${url('discounts/')}">تخفیف‌دارها</a>
+        <a class="chip" href="${url('bestsellers/')}">پرفروش‌ها</a>
+        <a class="chip" href="${url('new/')}">تازه‌ها</a>
+      </div>
+    </div>`).join('');
+  const mobileCats = CATS.map(c=>`
+    <div class="mcat">
+      <button class="mcat__btn" type="button" data-mcat aria-expanded="false">
+        <img src="${img(c.img)}" alt="" loading="lazy">${c.name}
+        <svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mcat__subs">${c.subs.map(sub=>`<a href="${url('category/')}">${sub}</a>`).join('')}
+        <a href="${url('category/')}">همه‌ی ${c.name}</a></div>
     </div>`).join('');
   return `
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
@@ -101,33 +116,67 @@ export function header(active='') {
 </div></div>
 <header class="header">
   <div class="wrap header__in">
+    <button class="icon-btn burger-btn" type="button" data-open-menu aria-label="منوی دسته‌بندی‌ها" aria-expanded="false">${icon('menu')}</button>
     <a class="brand" href="${R || './'}" aria-label="دوسر سود، صفحه‌ی اصلی">
       <img src="${R}assets/logo/2sarsoud-logo.svg" alt="" width="92" height="35">
       <span class="brand__name">دوسر سود</span>
     </a>
     <div class="search" role="search">
       ${icon('search')}
-      <input id="q" type="search" placeholder="جست‌وجو در کالاهای خانه، مثلاً یخچال دوقلو" aria-label="جست‌وجو" autocomplete="off">
+      <input id="q" type="search" placeholder="جست‌وجو در کالاهای خانه" aria-label="جست‌وجو" autocomplete="off">
       <div class="suggest" id="suggest" role="listbox" aria-label="پیشنهادهای جست‌وجو"></div>
     </div>
     <div class="header__actions">
-      <a class="icon-btn" href="${url('account/notifications/')}" aria-label="اعلان‌ها">${icon('bell')}</a>
-      <a class="btn btn--line" href="${url('login/')}">ورود | ثبت‌نام</a>
+      <a class="icon-btn bell-btn" href="${url('account/notifications/')}" aria-label="اعلان‌ها">${icon('bell')}</a>
+      <a class="btn btn--line login-btn" href="${url('login/')}">ورود | ثبت‌نام</a>
+      <a class="icon-btn login-ic" href="${url('login/')}" aria-label="ورود یا ثبت‌نام">${icon('user')}</a>
       <button class="cart" type="button" data-open-cart aria-label="سبد خرید">
         ${icon('cart')}<span class="cart__n" data-cart-count>۲</span>
       </button>
     </div>
   </div>
   <nav class="nav" aria-label="دسته‌بندی‌ها"><div class="wrap nav__in">
-    <a class="nav__all" href="${url('category/')}" data-mega-btn aria-expanded="false">${icon('menu')}همه‌ی دسته‌ها</a>
+    <a class="nav__all" href="${url('category/')}" data-mega-btn aria-expanded="false" aria-haspopup="true">${icon('menu')}همه‌ی دسته‌ها</a>
     ${NAV.map(([p,t,c])=>`<a href="${url(p)}" class="${c||''}">${t}</a>`).join('')}
-    <a href="${url('sell/')}" style="margin-right:auto;font-weight:700;color:var(--navy)">فروشنده شوید</a>
+    <a class="nav__sell" href="${url('sell/')}" style="margin-right:auto;font-weight:700;color:var(--navy)">فروشنده شوید</a>
   </div></nav>
   <div class="mega" id="mega"><div class="wrap mega__in">
     <div class="mega__cats">${megaCats}</div>
     <div>${megaPanels}</div>
+    <div class="mega__feature">
+      <img src="${img('hero.webp')}" alt="" loading="lazy">
+      <span class="badge">جهیزیه</span>
+      <strong>جهیزیه‌تان را یک‌جا بچینید</strong>
+      <p>چک‌لیست جهیزیه را کامل کنید و هر کالا را از چند فروشنده، نقدی یا قسطی بخرید.</p>
+      <a href="${url('jahizieh/')}">دیدن چک‌لیست جهیزیه</a>
+    </div>
   </div></div>
-</header>`;
+</header>
+<aside class="mdrawer" id="mobile-menu" aria-label="منوی دسته‌بندی‌ها" aria-hidden="true">
+  <div class="mdrawer__head">
+    <img src="${R}assets/logo/2sarsoud-logo.svg" alt="">
+    <strong>دوسر سود</strong>
+    <button class="icon-btn" type="button" data-close aria-label="بستن منو">${icon('x')}</button>
+  </div>
+  <div class="mdrawer__body">
+    <a class="btn btn--navy btn--block" href="${url('login/')}" style="margin-bottom:14px">ورود | ثبت‌نام</a>
+    <div class="mdrawer__quick">
+      <a href="${url('cart/')}">${icon('cart')}سبد خرید</a>
+      <a href="${url('account/')}">${icon('user')}حساب من</a>
+      <a href="${url('track-order/')}">${icon('box')}پیگیری سفارش</a>
+    </div>
+    <p class="mdrawer__title">دسته‌بندی‌ها</p>
+    ${mobileCats}
+    <nav class="mdrawer__links" aria-label="پیوندهای سریع">
+      <a class="hl" href="${url('jahizieh/')}">${icon('check')}چک‌لیست جهیزیه</a>
+      <a href="${url('offers/')}">${icon('tag')}پیشنهادهای شگفت‌انگیز</a>
+      <a href="${url('instalments/')}">${icon('card')}خرید اقساطی</a>
+      <a href="${url('aris/')}">${icon('eye')}آریس؛ دیدن فرش در خانه</a>
+      <a href="${url('sell/')}">${icon('shop')}فروشنده شوید</a>
+      <a href="${url('ui-index/')}">${icon('grid')}فهرست همه‌ی صفحه‌ها</a>
+    </nav>
+  </div>
+</aside>`;
 }
 
 export function footer() {
@@ -165,6 +214,7 @@ export function footer() {
       <a href="${url('blog/')}">مجله‌ی دوسر سود</a>
       <a href="${url('jobs/')}">فرصت‌های شغلی</a>
       <a href="${url('sitemap/')}">نقشه‌ی سایت</a>
+      <a href="${url('ui-index/')}">فهرست همه‌ی صفحه‌ها</a>
     </nav>
     <div class="footer__seals">
       <div class="seal">جای نماد اعتماد الکترونیکی</div>
@@ -488,7 +538,7 @@ export function appShell({ title, active, body, nav=true, desc='' }) {
 }
 export const appBar = (title, back='app/') => `<div class="appbar">
   <a class="icon-btn" href="${url(back)}" aria-label="بازگشت" style="width:38px;height:38px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
-  <strong style="font-family:Peyda;color:var(--navy);font-size:16px">${title}</strong>
+  <strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);font-size:16px">${title}</strong>
   <span style="flex:1"></span>
   <a class="icon-btn" href="${url('app/notifications/')}" aria-label="اعلان‌ها" style="width:38px;height:38px">${icon('bell')}</a>
 </div>`;
