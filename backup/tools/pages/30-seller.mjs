@@ -458,12 +458,12 @@ function shopProfile() {
   ${intro('این همان چیزی است که خریدار در صفحه‌ی عمومی فروشگاهتان می‌بیند. متن معرفی و بنر پیش از نمایش عمومی بررسی می‌شود تا صفحه‌تان همیشه تمیز و مطمئن بماند.')}
   <div style="${COLS}">
     <div style="display:grid;gap:20px">
-      <section class="card" style="padding:0;overflow:hidden">
+      <section class="card seller-shopcard" style="padding:0;overflow:hidden">
         <img src="${img('shop.webp')}" alt="بنر فروشگاه خانه‌ی سبز" style="width:100%;height:190px;object-fit:cover">
-        <div style="padding:22px">
+        <div class="seller-shopcard__in" style="padding:22px">
           <div class="row" style="align-items:flex-start">
             <span class="avatar" style="width:64px;height:64px;font-size:26px">خ</span>
-            <div style="flex:1;min-width:200px"><h2 style="font-size:21px">فروشگاه خانه‌ی سبز</h2>
+            <div class="seller-shopcard__tx" style="flex:1;min-width:200px"><h2 style="font-size:21px">فروشگاه خانه‌ی سبز</h2>
               <p class="pc__rate" style="margin:4px 0">${stars(SHOP.rating)}<span>${fa(SHOP.rating)} از ${fa(SHOP.reviews)} نظر خریداران · تهران · از سال ${SHOP.since}</span></p>
               <div class="row" style="gap:8px">${badge('فروشنده‌ی خوب', 'ok')}${badge('ارسال به‌موقع ۹۶٪', 'info')}${badge('پاسخ‌گویی سریع')}</div></div>
             <a class="btn btn--line" href="${url('shop/')}">${icon('eye')} دیدن صفحه‌ی عمومی</a>
