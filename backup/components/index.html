@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کامپوننت‌های مشترک | دوسر سود</title>
+<meta name="description" content="دوسر سود: بازار آنلاین کالای خانه و جهیزیه، از چند فروشنده، با امکان خرید اقساطی.">
+<link rel="icon" href="../assets/logo/2sarsoud-logo.svg">
+<link rel="stylesheet" href="../assets/css/main.css?v=3"><style>
+/* قاب اپ: روی موبایل تمام‌عرض و تمام‌قد، روی دسکتاپ قاب گوشی وسط صفحه */
+.phone__screen{overflow:hidden}
+.appnav{height:63px;position:relative}
+.a-screen{height:calc(100% - 63px);display:flex;flex-direction:column;background:var(--canvas)}
+.a-screen--full{height:100%}
+.a-scroll{flex:1;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.a-scroll::-webkit-scrollbar{display:none}
+@media (max-width:760px){
+  section.page:has(.phone){padding:0}
+  .wrap:has(>.phone){padding:0}
+  .wrap:has(>.phone)>p,.wrap:has(>.phone)>h1{display:none}
+  .phone{width:100%;border:0;border-radius:0;box-shadow:none}
+  .phone__screen{height:100dvh;min-height:600px}
+}
+.a-wrap{padding:16px 16px 30px}
+.a-sec{margin-top:28px}
+.a-sec__head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.a-sec__head h2{font-size:18px}
+.a-sec__head .link{font-size:13px;white-space:nowrap}
+.a-rail{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 10px;scroll-snap-type:x proximity}
+.a-rail::-webkit-scrollbar{display:none}
+.a-rail>*{scroll-snap-align:start}
+.a-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.a-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.a-note{font-size:12px;color:var(--muted);text-align:center;margin-top:26px;line-height:1.9}
+
+/* کارت کالای اپ */
+.apc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;flex:none;width:158px}
+.apc--grid{width:auto}
+.apc--grid .apc__tag{display:none}
+.apc__img{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1;background:var(--canvas)}
+.apc__img img{width:100%;height:100%;object-fit:cover}
+.apc__off{position:absolute;top:8px;left:8px;background:var(--orange);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px}
+.apc__tag{position:absolute;top:8px;right:8px;background:#fff;color:var(--steel);font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;border:1px solid #D5DFEC}
+.apc h3{font-family:IRANSansX,Tahoma,sans-serif;font-size:13px;font-weight:700;color:var(--text);line-height:1.7;margin:10px 2px 4px;min-height:calc(2*1.7em);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.apc h3 a:hover{color:var(--steel)}
+.apc__rate{font-size:11.5px;color:var(--muted);margin:0 2px;display:flex;gap:4px;align-items:center}
+.apc__old{font-size:12px;color:var(--muted);text-decoration:line-through;margin:6px 2px 0;min-height:1.5em}
+.apc__price{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-weight:700;font-size:16px;color:var(--navy);margin:0 2px 2px}
+.apc__price small{font-family:IRANSansX,Tahoma,sans-serif;font-weight:400;font-size:11px;color:var(--muted)}
+.apc__sellers{font-size:11.5px;color:var(--muted);margin:0 2px}
+
+/* سربرگ و جست‌وجوی اپ */
+.a-top{background:#fff;padding:14px 16px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.a-top__row{display:flex;align-items:center;gap:10px}
+.a-top__row img{width:66px;height:auto}
+.a-city{display:flex;align-items:center;gap:4px;font-size:12.5px;color:var(--muted);margin-right:auto}
+.a-city svg{width:16px;height:16px;fill:none;stroke:var(--steel);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.a-city b{color:var(--navy)}
+.a-bell{position:relative}
+.a-bell .n{position:absolute;top:-5px;left:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--orange);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.a-search{display:flex;align-items:center;gap:9px;background:var(--canvas);border:1.5px solid transparent;border-radius:12px;padding:0 14px;min-height:47px;margin-top:12px;color:var(--muted);font-size:13.5px;width:100%;text-align:right;cursor:pointer}
+.a-search svg{width:19px;height:19px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;flex:none}
+.a-search:focus-within{border-color:var(--steel);background:#fff}
+.a-search input{border:0;background:transparent;outline:0;width:100%;font-size:14px;color:var(--text)}
+.a-search input::placeholder{color:#6B7684}
+
+/* بنرهای اپ */
+.a-banner{flex:none;width:308px;min-height:148px;border-radius:18px;padding:20px;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.a-banner strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:20px;line-height:1.5;position:relative;z-index:1}
+.a-banner span{font-size:13px;color:#DCE4EF;position:relative;z-index:1;line-height:1.85}
+.a-banner .go{font-weight:700;font-size:13px;color:#fff;border-bottom:1.5px solid var(--orange);align-self:flex-start;padding-bottom:1px;position:relative;z-index:1}
+.a-banner--navy{background:var(--navy)}
+.a-banner--navy::before{content:"";position:absolute;top:-64px;left:-56px;width:190px;height:170px;background:var(--steel);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.a-banner--navy::after{content:"";position:absolute;top:-30px;left:-30px;width:94px;height:94px;border:13px solid var(--orange);border-radius:50%}
+.a-banner--steel{background:var(--steel)}
+.a-banner--img{padding:0;justify-content:flex-end}
+.a-banner--img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.a-banner--img .veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,33,58,.88),rgba(15,33,58,.08) 62%)}
+.a-banner--img .in{position:relative;z-index:1;padding:18px 20px;display:flex;flex-direction:column;gap:5px}
+.a-cats{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 8px}
+.a-cats::-webkit-scrollbar{display:none}
+.a-cat{flex:none;width:68px;text-align:center;font-size:12px;font-weight:700;color:var(--navy);line-height:1.6}
+.a-cat img{width:62px;height:62px;border-radius:50%;object-fit:cover;margin:0 auto 7px;border:2px solid #fff;box-shadow:var(--shadow-s);background:var(--tint)}
+.a-offers{background:#FDEEE9;border:1px solid #F6C9BC;border-radius:18px;padding:16px;margin:0 -4px}
+.a-offers .a-sec__head{margin-bottom:12px}
+.a-count .cd{min-width:45px;padding:5px 4px;border-radius:9px}
+.a-count .cd b{font-size:16px}
+.a-count .cd span{font-size:9.5px}
+.a-check{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.a-providers{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.a-providers span{border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:11px 8px;text-align:center;font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-weight:700;color:var(--steel);font-size:14.5px}
+.a-trust{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.a-trust li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:3px}
+.a-trust svg{width:24px;height:24px;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:3px}
+.a-trust strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:14.5px;color:var(--navy)}
+.a-trust span{font-size:12px;color:var(--muted);line-height:1.8}
+.a-post{flex:none;width:228px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.a-post img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.a-post div{padding:13px 15px 15px}
+.a-post h3{font-size:14.5px;line-height:1.65}
+.a-post span{font-size:12px;color:var(--muted)}
+
+/* ردیف‌های فهرستی اپ */
+.a-row{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;width:100%;text-align:right;cursor:pointer}
+.a-row:hover{border-color:#C9D0D9}
+.a-row__ic{width:42px;height:42px;border-radius:12px;background:var(--tint);display:grid;place-items:center;flex:none;color:var(--steel)}
+.a-row__ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.a-row__tx{flex:1;min-width:0}
+.a-row__tx strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:14.5px;color:var(--navy);display:block;line-height:1.6}
+.a-row__tx span{font-size:12.5px;color:var(--muted);line-height:1.8;display:block}
+.a-row .chev{color:#9AA4B1;font-size:19px;flex:none;line-height:1}
+.a-row .n{background:var(--orange);color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 6px;flex:none}
+.a-list{display:grid;gap:10px}
+
+/* نوار چسبان پایین اپ */
+.a-sticky{background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center;box-shadow:0 -10px 26px -20px rgba(15,33,58,.4);flex:none}
+.a-sticky__price{flex:none}
+.a-sticky__price span{font-size:11.5px;color:var(--muted);display:block;line-height:1.6}
+.a-sticky__price strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:18px;color:var(--navy);line-height:1.4}
+.a-sticky__price small{font-family:IRANSansX,Tahoma,sans-serif;font-weight:400;font-size:11px;color:var(--muted)}
+.a-sticky .btn{flex:1;min-height:52px}
+.a-qty button{width:35px;height:39px}
+.a-qty output{min-width:30px}
+
+/* اسپلش و آنبوردینگ */
+.a-splash{flex:1;background:var(--navy);color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:44px 34px;gap:0}
+.a-splash::before{content:"";position:absolute;top:-110px;right:-90px;width:300px;height:264px;background:var(--steel);opacity:.5;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.a-splash::after{content:"";position:absolute;bottom:-86px;left:-66px;width:220px;height:220px;border:30px solid var(--steel);border-radius:50%;opacity:.55}
+.a-splash__mark{display:flex;align-items:center;position:relative;z-index:1;margin-bottom:34px}
+.a-splash__hx{width:104px;height:92px;background:var(--steel);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.a-splash__ln{width:64px;height:3px;background:repeating-linear-gradient(to left,#fff 0 10px,transparent 10px 18px);opacity:.75}
+.a-splash__rg{width:88px;height:88px;border:15px solid var(--orange);border-radius:50%}
+.a-splash img{width:196px;height:auto;position:relative;z-index:1}
+.a-splash h2{color:#fff;font-size:35px;margin-top:16px;position:relative;z-index:1}
+.a-splash p{color:#C9D6E8;font-size:15px;margin-top:10px;line-height:1.95;position:relative;z-index:1;max-width:19em}
+.a-splash__load{width:132px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;margin:38px 0 26px;position:relative;z-index:1}
+.a-splash__load i{display:block;height:100%;width:42%;background:var(--orange);border-radius:3px;animation:a-load 1.5s var(--ease) infinite alternate}
+@keyframes a-load{from{transform:translateX(90px)}to{transform:translateX(-46px)}}
+.a-splash .btn{position:relative;z-index:1;min-width:190px}
+.a-splash small{color:#8FA3BE;font-size:12px;margin-top:18px;position:relative;z-index:1}
+.a-ob{flex:1;display:flex;flex-direction:column;background:#fff;min-height:0}
+.a-ob__skip{align-self:flex-start;margin:16px 18px 0;font-weight:700;font-size:13.5px;color:var(--steel);padding:6px 4px}
+.a-ob__slides{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
+.a-ob__slides::-webkit-scrollbar{display:none}
+.a-ob__slide{flex:none;width:100%;scroll-snap-align:start;padding:14px 26px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow-y:auto;scrollbar-width:none}
+.a-ob__slide::-webkit-scrollbar{display:none}
+.a-ob__img{width:100%;max-width:312px;aspect-ratio:1.06;border-radius:26px;object-fit:cover;background:var(--tint)}
+.a-ob__slide h2{font-size:24px;margin-top:26px;line-height:1.5}
+.a-ob__slide p{color:var(--muted);font-size:14.5px;line-height:2;margin-top:11px;max-width:21em}
+.a-ob__facts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.a-ob__foot{padding:14px 26px calc(24px + env(safe-area-inset-bottom));flex:none}
+.a-dots{display:flex;gap:7px;justify-content:center;margin-bottom:18px}
+.a-dots i{width:8px;height:8px;border-radius:5px;background:#D8DEE6;transition:all .25s var(--ease)}
+.a-dots i.on{width:26px;background:var(--navy)}
+
+/* دسته‌بندی اپ */
+.a-catlayout{display:flex;align-items:flex-start;background:#fff}
+.a-catrail{flex:none;width:88px;background:var(--canvas);border-left:1px solid var(--line);position:sticky;top:0;max-height:min(672px,calc(100dvh - 190px));overflow-y:auto;scrollbar-width:none;padding:8px 0}
+.a-catrail::-webkit-scrollbar{display:none}
+.a-catrail button{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:13px 6px;background:none;border:0;border-right:3px solid transparent;cursor:pointer;font-size:11.5px;color:var(--muted);line-height:1.55;text-align:center}
+.a-catrail button img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--tint)}
+.a-catrail button.on{background:#fff;color:var(--navy);font-weight:700;border-right-color:var(--orange)}
+.a-catpanel{flex:1;min-width:0;padding:16px 14px 30px}
+.a-catpanel[hidden]{display:none}
+.a-catpanel__banner{border-radius:16px;overflow:hidden;position:relative;margin-bottom:16px}
+.a-catpanel__banner img{width:100%;height:118px;object-fit:cover}
+.a-catpanel__banner strong{position:absolute;right:14px;bottom:12px;background:rgba(15,33,58,.88);color:#fff;font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:15px;padding:6px 14px;border-radius:20px}
+.a-subs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.a-subs a{background:var(--canvas);border:1px solid var(--line);border-radius:12px;padding:13px 12px;font-size:13px;font-weight:700;color:var(--navy);text-align:center;line-height:1.7}
+.a-subs a:hover{border-color:var(--navy)}
+
+/* جست‌وجوی اپ */
+.a-chips{display:flex;gap:8px;flex-wrap:wrap}
+.a-chips .chip{font-size:13px;min-height:38px;padding:6px 13px}
+.a-trend{display:grid;gap:2px}
+.a-trend a{display:flex;align-items:center;gap:13px;padding:11px 6px;border-bottom:1px solid var(--line);font-size:14px;color:var(--text)}
+.a-trend a:last-child{border-bottom:0}
+.a-trend b{font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--steel);font-size:16px;width:22px;text-align:center;flex:none}
+.a-trend .chev{margin-right:auto;color:#9AA4B1}
+
+/* کالای اپ */
+.a-gallery{background:#fff}
+.a-gallery .gallery__main{border:0;border-radius:0;aspect-ratio:1.04;cursor:default}
+.a-gallery .gallery__thumbs{padding:12px 16px 4px;margin:0;overflow-x:auto;scrollbar-width:none}
+.a-gallery .gallery__thumbs::-webkit-scrollbar{display:none}
+.a-gallery .gallery__thumbs button{width:64px;height:54px;flex:none}
+.a-offer{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer}
+.a-offer:has(input:checked){border-color:var(--navy);box-shadow:var(--shadow-s)}
+.a-offer input{position:absolute;opacity:0}
+.a-offer .avatar{width:44px;height:44px;font-size:17px;border-radius:12px}
+.a-offer__tx{flex:1;min-width:0}
+.a-offer__tx strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:14px;color:var(--navy)}
+.a-offer__price{text-align:left;flex:none}
+.a-offer__price strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:16px;color:var(--navy);display:block;line-height:1.5}
+.a-offer__price span{font-size:11px;color:var(--muted)}
+
+/* سبد و تسویه‌ی اپ */
+.a-cartitem{display:flex;gap:13px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:11px}
+.a-cartitem img{width:82px;height:82px;border-radius:11px;object-fit:cover;background:var(--canvas);flex:none}
+.a-cartitem h3{font-family:IRANSansX,Tahoma,sans-serif;font-size:13.5px;font-weight:700;color:var(--text);line-height:1.75}
+.a-pick{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;margin-bottom:10px;cursor:pointer}
+.a-pick:has(input:checked){border-color:var(--navy);background:#FBFCFE}
+.a-pick input{position:absolute;opacity:0}
+.a-pick .dot{width:21px;height:21px;border-radius:50%;border:1.5px solid #B9C2CE;flex:none;margin-top:3px;background:#fff}
+.a-pick:has(input:checked) .dot{background:var(--navy);box-shadow:inset 0 0 0 4px #fff;border-color:var(--navy)}
+.a-pick__tx{flex:1;min-width:0}
+.a-pick__tx strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:14.5px;color:var(--navy);display:block}
+.a-pick__tx>span{font-size:12.5px;color:var(--muted);line-height:1.85;display:block}
+.a-steps{display:flex;align-items:center;gap:7px;margin-bottom:18px}
+.a-steps li{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted)}
+.a-steps .dot-n{width:27px;height:27px;border-radius:50%;border:2px solid #C9D0D9;display:grid;place-items:center;font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-weight:700;font-size:12.5px;background:#fff;flex:none}
+.a-steps li.on{color:var(--navy);font-weight:700}
+.a-steps li.on .dot-n{border-color:var(--orange);color:var(--orange-d)}
+.a-steps li.done .dot-n{background:var(--navy);border-color:var(--navy);color:#fff}
+.a-steps .bar-l{flex:1;height:2px;background:var(--line);min-width:14px}
+.a-prov{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.a-prov label{cursor:pointer}
+.a-prov input{position:absolute;opacity:0}
+.a-prov span{display:flex;justify-content:center;align-items:center;min-height:46px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-weight:700;font-size:13.5px;color:var(--muted)}
+.a-prov input:checked+span{border-color:var(--navy);color:var(--navy);background:var(--tint)}
+
+/* حساب و اعلان اپ */
+.a-profile{background:var(--navy);color:#fff;border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.a-profile::after{content:"";position:absolute;left:-44px;top:-44px;width:140px;height:140px;border:18px solid var(--orange);border-radius:50%}
+.a-profile__row{display:flex;gap:14px;align-items:center;position:relative;z-index:1}
+.a-profile .avatar{width:58px;height:58px;font-size:23px;background:var(--steel);border:2px solid rgba(255,255,255,.35)}
+.a-profile strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:18px;display:block}
+.a-profile span{font-size:12.5px;color:#C9D6E8}
+.a-profile__stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;position:relative;z-index:1}
+.a-profile__stats div{background:rgba(255,255,255,.09);border-radius:13px;padding:11px 8px;text-align:center}
+.a-profile__stats b{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:16px;display:block;line-height:1.5}
+.a-profile__stats small{font-size:11px;color:#C9D6E8}
+.a-clubbar{height:8px;background:var(--tint);border-radius:4px;overflow:hidden;margin-top:10px}
+.a-clubbar i{display:block;height:100%;background:var(--navy);border-radius:4px}
+.a-orders{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.a-orders a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 4px 11px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.6;position:relative}
+.a-orders svg{width:23px;height:23px;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 5px}
+.a-orders .n{position:absolute;top:7px;left:7px;background:var(--orange);color:#fff;font-size:10.5px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 5px}
+.a-notif{display:flex;gap:13px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin-bottom:10px;position:relative}
+.a-notif.unread{border-color:#D5DFEC;background:#FBFCFE}
+.a-notif.unread::before{content:"";position:absolute;top:16px;left:14px;width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.a-notif__ic{width:44px;height:44px;border-radius:13px;background:var(--tint);display:grid;place-items:center;flex:none;color:var(--steel)}
+.a-notif__ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.a-notif strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:14.5px;color:var(--navy);display:block;line-height:1.65;padding-left:16px}
+.a-notif p{font-size:13px;color:var(--muted);line-height:1.9;margin-top:3px}
+.a-notif time{font-size:11.5px;color:#8A94A3;display:block;margin-top:7px}
+
+/* ایمیل‌های سیستمی */
+.sys-intro{max-width:52em}
+.sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.sys-mail{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-s)}
+.sys-mail__meta{padding:16px 20px;border-bottom:1px solid var(--line);background:var(--canvas)}
+.sys-mail__meta .subj{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-weight:700;color:var(--navy);font-size:15.5px;line-height:1.7}
+.sys-mail__meta .from{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.sys-mail__meta .avatar{width:34px;height:34px;font-size:14px;border-radius:10px}
+.sys-mail__body{padding:0 0 22px}
+.sys-mail__head{background:var(--navy);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sys-mail__head img{width:104px;height:auto}
+.sys-mail__head span{color:#C9D6E8;font-size:12px}
+.sys-mail__in{padding:24px 24px 0;font-size:14.5px;line-height:2;color:var(--text)}
+.sys-mail__in h3{font-size:19px;margin-bottom:10px}
+.sys-mail__in p{margin-bottom:12px;color:var(--muted)}
+.sys-mail__in p b{color:var(--navy)}
+.sys-code{display:flex;gap:8px;direction:ltr;justify-content:center;margin:20px 0}
+.sys-code i{width:46px;height:56px;border:1.5px solid #D5DFEC;background:var(--tint);border-radius:12px;display:grid;place-items:center;font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-weight:700;font-size:24px;color:var(--navy);font-style:normal}
+.sys-items{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0}
+.sys-items .it{display:flex;gap:13px;align-items:center;padding:13px 15px}
+.sys-items .it+.it{border-top:1px solid var(--line)}
+.sys-items img{width:56px;height:50px;border-radius:9px;object-fit:cover;background:var(--canvas);flex:none}
+.sys-items strong{font-size:13.5px;color:var(--navy);display:block;line-height:1.7}
+.sys-items span{font-size:12px;color:var(--muted)}
+.sys-items .pr{margin-right:auto;font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-weight:700;color:var(--navy);font-size:14px;white-space:nowrap}
+.sys-mail__foot{margin:22px 24px 0;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:2}
+.sys-mail__foot a{color:var(--steel);font-weight:700}
+.sys-vars{margin-top:40px}
+@media (max-width:980px){.sys-grid{grid-template-columns:1fr}}
+
+/* پیامک‌ها */
+.sms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:start}
+.sms-phone{width:100%;max-width:330px;margin:0 auto;background:#E9EDF2;border-radius:36px;border:9px solid #10151d;overflow:hidden;box-shadow:var(--shadow-m)}
+.sms-phone__head{background:#fff;padding:14px 18px 12px;text-align:center;border-bottom:1px solid var(--line)}
+.sms-phone__head .avatar{width:46px;height:46px;font-size:18px;margin:0 auto 7px;border-radius:50%}
+.sms-phone__head strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);font-size:14.5px;display:block}
+.sms-phone__head span{font-size:11.5px;color:var(--muted)}
+.sms-phone__body{padding:18px 15px 22px;min-height:300px}
+.sms-day{text-align:center;font-size:11px;color:#8A94A3;margin-bottom:14px}
+.sms-bubble{background:#fff;border-radius:18px;border-bottom-right-radius:5px;padding:13px 15px;font-size:13.5px;line-height:2;color:var(--text);box-shadow:0 1px 3px rgba(15,33,58,.08);max-width:94%}
+.sms-bubble b{color:var(--navy)}
+.sms-bubble .code{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-weight:700;font-size:21px;color:var(--navy);letter-spacing:2px;display:block;text-align:center;padding:6px 0 2px}
+.sms-bubble a{color:var(--steel);font-weight:700;word-break:break-all}
+.sms-time{font-size:11px;color:#8A94A3;margin-top:7px;padding-right:6px}
+.sms-cap{text-align:center;margin-top:14px}
+.sms-cap strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);font-size:15px;display:block}
+.sms-cap span{font-size:12.5px;color:var(--muted)}
+@media (max-width:1100px){.sms-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.sms-grid{grid-template-columns:1fr}}
+
+/* نمایشگاه کامپوننت‌ها */
+.cmp-nav{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:126px;z-index:10;background:var(--canvas);padding:12px 0}
+.cmp-sec{margin-top:44px;scroll-margin-top:190px}
+.cmp-sec>h2{font-size:24px;margin-bottom:6px}
+.cmp-sec>.sub{color:var(--muted);font-size:14px;margin-bottom:18px;max-width:46em;line-height:1.95}
+.cmp-box{background:#fff;border:1px solid var(--line);border-radius:var(--r-m);padding:24px}
+.cmp-box+.cmp-box{margin-top:16px}
+.cmp-box h3{font-size:16px;margin-bottom:16px}
+.cmp-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.cmp-lbl{font-size:12px;color:var(--muted);display:block;margin-top:8px;text-align:center}
+.cmp-swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cmp-swatch{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.cmp-swatch i{display:block;height:74px}
+.cmp-swatch div{padding:11px 14px;font-size:12.5px;color:var(--muted);line-height:1.8}
+.cmp-swatch b{font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);font-size:13.5px;display:block}
+.cmp-type div{padding:13px 0;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.cmp-type div:last-child{border-bottom:0}
+.cmp-type small{color:var(--muted);font-size:12px;white-space:nowrap}
+.cmp-spin{width:17px;height:17px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:cmp-rot .7s linear infinite;flex:none}
+@keyframes cmp-rot{to{transform:rotate(360deg)}}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.cmp-skel-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.cmp-sec .grid>*{min-width:0}
+.otp{gap:8px}
+.otp input{width:min(54px,12vw);height:min(60px,13.5vw)}
+@media (max-width:900px){.cmp-swatches{grid-template-columns:1fr 1fr}.cmp-nav{top:0;position:static}}
+</style>
+</head><body>
+
+<a class="skip" href="#main">رفتن به محتوای اصلی</a>
+<div class="topbar"><div class="wrap topbar__in">
+  <span>ارسال رایگان برای خریدهای بالای ۵ میلیون تومان</span><span class="dot" aria-hidden="true"></span>
+  <span>پشتیبانی شبانه‌روزی، همه‌ی روزهای هفته</span><span class="dot hide-sm" aria-hidden="true"></span>
+  <span class="hide-sm">ارسال در تهران و اصفهان</span>
+</div></div>
+<header class="header">
+  <div class="wrap header__in">
+    <button class="icon-btn burger-btn" type="button" data-open-menu aria-label="منوی دسته‌بندی‌ها" aria-expanded="false"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../" aria-label="دوسر سود، صفحه‌ی اصلی">
+      <img src="../assets/logo/2sarsoud-logo.svg" alt="" width="92" height="35">
+      <span class="brand__name">دوسر سود</span>
+    </a>
+    <div class="search" role="search">
+      <svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="جست‌وجو در کالاهای خانه" aria-label="جست‌وجو" autocomplete="off">
+      <div class="suggest" id="suggest" role="listbox" aria-label="پیشنهادهای جست‌وجو"></div>
+    </div>
+    <div class="header__actions">
+      <a class="icon-btn bell-btn" href="../account/notifications/" aria-label="اعلان‌ها"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0112 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 004 0"/></svg></a>
+      <a class="btn btn--line login-btn" href="../login/">ورود | ثبت‌نام</a>
+      <a class="icon-btn login-ic" href="../login/" aria-label="ورود یا ثبت‌نام"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></a>
+      <button class="cart" type="button" data-open-cart aria-label="سبد خرید">
+        <svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="cart__n" data-cart-count>۲</span>
+      </button>
+    </div>
+  </div>
+  <nav class="nav" aria-label="دسته‌بندی‌ها"><div class="wrap nav__in">
+    <a class="nav__all" href="../category/" data-mega-btn aria-expanded="false" aria-haspopup="true"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>همه‌ی دسته‌ها</a>
+    <a href="../jahizieh/" class="nav__hl">جهیزیه</a><a href="../category/" class="">لوازم خانگی بزرگ</a><a href="../category/" class="">مبلمان</a><a href="../category/" class="">آشپزخانه</a><a href="../category/" class="">فرش</a><a href="../category/" class="">کالای خواب</a><a href="../category/" class="">روشنایی</a><a href="../offers/" class="nav__quick">پیشنهادهای شگفت‌انگیز</a><a href="../instalments/" class="nav__quick">خرید اقساطی</a><a href="../aris/" class="nav__quick">آریس</a>
+    <a class="nav__sell" href="../sell/" style="margin-right:auto;font-weight:700;color:var(--navy)">فروشنده شوید</a>
+  </div></nav>
+  <div class="mega" id="mega"><div class="wrap mega__in">
+    <div class="mega__cats"><a href="../category/" data-mega="appliances" class="on"><img src="../assets/img/cat-appliances.webp" alt="" loading="lazy">لوازم خانگی بزرگ<span class="mega__chev" aria-hidden="true">‹</span></a><a href="../category/" data-mega="furniture" class=""><img src="../assets/img/cat-furniture.webp" alt="" loading="lazy">مبلمان<span class="mega__chev" aria-hidden="true">‹</span></a><a href="../category/" data-mega="carpet" class=""><img src="../assets/img/carpet.webp" alt="" loading="lazy">فرش و گلیم<span class="mega__chev" aria-hidden="true">‹</span></a><a href="../category/" data-mega="kitchen" class=""><img src="../assets/img/cat-dishes.webp" alt="" loading="lazy">آشپزخانه و ظروف<span class="mega__chev" aria-hidden="true">‹</span></a><a href="../category/" data-mega="bedroom" class=""><img src="../assets/img/cat-bedroom.webp" alt="" loading="lazy">کالای خواب<span class="mega__chev" aria-hidden="true">‹</span></a><a href="../category/" data-mega="lighting" class=""><img src="../assets/img/cat-lighting.webp" alt="" loading="lazy">روشنایی<span class="mega__chev" aria-hidden="true">‹</span></a><a href="../category/" data-mega="tv" class=""><img src="../assets/img/cat-tv.webp" alt="" loading="lazy">صوتی و تصویری<span class="mega__chev" aria-hidden="true">‹</span></a><a href="../category/" data-mega="small" class=""><img src="../assets/img/robot.webp" alt="" loading="lazy">لوازم برقی کوچک<span class="mega__chev" aria-hidden="true">‹</span></a></div>
+    <div>
+    <div class="mega__panel" data-mega-panel="appliances" >
+      <div class="mega__panel-head"><h3>لوازم خانگی بزرگ</h3><a href="../category/">مشاهده‌ی همه</a></div>
+      <div class="mega__links"><a href="../category/">یخچال و فریزر</a><a href="../category/">ماشین لباسشویی</a><a href="../category/">اجاق گاز</a><a href="../category/">ماشین ظرفشویی</a><a href="../category/">کولر گازی</a></div>
+      <div class="mega__quick">
+        <a class="chip" href="../offers/">پیشنهادهای شگفت‌انگیز</a>
+        <a class="chip" href="../discounts/">تخفیف‌دارها</a>
+        <a class="chip" href="../bestsellers/">پرفروش‌ها</a>
+        <a class="chip" href="../new/">تازه‌ها</a>
+      </div>
+    </div>
+    <div class="mega__panel" data-mega-panel="furniture" hidden>
+      <div class="mega__panel-head"><h3>مبلمان</h3><a href="../category/">مشاهده‌ی همه</a></div>
+      <div class="mega__links"><a href="../category/">مبل راحتی</a><a href="../category/">میز ناهارخوری</a><a href="../category/">کمد و دراور</a><a href="../category/">میز تلویزیون</a><a href="../category/">کتابخانه</a></div>
+      <div class="mega__quick">
+        <a class="chip" href="../offers/">پیشنهادهای شگفت‌انگیز</a>
+        <a class="chip" href="../discounts/">تخفیف‌دارها</a>
+        <a class="chip" href="../bestsellers/">پرفروش‌ها</a>
+        <a class="chip" href="../new/">تازه‌ها</a>
+      </div>
+    </div>
+    <div class="mega__panel" data-mega-panel="carpet" hidden>
+      <div class="mega__panel-head"><h3>فرش و گلیم</h3><a href="../category/">مشاهده‌ی همه</a></div>
+      <div class="mega__links"><a href="../category/">فرش ماشینی</a><a href="../category/">فرش دستباف</a><a href="../category/">گلیم و جاجیم</a><a href="../category/">پادری</a></div>
+      <div class="mega__quick">
+        <a class="chip" href="../offers/">پیشنهادهای شگفت‌انگیز</a>
+        <a class="chip" href="../discounts/">تخفیف‌دارها</a>
+        <a class="chip" href="../bestsellers/">پرفروش‌ها</a>
+        <a class="chip" href="../new/">تازه‌ها</a>
+      </div>
+    </div>
+    <div class="mega__panel" data-mega-panel="kitchen" hidden>
+      <div class="mega__panel-head"><h3>آشپزخانه و ظروف</h3><a href="../category/">مشاهده‌ی همه</a></div>
+      <div class="mega__links"><a href="../category/">سرویس قابلمه</a><a href="../category/">سرویس غذاخوری</a><a href="../category/">لوازم پذیرایی</a><a href="../category/">ابزار آشپزخانه</a></div>
+      <div class="mega__quick">
+        <a class="chip" href="../offers/">پیشنهادهای شگفت‌انگیز</a>
+        <a class="chip" href="../discounts/">تخفیف‌دارها</a>
+        <a class="chip" href="../bestsellers/">پرفروش‌ها</a>
+        <a class="chip" href="../new/">تازه‌ها</a>
+      </div>
+    </div>
+    <div class="mega__panel" data-mega-panel="bedroom" hidden>
+      <div class="mega__panel-head"><h3>کالای خواب</h3><a href="../category/">مشاهده‌ی همه</a></div>
+      <div class="mega__links"><a href="../category/">تخت و سرویس خواب</a><a href="../category/">تشک</a><a href="../category/">روتختی و ملحفه</a><a href="../category/">بالش و پتو</a></div>
+      <div class="mega__quick">
+        <a class="chip" href="../offers/">پیشنهادهای شگفت‌انگیز</a>
+        <a class="chip" href="../discounts/">تخفیف‌دارها</a>
+        <a class="chip" href="../bestsellers/">پرفروش‌ها</a>
+        <a class="chip" href="../new/">تازه‌ها</a>
+      </div>
+    </div>
+    <div class="mega__panel" data-mega-panel="lighting" hidden>
+      <div class="mega__panel-head"><h3>روشنایی</h3><a href="../category/">مشاهده‌ی همه</a></div>
+      <div class="mega__links"><a href="../category/">لوستر</a><a href="../category/">آباژور</a><a href="../category/">چراغ دیواری</a><a href="../category/">لامپ و ریسه</a></div>
+      <div class="mega__quick">
+        <a class="chip" href="../offers/">پیشنهادهای شگفت‌انگیز</a>
+        <a class="chip" href="../discounts/">تخفیف‌دارها</a>
+        <a class="chip" href="../bestsellers/">پرفروش‌ها</a>
+        <a class="chip" href="../new/">تازه‌ها</a>
+      </div>
+    </div>
+    <div class="mega__panel" data-mega-panel="tv" hidden>
+      <div class="mega__panel-head"><h3>صوتی و تصویری</h3><a href="../category/">مشاهده‌ی همه</a></div>
+      <div class="mega__links"><a href="../category/">تلویزیون</a><a href="../category/">ساندبار</a><a href="../category/">هدفون و اسپیکر</a></div>
+      <div class="mega__quick">
+        <a class="chip" href="../offers/">پیشنهادهای شگفت‌انگیز</a>
+        <a class="chip" href="../discounts/">تخفیف‌دارها</a>
+        <a class="chip" href="../bestsellers/">پرفروش‌ها</a>
+        <a class="chip" href="../new/">تازه‌ها</a>
+      </div>
+    </div>
+    <div class="mega__panel" data-mega-panel="small" hidden>
+      <div class="mega__panel-head"><h3>لوازم برقی کوچک</h3><a href="../category/">مشاهده‌ی همه</a></div>
+      <div class="mega__links"><a href="../category/">جاروبرقی و رباتیک</a><a href="../category/">قهوه‌ساز</a><a href="../category/">غذاساز</a><a href="../category/">اتو و بخارشوی</a></div>
+      <div class="mega__quick">
+        <a class="chip" href="../offers/">پیشنهادهای شگفت‌انگیز</a>
+        <a class="chip" href="../discounts/">تخفیف‌دارها</a>
+        <a class="chip" href="../bestsellers/">پرفروش‌ها</a>
+        <a class="chip" href="../new/">تازه‌ها</a>
+      </div>
+    </div></div>
+    <div class="mega__feature">
+      <img src="../assets/img/hero.webp" alt="" loading="lazy">
+      <span class="badge">جهیزیه</span>
+      <strong>جهیزیه‌تان را یک‌جا بچینید</strong>
+      <p>چک‌لیست جهیزیه را کامل کنید و هر کالا را از چند فروشنده، نقدی یا قسطی بخرید.</p>
+      <a href="../jahizieh/">دیدن چک‌لیست جهیزیه</a>
+    </div>
+  </div></div>
+</header>
+<aside class="mdrawer" id="mobile-menu" aria-label="منوی دسته‌بندی‌ها" aria-hidden="true">
+  <div class="mdrawer__head">
+    <img src="../assets/logo/2sarsoud-logo.svg" alt="">
+    <strong>دوسر سود</strong>
+    <button class="icon-btn" type="button" data-close aria-label="بستن منو"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="mdrawer__body">
+    <a class="btn btn--navy btn--block" href="../login/" style="margin-bottom:14px">ورود | ثبت‌نام</a>
+    <div class="mdrawer__quick">
+      <a href="../cart/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>سبد خرید</a>
+      <a href="../account/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>حساب من</a>
+      <a href="../track-order/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg>پیگیری سفارش</a>
+    </div>
+    <p class="mdrawer__title">دسته‌بندی‌ها</p>
+    
+    <div class="mcat">
+      <button class="mcat__btn" type="button" data-mcat aria-expanded="false">
+        <img src="../assets/img/cat-appliances.webp" alt="" loading="lazy">لوازم خانگی بزرگ
+        <svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mcat__subs"><a href="../category/">یخچال و فریزر</a><a href="../category/">ماشین لباسشویی</a><a href="../category/">اجاق گاز</a><a href="../category/">ماشین ظرفشویی</a><a href="../category/">کولر گازی</a>
+        <a href="../category/">همه‌ی لوازم خانگی بزرگ</a></div>
+    </div>
+    <div class="mcat">
+      <button class="mcat__btn" type="button" data-mcat aria-expanded="false">
+        <img src="../assets/img/cat-furniture.webp" alt="" loading="lazy">مبلمان
+        <svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mcat__subs"><a href="../category/">مبل راحتی</a><a href="../category/">میز ناهارخوری</a><a href="../category/">کمد و دراور</a><a href="../category/">میز تلویزیون</a><a href="../category/">کتابخانه</a>
+        <a href="../category/">همه‌ی مبلمان</a></div>
+    </div>
+    <div class="mcat">
+      <button class="mcat__btn" type="button" data-mcat aria-expanded="false">
+        <img src="../assets/img/carpet.webp" alt="" loading="lazy">فرش و گلیم
+        <svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mcat__subs"><a href="../category/">فرش ماشینی</a><a href="../category/">فرش دستباف</a><a href="../category/">گلیم و جاجیم</a><a href="../category/">پادری</a>
+        <a href="../category/">همه‌ی فرش و گلیم</a></div>
+    </div>
+    <div class="mcat">
+      <button class="mcat__btn" type="button" data-mcat aria-expanded="false">
+        <img src="../assets/img/cat-dishes.webp" alt="" loading="lazy">آشپزخانه و ظروف
+        <svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mcat__subs"><a href="../category/">سرویس قابلمه</a><a href="../category/">سرویس غذاخوری</a><a href="../category/">لوازم پذیرایی</a><a href="../category/">ابزار آشپزخانه</a>
+        <a href="../category/">همه‌ی آشپزخانه و ظروف</a></div>
+    </div>
+    <div class="mcat">
+      <button class="mcat__btn" type="button" data-mcat aria-expanded="false">
+        <img src="../assets/img/cat-bedroom.webp" alt="" loading="lazy">کالای خواب
+        <svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mcat__subs"><a href="../category/">تخت و سرویس خواب</a><a href="../category/">تشک</a><a href="../category/">روتختی و ملحفه</a><a href="../category/">بالش و پتو</a>
+        <a href="../category/">همه‌ی کالای خواب</a></div>
+    </div>
+    <div class="mcat">
+      <button class="mcat__btn" type="button" data-mcat aria-expanded="false">
+        <img src="../assets/img/cat-lighting.webp" alt="" loading="lazy">روشنایی
+        <svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mcat__subs"><a href="../category/">لوستر</a><a href="../category/">آباژور</a><a href="../category/">چراغ دیواری</a><a href="../category/">لامپ و ریسه</a>
+        <a href="../category/">همه‌ی روشنایی</a></div>
+    </div>
+    <div class="mcat">
+      <button class="mcat__btn" type="button" data-mcat aria-expanded="false">
+        <img src="../assets/img/cat-tv.webp" alt="" loading="lazy">صوتی و تصویری
+        <svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mcat__subs"><a href="../category/">تلویزیون</a><a href="../category/">ساندبار</a><a href="../category/">هدفون و اسپیکر</a>
+        <a href="../category/">همه‌ی صوتی و تصویری</a></div>
+    </div>
+    <div class="mcat">
+      <button class="mcat__btn" type="button" data-mcat aria-expanded="false">
+        <img src="../assets/img/robot.webp" alt="" loading="lazy">لوازم برقی کوچک
+        <svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mcat__subs"><a href="../category/">جاروبرقی و رباتیک</a><a href="../category/">قهوه‌ساز</a><a href="../category/">غذاساز</a><a href="../category/">اتو و بخارشوی</a>
+        <a href="../category/">همه‌ی لوازم برقی کوچک</a></div>
+    </div>
+    <nav class="mdrawer__links" aria-label="پیوندهای سریع">
+      <a class="hl" href="../jahizieh/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>چک‌لیست جهیزیه</a>
+      <a href="../offers/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg>پیشنهادهای شگفت‌انگیز</a>
+      <a href="../instalments/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>خرید اقساطی</a>
+      <a href="../aris/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>آریس؛ دیدن فرش در خانه</a>
+      <a href="../sell/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l1.5-5h13L20 10"/><path d="M4 10a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0 2.7 2.7 0 005.3 0"/><path d="M5.5 13.5V20h13v-6.5M9.5 20v-4h5v4"/></svg>فروشنده شوید</a>
+      <a href="../ui-index/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>فهرست همه‌ی صفحه‌ها</a>
+    </nav>
+  </div>
+</aside>
+<main id="main"><section class="page"><div class="wrap">
+    <nav class="crumbs" aria-label="مسیر صفحه"><a href="../">خانه</a><span class="sep">‹</span><a href="../components/">فنی و سیستمی</a><span class="sep">‹</span><span aria-current="page">کامپوننت‌های مشترک</span></nav>
+    <div class="page__head sys-intro">
+      <p class="eyebrow"><span class="motif" aria-hidden="true"><i class="hx"></i><i class="ln"></i><i class="rg"></i></span>سیستم طراحی دوسر سود</p>
+      <h1>کامپوننت‌های مشترک</h1>
+      <p class="page__sub">نمایشگاه زنده‌ی همه‌ی کامپوننت‌ها برای تیم طراحی و توسعه؛ همان قطعه‌هایی که در سایت، پنل‌ها و اپ به کار می‌روند. راست‌به‌چپ، رقم فارسی و فونت‌های پیداست برای عنوان و ایران‌سنس برای متن. در هر نما حداکثر یک دکمه‌ی نارنجی قوی می‌آید.</p>
+    </div>
+    <nav class="cmp-nav" aria-label="بخش‌های نمایشگاه">
+      <a class="chip" href="#cmp-color">رنگ و تایپوگرافی</a><a class="chip" href="#cmp-btn">دکمه‌ها</a><a class="chip" href="#cmp-form">ورودی‌ها</a><a class="chip" href="#cmp-card">کارت‌ها</a><a class="chip" href="#cmp-data">جدول و ناوبری</a><a class="chip" href="#cmp-state">حالت‌ها</a><a class="chip" href="#cmp-overlay">مودال و اعلان</a>
+    </nav>
+
+    <section class="cmp-sec" id="cmp-color">
+      <h2>رنگ و تایپوگرافی</h2>
+      <p class="sub">هویت دوسر سود: سرمه‌ای و نارنجی روی بوم روشن، با نشانه‌ی شش‌ضلعی و حلقه. عنوان‌ها با فونت پیدا و متن با ایران‌سنس نوشته می‌شود.</p>
+      <div class="cmp-swatches">
+        <div class="cmp-swatch"><i style="background:#0F213A"></i>
+          <div><b>سرمه‌ای</b><span dir="ltr">#0F213A</span><br>رنگ اصلی برند، عنوان و دکمه‌ی تیره</div></div><div class="cmp-swatch"><i style="background:#F54927"></i>
+          <div><b>نارنجی</b><span dir="ltr">#F54927</span><br>فقط اقدام اصلی هر نما و حلقه‌ی نشان</div></div><div class="cmp-swatch"><i style="background:#1E4273"></i>
+          <div><b>آبی فولادی</b><span dir="ltr">#1E4273</span><br>پیوند، آیکون و سطح دوم</div></div><div class="cmp-swatch"><i style="background:#F8F7F5"></i>
+          <div><b>پس‌زمینه</b><span dir="ltr">#F8F7F5</span><br>بوم صفحه‌ها</div></div><div class="cmp-swatch"><i style="background:#EEF3F9"></i>
+          <div><b>رنگ ملایم</b><span dir="ltr">#EEF3F9</span><br>سطح کارت و حالت انتخاب</div></div><div class="cmp-swatch"><i style="background:#141C24"></i>
+          <div><b>متن</b><span dir="ltr">#141C24</span><br>متن اصلی</div></div><div class="cmp-swatch"><i style="background:#4A5666"></i>
+          <div><b>متن کم‌رنگ</b><span dir="ltr">#4A5666</span><br>توضیح و متن دوم</div></div><div class="cmp-swatch"><i style="background:#E3E6EA"></i>
+          <div><b>خط جداکننده</b><span dir="ltr">#E3E6EA</span><br>حاشیه‌ی کارت و جدول</div></div>
+      </div>
+      <div class="cmp-box mt">
+        <h3>نشانه و سربرگ بخش</h3>
+        <div class="cmp-row" style="gap:34px">
+          <div><p class="eyebrow"><span class="motif" aria-hidden="true"><i class="hx"></i><i class="ln"></i><i class="rg"></i></span>برای خانه‌ی تازه</p><span class="cmp-lbl">سربرگ بخش روی روشن</span></div>
+          <div style="background:var(--navy);border-radius:14px;padding:18px 22px 6px"><p class="eyebrow eyebrow--light"><span class="motif" aria-hidden="true"><i class="hx"></i><i class="ln"></i><i class="rg"></i></span>خرید اقساطی</p><span class="cmp-lbl" style="color:#C9D6E8">سربرگ بخش روی سرمه‌ای</span></div>
+          <div><span class="motif" style="font-size:20px"><i class="hx" style="width:22px;height:20px"></i><i class="ln" style="width:58px"></i><i class="rg" style="width:20px;height:20px;border-width:4px"></i></span>
+            <span class="cmp-lbl">شش‌ضلعی، خط و حلقه</span></div>
+        </div>
+      </div>
+      <div class="cmp-box">
+        <h3>مقیاس تایپوگرافی</h3>
+        <div class="cmp-type">
+          <div><h1 style="font-size:40px">جهیزیه‌تان را یک‌جا بچینید</h1><small>عنوان اصلی · پیدا · ۴۰ تا ۶۰</small></div>
+          <div><h2 style="font-size:30px">پیشنهادهای شگفت‌انگیز</h2><small>عنوان بخش · پیدا · ۳۰ تا ۳۴</small></div>
+          <div><h3 style="font-size:20px">پیشنهاد فروشنده‌ها</h3><small>عنوان کارت · پیدا · ۱۸ تا ۲۰</small></div>
+          <div><p style="font-size:16px;line-height:1.95">از یخچال و اجاق تا فرش و مبل، از چند فروشنده‌ی مختلف در یک سبد.</p><small>متن اصلی · ایران‌سنس · ۱۵ تا ۱۶</small></div>
+          <div><p class="small muted">ارسال رایگان برای خریدهای بالای ۵ میلیون تومان است.</p><small>متن کوچک · ایران‌سنس · ۱۳</small></div>
+          <div><strong class="num" style="font-size:24px">۲۱٬۵۰۰٬۰۰۰ تومان</strong><small>قیمت · پیدا · رقم فارسی</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cmp-sec" id="cmp-btn">
+      <h2>دکمه‌ها و حالت‌ها</h2>
+      <p class="sub">دکمه‌ی نارنجی فقط برای اقدام اصلی همان نماست. بقیه‌ی اقدام‌ها سرمه‌ای، خطی یا پیوند ساده‌اند.</p>
+      <div class="cmp-box">
+        <h3>انواع دکمه</h3>
+        <div class="cmp-row">
+          <div><button class="btn btn--primary" type="button">افزودن به سبد خرید</button><span class="cmp-lbl">اصلی نارنجی</span></div>
+          <div><button class="btn btn--navy" type="button">دیدن فروشگاه</button><span class="cmp-lbl">سرمه‌ای</span></div>
+          <div><button class="btn btn--ghost" type="button">خرید اقساطی چطور است؟</button><span class="cmp-lbl">حاشیه‌دار</span></div>
+          <div><button class="btn btn--line" type="button">فیلترها</button><span class="cmp-lbl">خطی کوچک</span></div>
+          <div style="background:var(--navy);border-radius:14px;padding:14px"><button class="btn btn--white" type="button">ثبت‌نام فروشنده</button><span class="cmp-lbl" style="color:#C9D6E8">سفید روی سرمه‌ای</span></div>
+          <div><a class="link" href="../instalments/">شرایط هر کدام</a><span class="cmp-lbl">پیوند</span></div>
+        </div>
+      </div>
+      <div class="cmp-box">
+        <h3>حالت‌ها و دکمه‌ی آیکونی</h3>
+        <div class="cmp-row">
+          <div><button class="btn btn--primary" type="button" disabled>در حال آماده‌سازی</button><span class="cmp-lbl">غیرفعال</span></div>
+          <div><button class="btn btn--navy" type="button"><span class="cmp-spin" aria-hidden="true"></span> در حال ارسال</button><span class="cmp-lbl">در حال بارگذاری</span></div>
+          <div><button class="btn btn--line" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> فیلترها</button><span class="cmp-lbl">با آیکون</span></div>
+          <div><button class="icon-btn" type="button" aria-label="علاقه‌مندی"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-9.3-9A5.2 5.2 0 0112 6a5.2 5.2 0 019.3 5C19 15.7 12 20 12 20z"/></svg></button><span class="cmp-lbl">آیکونی</span></div>
+          <div><button class="icon-btn" type="button" aria-label="اعلان‌ها"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0112 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 004 0"/></svg></button><span class="cmp-lbl">آیکونی</span></div>
+          <div><span class="qty"><button type="button" data-qty="-1" aria-label="کم کردن">−</button><output>۱</output><button type="button" data-qty="1" aria-label="زیاد کردن">+</button></span><span class="cmp-lbl">تعداد</span></div>
+        </div>
+        <div class="mt" style="max-width:420px"><button class="btn btn--navy btn--block" type="button">دکمه‌ی تمام‌عرض</button></div>
+      </div>
+    </section>
+
+    <section class="cmp-sec" id="cmp-form">
+      <h2>ورودی‌ها و فرم</h2>
+      <p class="sub">فرم‌ها کوتاه‌اند و فقط اطلاعات لازم را می‌خواهند. خطا همان‌جا و ساده نشان داده می‌شود و اطلاعات واردشده پاک نمی‌شود.</p>
+      <div class="grid grid--2">
+        <div class="cmp-box" style="margin:0">
+          <h3>ورودی‌های متنی</h3>
+          <form data-demo-form data-toast="فرم نمونه ثبت شد.">
+            <div class="field"><label for="cmp-name">نام و نام خانوادگی</label>
+              <input class="input" id="cmp-name" placeholder="مثلاً سارا محمدی"></div>
+            <div class="field"><label for="cmp-phone">شماره‌ی موبایل</label>
+              <input class="input" id="cmp-phone" inputmode="tel" placeholder="۰۹۱۲ ـــ ـــ ـــ" dir="ltr" style="text-align:left">
+              <p class="hint">کد ورود به همین شماره پیامک می‌شود.</p></div>
+            <div class="field invalid"><label for="cmp-post">کد پستی</label>
+              <input class="input" id="cmp-post" value="۱۱۳۴۵" aria-invalid="true">
+              <p class="err-msg">کد پستی باید ۱۰ رقم باشد. لطفاً کاملش کنید.</p></div>
+            <div class="field"><label for="cmp-city">شهر</label>
+              <select class="input" id="cmp-city"><option>تهران</option><option>اصفهان</option></select></div>
+            <div class="field"><label for="cmp-price">مبلغ سبد</label>
+              <div class="input-wrap"><input class="input" id="cmp-price" value="۱۴٬۵۰۰٬۰۰۰"><span class="suffix">تومان</span></div></div>
+            <div class="field"><label for="cmp-msg">پیام شما</label>
+              <textarea class="input" id="cmp-msg" placeholder="پرسشتان را این‌جا بنویسید"></textarea></div>
+            <button class="btn btn--navy" type="submit">ثبت فرم نمونه</button>
+          </form>
+        </div>
+        <div>
+          <div class="cmp-box" style="margin:0">
+            <h3>انتخاب‌ها</h3>
+            <label class="check"><input type="checkbox" checked><span class="box"></span>قابل خرید اقساطی</label>
+            <label class="check"><input type="checkbox"><span class="box"></span>فقط تخفیف‌دارها</label>
+            <label class="check radio"><input type="radio" name="cmp-r" checked><span class="box"></span>ارسال عادی، رایگان</label>
+            <label class="check radio"><input type="radio" name="cmp-r"><span class="box"></span>ارسال سریع</label>
+            <div class="row row--between mt-s">
+              <span>استفاده از کیف پول</span>
+              <label class="switch"><input type="checkbox" checked aria-label="استفاده از کیف پول"><span class="tr"></span></label>
+            </div>
+            <div class="field mt"><label for="cmp-range">مبلغ سبد خرید</label>
+              <input id="cmp-range" type="range" min="1000000" max="300000000" step="1000000" value="85000000">
+              <div class="calc__scale"><span>۱ میلیون</span><span>۳۰۰ میلیون</span></div></div>
+          </div>
+          <div class="cmp-box">
+            <h3>کد ورود پیامکی</h3>
+            <div class="otp" aria-label="کد ورود شش رقمی">
+              <input inputmode="numeric" aria-label="رقم اول"><input inputmode="numeric" aria-label="رقم دوم">
+              <input inputmode="numeric" aria-label="رقم سوم"><input inputmode="numeric" aria-label="رقم چهارم">
+              <input inputmode="numeric" aria-label="رقم پنجم"><input inputmode="numeric" aria-label="رقم ششم">
+            </div>
+            <p class="hint" style="text-align:center;margin-top:12px">کد ۲ دقیقه اعتبار دارد. ارسال دوباره پس از ۶۰ ثانیه فعال می‌شود.</p>
+          </div>
+          <div class="cmp-box">
+            <h3>چک‌لیست جهیزیه</h3>
+            <div data-checklist>
+              <div class="checklist__head"><strong>فهرست جهیزیه‌ی من</strong><span data-ck-count>۲ از ۴</span></div>
+              <div class="bar"><i data-ck-bar style="width:50%"></i></div>
+              <ul>
+                <li><button type="button" class="ck on" aria-pressed="true">یخچال و فریزر</button></li>
+                <li><button type="button" class="ck on" aria-pressed="true">اجاق گاز</button></li>
+                <li><button type="button" class="ck" aria-pressed="false">فرش پذیرایی</button></li>
+                <li><button type="button" class="ck" aria-pressed="false">مبل راحتی</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cmp-sec" id="cmp-card">
+      <h2>کارت‌ها، نشان و چیپ</h2>
+      <p class="sub">کارت کالا قیمت «از» و تعداد فروشنده‌ها را نشان می‌دهد تا خریدار از همان اول بداند چند پیشنهاد دارد.</p>
+      <div class="cmp-box">
+        <h3>نشان و چیپ</h3>
+        <div class="cmp-row">
+          <span class="badge">خرید اقساطی</span><span class="badge badge--ok">موجود</span><span class="badge badge--warn">در حال ارسال</span>
+          <span class="badge badge--err">ناموجود</span><span class="badge badge--navy">نقره‌ای</span><span class="badge badge--orange">٪۱۲ تخفیف</span>
+          <span class="tag" style="position:static">آریس</span>
+          <span><span class="stars" aria-label="امتیاز ۴٫۶ از ۵">★★★★★<span class="off"></span></span> <span class="small muted">۴٫۶ از ۲۱۴ نظر</span></span>
+        </div>
+        <div class="cmp-row mt-s">
+          <button class="chip on" type="button">همه</button>
+          <button class="chip" type="button">یخچال و فریزر</button>
+          <button class="chip" type="button">قابل خرید اقساطی <span class="x" aria-hidden="true">×</span></button>
+          <button class="chip" type="button"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> فیلترها</button>
+        </div>
+      </div>
+      <div class="grid grid--4 mt">
+        <article class="pc" data-room="living" data-cat="carpet" data-price="21500000" data-rating="4.8" data-name="فرش ماشینی فرش مشهد ۶ متری، زمینه‌ی سرمه‌ای">
+    <div class="pc__img">
+      <a href="../product/" aria-label="فرش ماشینی فرش مشهد ۶ متری، زمینه‌ی سرمه‌ای"><img src="../assets/img/carpet.webp" alt="فرش ماشینی فرش مشهد ۶ متری، زمینه‌ی سرمه‌ای" loading="lazy"></a>
+      <span class="tag">آریس</span>
+      <span class="pc__off">٪۱۳ تخفیف</span>
+      <button class="pc__fav" type="button" data-fav aria-label="افزودن به علاقه‌مندی‌ها"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-9.3-9A5.2 5.2 0 0112 6a5.2 5.2 0 019.3 5C19 15.7 12 20 12 20z"/></svg></button>
+    </div>
+    <h3><a href="../product/">فرش ماشینی فرش مشهد ۶ متری، زمینه‌ی سرمه‌ای</a></h3>
+    <p class="pc__rate"><span class="stars" aria-label="امتیاز ۴٫۸ از ۵">★★★★★<span class="off"></span></span><span>۴٫۸ (۱۷۶ نظر)</span></p>
+    <p class="pc__sellers"><span class="pips" aria-hidden="true"><i></i><i></i></span>۲ فروشنده این کالا را دارند</p>
+    <p class="pc__old">۲۴٬۸۰۰٬۰۰۰</p>
+    <p class="pc__price"><small>از </small>۲۱٬۵۰۰٬۰۰۰ <small>تومان</small></p>
+    <a class="pc__btn" href="../product/">مقایسه‌ی فروشنده‌ها</a>
+  </article>
+        <article class="pc" data-room="kitchen" data-cat="appliances" data-price="92000000" data-rating="4.6" data-name="یخچال و فریزر ساید بای ساید اسنوا، نقره‌ای">
+    <div class="pc__img">
+      <a href="../product/" aria-label="یخچال و فریزر ساید بای ساید اسنوا، نقره‌ای"><img src="../assets/img/fridge.webp" alt="یخچال و فریزر ساید بای ساید اسنوا، نقره‌ای" loading="lazy"></a>
+      <span class="tag">خرید اقساطی</span>
+      <span class="pc__off">٪۱۲ تخفیف</span>
+      <button class="pc__fav" type="button" data-fav aria-label="افزودن به علاقه‌مندی‌ها"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-9.3-9A5.2 5.2 0 0112 6a5.2 5.2 0 019.3 5C19 15.7 12 20 12 20z"/></svg></button>
+    </div>
+    <h3><a href="../product/">یخچال و فریزر ساید بای ساید اسنوا، نقره‌ای</a></h3>
+    <p class="pc__rate"><span class="stars" aria-label="امتیاز ۴٫۶ از ۵">★★★★★<span class="off"></span></span><span>۴٫۶ (۲۱۴ نظر)</span></p>
+    <p class="pc__sellers"><span class="pips" aria-hidden="true"><i></i><i></i><i></i></span>۳ فروشنده این کالا را دارند</p>
+    <p class="pc__old">۱۰۴٬۰۰۰٬۰۰۰</p>
+    <p class="pc__price"><small>از </small>۹۲٬۰۰۰٬۰۰۰ <small>تومان</small></p>
+    <a class="pc__btn" href="../product/">مقایسه‌ی فروشنده‌ها</a>
+  </article>
+        <article class="shop-card">
+    <div class="shop-card__head"><span class="avatar">خ</span>
+      <div><h3><a href="../shop/">فروشگاه خانه‌ی سبز</a></h3>
+      <span class="small muted">تهران · از سال ۱۴۰۳</span></div></div>
+    <p class="pc__rate" style="margin:0"><span class="stars" aria-label="امتیاز ۴٫۷ از ۵">★★★★★<span class="off"></span></span><span>۴٫۷ (۱٬۲۸۴ نظر خریداران)</span></p>
+    <p class="small muted"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg> ارسال از تهران · پاسخ‌گویی سریع به پرسش‌ها</p>
+    <a class="btn btn--line" href="../shop/">دیدن فروشگاه</a>
+  </article>
+        <div style="display:grid;gap:16px;align-content:start">
+          <a class="brand-card" href="../brand/"><strong>اسنوا</strong><span>لوازم خانگی</span></a>
+          <div class="stat"><span>امتیاز باشگاه شما</span><strong>۳۴۰</strong><small>سطح نقره‌ای · تا طلایی ۱۶۰ امتیاز</small></div>
+          <div class="stat"><span>موجودی کیف پول</span><strong>۸۵۰٬۰۰۰ تومان</strong><small>قابل استفاده در تسویه</small></div>
+        </div>
+      </div>
+      <div class="grid grid--3 mt">
+        <article class="post-card">
+    <a href="../blog/post/"><img src="../assets/img/room-living.webp" alt="" loading="lazy"></a>
+    <div class="post-card__body">
+      <span class="badge" style="align-self:flex-start">راهنمای خرید</span>
+      <h3><a href="../blog/post/">جهیزیه را از کجا شروع کنیم؟ فهرست اتاق به اتاق</a></h3>
+      <p>برای چیدن جهیزیه، اول سراغ کالاهای بزرگ و ضروری بروید و بعد سراغ جزئیات. این فهرست، ترتیب خرید را اتاق به اتاق روشن می‌کند.</p>
+      <div class="post-card__meta"><span>۱۲ آذر ۱۴۰۵</span><span>خواندن: ۶ دقیقه</span></div>
+    </div></article>
+        <div class="card">
+          <h3 style="font-size:16px;margin-bottom:14px">پیشنهاد فروشنده</h3>
+          <div class="offer best" style="margin:0">
+            <span class="avatar">ف</span>
+            <div><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy)">فرش‌سرای نقش جهان</strong> <span class="badge badge--ok">بهترین پیشنهاد</span>
+              <div class="small muted" style="margin-top:4px"><span class="stars" aria-label="امتیاز ۴٫۹ از ۵">★★★★★<span class="off"></span></span> ۴٫۹ از ۴۳۱ نظر · اصفهان</div>
+              <div class="small muted"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg> ۳ تا ۵ روز کاری · ضمانت اصالت کالا</div></div>
+            <div class="offer__price"><strong>۲۱٬۵۰۰٬۰۰۰ تومان</strong>
+              <span class="small muted">قابل خرید اقساطی</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:16px;margin-bottom:14px">شمارش معکوس و تأمین‌کننده‌ها</h3>
+          <div class="countdown" data-countdown="14" aria-label="زمان باقی‌مانده‌ی پیشنهادها"></div>
+          <ul class="providers__list mt" style="display:grid;grid-template-columns:1fr 1fr">
+            <li>بانک تجارت</li><li>بانک مهر</li><li>دیجی‌پی</li><li>تارا</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cmp-sec" id="cmp-data">
+      <h2>جدول، تب و ناوبری</h2>
+      <p class="sub">جدول در موبایل پیمایش افقی دارد و ستون‌ها خوانا می‌مانند. تب و آکاردئون برای جزئیات کالا و پرسش‌های پرتکرار به کار می‌روند.</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>سفارش</th><th>تاریخ</th><th>کالا</th><th>مبلغ</th><th>وضعیت</th><th>اقدام</th></tr></thead>
+        <tbody>
+          <tr>
+            <td dir="ltr" style="text-align:right"><b>DS-10482</b></td><td>۹ آذر ۱۴۰۵</td>
+            <td><div class="row" style="flex-wrap:nowrap"><img class="thumb" src="../assets/img/fridge.webp" alt=""><span>یخچال و فریزر ساید بای ساید اسنوا، نقره‌ای</span></div></td>
+            <td>۹۲٬۰۰۰٬۰۰۰ تومان</td><td><span class="badge badge--ok">تحویل شده</span></td>
+            <td><a class="link" href="../account/order/">جزئیات</a></td></tr><tr>
+            <td dir="ltr" style="text-align:right"><b>DS-10491</b></td><td>۱۱ آذر ۱۴۰۵</td>
+            <td><div class="row" style="flex-wrap:nowrap"><img class="thumb" src="../assets/img/cat-dishes.webp" alt=""><span>سرویس غذاخوری چینی ۶ نفره، سفید</span></div></td>
+            <td>۱۴٬۵۰۰٬۰۰۰ تومان</td><td><span class="badge badge--warn">در حال ارسال</span></td>
+            <td><a class="link" href="../account/order/">جزئیات</a></td></tr><tr>
+            <td dir="ltr" style="text-align:right"><b>DS-10503</b></td><td>۱۲ آذر ۱۴۰۵</td>
+            <td><div class="row" style="flex-wrap:nowrap"><img class="thumb" src="../assets/img/sofa.webp" alt=""><span>مبل راحتی سه‌نفره چوبینه، پارچه‌ی طوسی</span></div></td>
+            <td>۲۸٬۵۰۰٬۰۰۰ تومان</td><td><span class="badge badge--info">در حال آماده‌سازی</span></td>
+            <td><a class="link" href="../account/order/">جزئیات</a></td></tr><tr>
+            <td dir="ltr" style="text-align:right"><b>DS-10377</b></td><td>۲ آذر ۱۴۰۵</td>
+            <td><div class="row" style="flex-wrap:nowrap"><img class="thumb" src="../assets/img/carpet.webp" alt=""><span>فرش ماشینی فرش مشهد ۶ متری، زمینه‌ی سرمه‌ای</span></div></td>
+            <td>۲۱٬۵۰۰٬۰۰۰ تومان</td><td><span class="badge badge--ok">تحویل شده</span></td>
+            <td><a class="link" href="../account/order/">جزئیات</a></td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid grid--2 mt">
+        <div class="cmp-box" style="margin:0">
+          <h3>تب</h3>
+          <div class="tabs" role="tablist" aria-label="جزئیات کالا">
+            <button type="button" role="tab" class="tab on" data-panel="cmp-specs">مشخصات</button>
+            <button type="button" role="tab" class="tab" data-panel="cmp-reviews">نظر خریداران</button>
+            <button type="button" role="tab" class="tab" data-panel="cmp-qa">پرسش و پاسخ</button>
+          </div>
+          <div data-tab-panel="cmp-specs" class="mt-s">
+            <table class="spec-table"><tbody>
+              <tr><th>ابعاد</th><td>۲ × ۳ متر</td></tr>
+              <tr><th>تراکم</th><td>۱۲۰۰ شانه</td></tr>
+              <tr><th>نخ</th><td>اکریلیک</td></tr>
+            </tbody></table>
+          </div>
+          <div data-tab-panel="cmp-reviews" class="mt-s" hidden>
+            <p class="muted" style="line-height:1.95">رنگ فرش دقیقاً همان چیزی بود که در آریس دیدم. بافتش هم خیلی خوب است.</p>
+            <p class="small muted mt-s">مریم از تهران · خرید تأییدشده · <span class="stars" aria-label="امتیاز ۵ از ۵">★★★★★<span class="off"></span></span></p>
+          </div>
+          <div data-tab-panel="cmp-qa" class="mt-s" hidden>
+            <p style="line-height:1.95"><strong style="color:var(--navy)">پرسش:</strong> این فرش برای اتاق ۱۲ متری مناسب است؟</p>
+            <p class="muted mt-s" style="line-height:1.95"><strong style="color:var(--navy)">پاسخ فروشنده:</strong> بله، اندازه‌ی ۲ در ۳ برای اتاق ۱۲ متری اندازه‌ی خوبی است.</p>
+          </div>
+        </div>
+        <div>
+          <div class="cmp-box" style="margin:0">
+            <h3>آکاردئون</h3>
+            <div class="acc">
+              <div class="acc__item open">
+                <button class="acc__btn" type="button">ارسال چقدر طول می‌کشد؟<span class="chev"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+                <div class="acc__body">زمان ارسال هر فروشنده روی همان کالا نوشته شده است. خریدهای بالای ۵ میلیون تومان ارسال رایگان دارند.</div>
+              </div>
+              <div class="acc__item">
+                <button class="acc__btn" type="button">مهلت بازگشت کالا چقدر است؟<span class="chev"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+                <div class="acc__body">تا ۷ روز بعد از تحویل می‌توانید درخواست بازگشت بدهید.</div>
+              </div>
+              <div class="acc__item">
+                <button class="acc__btn" type="button">خرید اقساطی چطور انجام می‌شود؟<span class="chev"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+                <div class="acc__body">در صفحه‌ی پرداخت، یکی از چهار تأمین‌کننده را انتخاب می‌کنید و شرایط او پیش از پرداخت نشان داده می‌شود.</div>
+              </div>
+            </div>
+          </div>
+          <div class="cmp-box">
+            <h3>مسیر صفحه، صفحه‌بندی و مرحله‌ها</h3>
+            <nav class="crumbs" aria-label="مسیر صفحه"><a href="../">خانه</a><span class="sep">‹</span><a href="../category/">فرش و گلیم</a><span class="sep">‹</span><span aria-current="page">فرش ماشینی</span></nav>
+            <nav class="pager" aria-label="صفحه‌بندی">
+  <a href="#" aria-label="صفحه‌ی قبل">›</a>
+  <a href="#">۱</a><span class="on" aria-current="page">۲</span><a href="#">۳</a><a href="#">۴</a><a href="#">۵</a><a href="#">۶</a>
+  <a href="#" aria-label="صفحه‌ی بعد">‹</a></nav>
+            <ol class="stepper mt" aria-label="مرحله‌های خرید">
+              <li class="done"><span class="dot-n">✓</span><span>سبد خرید</span></li><li class="bar-l" aria-hidden="true"></li>
+              <li class="on"><span class="dot-n">۲</span><span>نشانی و ارسال</span></li><li class="bar-l" aria-hidden="true"></li>
+              <li><span class="dot-n">۳</span><span>پرداخت</span></li>
+            </ol>
+            <ol class="timeline">
+              <li class="done"><strong>ثبت سفارش</strong><span>۱۱ آذر ۱۴۰۵</span></li>
+              <li class="now"><strong>ارسال شد</strong><span>۱۲ آذر ۱۴۰۵</span></li>
+              <li><strong>تحویل به شما</strong><span>در بازه‌ی انتخابی</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cmp-sec" id="cmp-state">
+      <h2>هشدارها و حالت‌ها</h2>
+      <p class="sub">هر خطا پیام ساده و راه بعدی دارد. حالت خالی هم روشن می‌گوید چه اتفاقی افتاده و قدم بعدی چیست.</p>
+      <div class="grid grid--2">
+        <div style="display:grid;gap:14px;align-content:start">
+          <div class="alert alert--info"><span><strong>با آریس ببینید:</strong> از کف اتاقتان عکس بگیرید و همین فرش را روی آن ببینید.</span></div>
+          <div class="alert alert--ok"><span>سبد شما به سقف ارسال رایگان رسیده است؛ ارسال این سفارش رایگان است.</span></div>
+          <div class="alert alert--warn"><span>از این کالا نزد فروشنده‌ی انتخابی فقط چند عدد مانده است.</span></div>
+          <div class="alert alert--err"><span>پرداخت کامل نشد و مبلغی از حسابتان کم نشده است. می‌توانید دوباره تلاش کنید یا روش دیگری برگزینید.</span></div>
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:12px">خلاصه‌ی مبلغ</h3>
+            <div class="price-line"><span>جمع کالاها</span><span>۱۴٬۵۰۰٬۰۰۰ تومان</span></div>
+            <div class="price-line"><span>هزینه‌ی ارسال</span><span class="free-ship">رایگان</span></div>
+            <div class="price-line total"><span>مبلغ قابل پرداخت</span><span>۱۴٬۵۰۰٬۰۰۰ تومان</span></div>
+          </div>
+        </div>
+        <div style="display:grid;gap:16px;align-content:start">
+          <div class="empty">
+  <div class="empty__art" aria-hidden="true"><span class="hx"></span><span class="rg"></span></div>
+  <h3>سبد خریدتان خالی است</h3><p>هنوز کالایی به سبد اضافه نکرده‌اید. از دسته‌بندی‌ها شروع کنید یا فهرست جهیزیه را اتاق به اتاق بچینید.</p>
+  <a class="btn btn--navy" href="../category/">دیدن دسته‌بندی‌ها</a>
+</div>
+          <div class="cmp-box" style="margin:0">
+            <h3>اسکلتون بارگذاری</h3>
+            <div class="grid grid--3">
+              <div class="cmp-skel-card">
+                <div class="skel" style="aspect-ratio:1"></div>
+                <div class="skel" style="height:14px;margin-top:14px"></div>
+                <div class="skel" style="height:14px;margin-top:9px;width:64%"></div>
+                <div class="skel" style="height:20px;margin-top:14px;width:46%"></div>
+              </div><div class="cmp-skel-card">
+                <div class="skel" style="aspect-ratio:1"></div>
+                <div class="skel" style="height:14px;margin-top:14px"></div>
+                <div class="skel" style="height:14px;margin-top:9px;width:64%"></div>
+                <div class="skel" style="height:20px;margin-top:14px;width:46%"></div>
+              </div><div class="cmp-skel-card">
+                <div class="skel" style="aspect-ratio:1"></div>
+                <div class="skel" style="height:14px;margin-top:14px"></div>
+                <div class="skel" style="height:14px;margin-top:9px;width:64%"></div>
+                <div class="skel" style="height:20px;margin-top:14px;width:46%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cmp-sec" id="cmp-overlay">
+      <h2>مودال، دراور و اعلان لحظه‌ای</h2>
+      <p class="sub">دکمه‌های امتحان را بزنید تا هر کدام همان‌جا باز شود. بستن با دکمه‌ی بستن، کلیک بیرون از پنجره یا کلید خروج انجام می‌شود.</p>
+      <div class="cmp-box">
+        <div class="cmp-row">
+          <button class="btn btn--navy" type="button" data-open-modal="cmp-modal">امتحان مودال</button>
+          <button class="btn btn--ghost" type="button" data-open-cart>امتحان دراور سبد خرید</button>
+          <button class="btn btn--line" type="button" onclick="toast('کالا به سبد خریدتان اضافه شد.','ok')">اعلان موفقیت</button>
+          <button class="btn btn--line" type="button" onclick="toast('پیوند این صفحه کپی شد.')">اعلان معمولی</button>
+          <button class="btn btn--line" type="button" onclick="toast('پرداخت کامل نشد. دوباره تلاش کنید.','err')">اعلان خطا</button>
+        </div>
+        <div class="map-ph mt"><span class="pin" aria-hidden="true"></span><span style="margin-top:86px">پین نشانی روی نقشه</span></div>
+      </div>
+    </section>
+  </div></section>
+  <div class="modal" id="cmp-modal" role="dialog" aria-modal="true" aria-label="مودال نمونه">
+    <div class="modal__box">
+      <button class="icon-btn modal__close" type="button" data-close aria-label="بستن"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <h2 style="font-size:22px;margin-bottom:8px">مودال نمونه</h2>
+      <p class="muted" style="margin-bottom:20px;line-height:1.95">مودال برای کارهای کوتاه است؛ مثل ورود سریع، انتخاب شهر و اشتراک‌گذاری. اقدام اصلی آن یک دکمه‌ی روشن دارد.</p>
+      <form data-demo-form data-toast="شماره‌ی شما ثبت شد و کد ورود پیامک می‌شود.">
+        <div class="field"><label for="cmp-modal-phone">شماره‌ی موبایل</label>
+          <input class="input" id="cmp-modal-phone" inputmode="tel" placeholder="۰۹۱۲ ـــ ـــ ـــ" dir="ltr" style="text-align:left"></div>
+        <button class="btn btn--primary btn--block" type="submit">دریافت کد ورود</button>
+      </form>
+    </div>
+  </div></main>
+
+<footer class="footer">
+  <div class="wrap footer__top">
+    <div class="footer__brand">
+      <img src="../assets/logo/2sarsoud-logo-white.svg" alt="دوسر سود" width="120" height="45" loading="lazy">
+      <p>بازار آنلاین کالای خانه و جهیزیه، از چند فروشنده، با امکان خرید اقساطی.</p>
+      <ul class="footer__contact">
+        <li>تلفن پشتیبانی: <a href="tel:+982182804980" dir="ltr">۰۲۱-۸۲۸۰۴۹۸۰</a> تا <a href="tel:+982182804984" dir="ltr">۸۴</a></li>
+        <li>ایمیل: <a href="mailto:info@2sarsod.com" dir="ltr" class="lat">info@2sarsod.com</a></li>
+        <li>شبکه‌های اجتماعی: <span dir="ltr" class="lat">@2sarsod</span></li>
+      </ul>
+    </div>
+    <nav class="footer__col" aria-label="خرید"><h3>خرید</h3>
+      <a href="../buying-guide/">راهنمای خرید</a>
+      <a href="../instalments/">راهنمای خرید اقساطی</a>
+      <a href="../shipping/">ارسال و تحویل</a>
+      <a href="../returns/">شرایط بازگشت کالا</a>
+      <a href="../faq/">پرسش‌های پرتکرار</a>
+      <a href="../track-order/">پیگیری سفارش</a>
+    </nav>
+    <nav class="footer__col" aria-label="قوانین"><h3>قوانین</h3>
+      <a href="../terms-buyer/">قوانین خرید</a>
+      <a href="../privacy/">حریم خصوصی</a>
+      <a href="../terms-seller/">قوانین فروشندگان</a>
+      <a href="../pricing/">شیوه‌ی قیمت‌گذاری</a>
+      <a href="../licenses/">نمادها و مجوزها</a>
+    </nav>
+    <nav class="footer__col" aria-label="دوسر سود"><h3>دوسر سود</h3>
+      <a href="../about/">درباره‌ی ما</a>
+      <a href="../contact/">تماس با ما</a>
+      <a href="../sell/">فروشنده شوید</a>
+      <a href="../blog/">مجله‌ی دوسر سود</a>
+      <a href="../jobs/">فرصت‌های شغلی</a>
+      <a href="../sitemap/">نقشه‌ی سایت</a>
+      <a href="../ui-index/">فهرست همه‌ی صفحه‌ها</a>
+    </nav>
+    <div class="footer__seals">
+      <div class="seal">جای نماد اعتماد الکترونیکی</div>
+      <div class="seal">جای نشان اتحادیه‌ی کسب‌وکارهای مجازی</div>
+    </div>
+  </div>
+  <div class="wrap footer__bottom">
+    <p>همه‌ی حقوق برای شرکت «کسب و کار ارزش آفرینی رشد و نوآوری» محفوظ است. این نسخه برای بررسی طراحی است و داده‌های آن نمونه‌اند.</p>
+    <p dir="ltr" class="lat">2sarsod.com</p>
+  </div>
+</footer>
+
+<div class="scrim" data-scrim></div>
+<aside class="drawer" id="cart-drawer" aria-label="سبد خرید" aria-hidden="true">
+  <div class="drawer__head"><strong>سبد خرید شما</strong>
+    <button class="icon-btn" type="button" data-close aria-label="بستن"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="drawer__body">
+    
+    <div class="row" style="align-items:flex-start;margin-bottom:18px">
+      <img src="../assets/img/fridge.webp" alt="" width="76" height="68" style="border-radius:10px;object-fit:cover;background:var(--canvas)">
+      <div style="flex:1;min-width:0">
+        <strong style="font-size:14px;color:var(--navy);display:block;line-height:1.7">یخچال و فریزر ساید بای ساید اسنوا، نقره‌ای</strong>
+        <span class="small muted">لوازم خانگی پارس</span>
+        <div class="row row--between mt-s">
+          <span class="qty"><button type="button" data-qty="-1" aria-label="کم کردن">−</button><output>۱</output><button type="button" data-qty="1" aria-label="زیاد کردن">+</button></span>
+          <strong class="num">۹۲٬۰۰۰٬۰۰۰ تومان</strong>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="align-items:flex-start;margin-bottom:18px">
+      <img src="../assets/img/cat-dishes.webp" alt="" width="76" height="68" style="border-radius:10px;object-fit:cover;background:var(--canvas)">
+      <div style="flex:1;min-width:0">
+        <strong style="font-size:14px;color:var(--navy);display:block;line-height:1.7">سرویس غذاخوری چینی ۶ نفره، سفید</strong>
+        <span class="small muted">فروشگاه خانه‌ی سبز</span>
+        <div class="row row--between mt-s">
+          <span class="qty"><button type="button" data-qty="-1" aria-label="کم کردن">−</button><output>۱</output><button type="button" data-qty="1" aria-label="زیاد کردن">+</button></span>
+          <strong class="num">۶٬۹۰۰٬۰۰۰ تومان</strong>
+        </div>
+      </div>
+    </div>
+    <div class="alert alert--ok" style="margin-top:6px"><span>سبد شما به سقف ارسال رایگان رسیده است؛ ارسال این سفارش رایگان است.</span></div>
+  </div>
+  <div class="drawer__foot">
+    <div class="price-line"><span>جمع کالاها</span><span>۹۸٬۹۰۰٬۰۰۰ تومان</span></div>
+    <div class="price-line"><span>هزینه‌ی ارسال</span><span class="free-ship">رایگان</span></div>
+    <a class="btn btn--primary btn--block mt-s" href="../checkout/">ادامه و تسویه</a>
+    <a class="btn btn--line btn--block mt-s" href="../cart/">دیدن سبد خرید</a>
+  </div>
+</aside>
+
+<div class="modal" id="modal-login" role="dialog" aria-modal="true" aria-label="ورود سریع">
+  <div class="modal__box">
+    <button class="icon-btn modal__close" type="button" data-close aria-label="بستن"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 style="font-size:22px;margin-bottom:8px">ورود به دوسر سود</h2>
+    <p class="muted" style="margin-bottom:22px">شماره‌ی موبایلتان را وارد کنید تا کد ورود برایتان پیامک شود.</p>
+    <form data-demo-form data-toast="کد ورود برایتان پیامک شد.">
+      <div class="field"><label for="ml-phone">شماره‌ی موبایل</label>
+        <input class="input" id="ml-phone" inputmode="tel" placeholder="۰۹۱۲ ـــ ـــ ـــ" dir="ltr" style="text-align:left"></div>
+      <button class="btn btn--primary btn--block" type="submit">دریافت کد ورود</button>
+    </form>
+    <p class="small muted" style="margin-top:16px;text-align:center">ورود شما به معنای پذیرش <a class="link" href="../terms-buyer/">قوانین خرید</a> و <a class="link" href="../privacy/">حریم خصوصی</a> است.</p>
+  </div>
+</div>
+
+<div class="modal" id="modal-city" role="dialog" aria-modal="true" aria-label="انتخاب شهر">
+  <div class="modal__box">
+    <button class="icon-btn modal__close" type="button" data-close aria-label="بستن"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 style="font-size:22px;margin-bottom:8px">شهرتان را انتخاب کنید</h2>
+    <p class="muted" style="margin-bottom:20px">فعلاً در تهران و اصفهان ارسال داریم و شهرهای دیگر به‌زودی اضافه می‌شوند.</p>
+    <div class="grid grid--2">
+      <button class="chip on" type="button" data-city="تهران" style="justify-content:center;min-height:52px">تهران</button>
+      <button class="chip" type="button" data-city="اصفهان" style="justify-content:center;min-height:52px">اصفهان</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-share" role="dialog" aria-modal="true" aria-label="اشتراک‌گذاری">
+  <div class="modal__box">
+    <button class="icon-btn modal__close" type="button" data-close aria-label="بستن"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 style="font-size:22px;margin-bottom:18px">اشتراک‌گذاری</h2>
+    <div class="field"><label for="share-link">پیوند این صفحه</label>
+      <div class="input-wrap"><input class="input lat" id="share-link" value="https://2sarsod.com" readonly dir="ltr" style="text-align:left;padding-left:110px">
+      <button class="btn btn--navy" type="button" data-copy style="position:absolute;left:6px;top:6px;min-height:36px;padding:0 16px">کپی</button></div></div>
+  </div>
+</div>
+
+<button class="chat-fab" type="button" data-chat-btn aria-expanded="false"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>پشتیبانی ۲۴ ساعته</button>
+<div class="chat-box" id="chat-box" aria-label="گفت‌وگوی پشتیبانی">
+  <div class="chat-box__head"><strong>پشتیبانی دوسر سود</strong><span>شبانه‌روزی پاسخ‌گوی شما هستیم</span></div>
+  <div class="chat-box__body" data-chat-body>
+    <p class="bubble">سلام، به دوسر سود خوش آمدید. چطور می‌توانیم کمکتان کنیم؟</p>
+  </div>
+  <form class="chat-box__foot" data-chat-form>
+    <input class="input" placeholder="پیامتان را بنویسید" aria-label="پیام">
+    <button class="btn btn--navy" type="submit" aria-label="ارسال" style="min-height:44px;padding:0 16px"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></button>
+  </form>
+</div>
+<button class="to-top" type="button" data-to-top aria-label="بازگشت به بالا"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="cookie" id="cookie" role="region" aria-label="حریم خصوصی">
+  <p style="flex:1">برای بهتر شدن تجربه‌ی خریدتان از کوکی استفاده می‌کنیم. جزئیات در <a class="link link--light" href="../privacy/">حریم خصوصی</a> آمده است.</p>
+  <button class="btn btn--white" type="button" data-cookie-ok style="min-height:42px">متوجه شدم</button>
+</div>
+<div class="toasts" data-toasts aria-live="polite"></div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
