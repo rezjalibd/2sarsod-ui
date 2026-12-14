@@ -303,3 +303,243 @@
   main>.err .input{min-height:52px;font-size:16px}
   main>.err .link{display:inline-block;padding-block:11px;line-height:1.5}
 }
+
+/* ============ ممیزی فاصله و پدینگ موبایل (گروه حساب و محتوا) ============
+   ریتم یکدست: حاشیه‌ی صفحه ۱۸، پدینگ کارت ۱۶، فاصله‌ی کارت‌ها و گرید ۱۲،
+   تیتر بخش ۲۴/۱۲، فیلد فرم ۱۴ و برچسب تا ورودی ۷، لمس حداقل ۴۴.
+   این بلوک روی قاعده‌های بالا سوار می‌شود و فقط موبایل است. */
+@media (max-width:760px){
+  /* لینک لمسی: خط زیر متن بماند، نه کف باکس ۴۴ پیکسلی */
+  .account .link,main:has(>.content-hero) .link,main>.err .link{
+    border-bottom:0;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+
+  /* ---------- حساب: قاب و تیترها ---------- */
+  .account .m-subhead{padding-inline:12px;gap:6px}
+  .account .ph{margin-bottom:14px}
+  .account .ph>.btn,.account .ph>a.btn{margin-top:12px;padding-inline:14px}
+  .account .btn{padding-inline:16px;gap:8px}
+  .account .btn--line{padding-inline:12px}
+  .account .st{margin:24px 0 12px}
+  .account .alert{gap:10px}
+  .account .divider{margin:20px 0}
+  .account .pager{margin-top:18px;gap:6px}
+  .account .empty__art{margin-bottom:16px}
+  .account .empty p{margin-bottom:18px}
+  /* تب‌ها: عرض مشترک width:100% با حاشیه‌ی منفی تمام‌عرض را می‌شکست */
+  .account .tabs{width:calc(100% + 36px);margin-bottom:14px;padding:6px 18px;gap:6px;scroll-padding-inline:18px}
+  .account .tab{padding:0 10px}
+
+  /* ---------- داشبورد ---------- */
+  .ac-profile .badge{flex:none;padding:4px 10px}
+  .ac-status{padding:14px 12px 12px}
+  .ac-status__head{padding:0 4px}
+  .ac-status__grid a{min-height:80px}
+  .ac-label{margin:22px 2px 10px}
+  /* ریل اخیراً دیده‌اید: اسنپ پدینگ اول ریل را می‌خورد */
+  .account .ac-recent{scroll-padding-inline:18px;padding-bottom:10px}
+  .account .ac-recent>.pc{flex-basis:min(164px,44vw)}
+
+  /* ---------- کارت سفارش، ردیف کالا، کلید/مقدار، تایم‌لاین ---------- */
+  .account .ocard__head{gap:8px 12px}
+  .account .irow{position:relative;padding:10px 0;gap:12px}
+  .account .irow:last-child{padding-bottom:2px}
+  .account .irow strong a{display:block;padding-block:2px}
+  .account .irow strong a::after{content:"";position:absolute;inset:0}
+  .account .irow .num{flex:none}
+  .account .ocard>.row{margin-top:12px;gap:10px}
+  .account .ocard>.row>.row{gap:8px}
+  .account .kv{align-items:flex-start;padding:9px 0}
+  .account .kv:last-child{padding-bottom:2px}
+  .account .kv span{max-width:40%}
+  .account .price-line{padding:10px 0}
+  .account .price-line.total{margin-top:6px;padding-top:14px}
+  .account .timeline{padding-right:28px}
+  .account .timeline li{padding-bottom:18px}
+  .account .timeline li:last-child{padding-bottom:0}
+  .account .prog{margin:10px 0 8px}
+
+  /* ---------- کارت موجودی، باشگاه، هدیه، آمار ---------- */
+  .account .hero-card .row{margin-top:16px;justify-content:flex-start}
+  .account .hero-card .row:has(.badge) .btn{flex:1 1 100%}
+  .account .hero-card .badge{align-self:flex-start;padding:6px 12px;line-height:1.7}
+  .account .stat strong{margin-top:4px}
+  .account .stat small{display:block;margin-top:2px;line-height:1.7}
+  .account .mission{align-items:flex-start;padding:14px 0}
+  .account .mission:last-child{padding-bottom:2px}
+  .account .mission .ic{margin-top:2px}
+  .account .mission .badge{margin-top:2px;padding:4px 10px}
+  .account .mission .prog{margin:10px 0 2px}
+  .account .input-wrap .input{padding-left:78px!important}
+  .account .input-wrap .btn{top:4px!important;left:4px!important;padding-inline:14px}
+  .account .gift .amt{margin-top:12px;line-height:1.5}
+  /* چیپ مبلغ شارژ: دو ستون هم‌عرض */
+  .account .row:has(>.chip){display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .account .chip{justify-content:center;padding-inline:10px}
+
+  /* ---------- نشانی، علاقه‌مندی، مقایسه ---------- */
+  .account .addr-card p{line-height:1.9}
+  .account .addr-card .row.mt-s{margin-top:14px;gap:8px}
+  .account .ac-fav-actions .btn--navy{padding-inline:8px}
+  .account .cmp{width:640px;table-layout:fixed}
+  .account .cmp th,.account .cmp td{padding:12px}
+  .account .cmp th:first-child,.account .cmp td:first-child{width:104px;min-width:104px}
+  .account .cmp img{height:92px}
+  .account .cmp .btn{padding-inline:8px}
+  .account .cmp .mt-s{margin-top:8px}
+
+  /* ---------- تیکت، اعلان، دستگاه، سوییچ ---------- */
+  .account .ac-ticket a{display:inline-flex;align-items:center}
+  .account .ac-ticket p{margin-top:6px}
+  .account .thread{padding:14px}
+  .account .bubble{padding:11px 14px}
+  .account .notif{padding:14px;gap:11px}
+  .account .notif .dot{margin-top:8px}
+  .account .notif strong{padding-left:62px;line-height:1.7}
+  .account .notif>span.small{top:15px}
+  .account .notif div>span.small{display:block;margin-top:2px;line-height:1.85}
+  .account .notif .mt-s{margin-top:4px}
+  .account .switch-row{min-height:60px;padding:12px 0}
+  .account .switch-row:last-child{padding-bottom:2px}
+  .account .switch-row span.small{display:block;margin-top:2px;line-height:1.8}
+  .account .device{align-items:flex-start}
+  .account .device:last-child{padding-bottom:2px}
+  .account .device .badge{margin-top:2px;padding:4px 10px}
+
+  /* ---------- فرم‌های حساب ---------- */
+  .account .field{margin-bottom:14px}
+  .account .field label{margin-bottom:7px}
+  .account .field .hint{margin-top:7px;line-height:1.8}
+  .account form .grid{gap:12px;margin-bottom:14px}
+  .account form .grid .field{margin-bottom:0}
+  .account fieldset.field{margin-bottom:14px!important}
+  .account fieldset.field legend{margin-bottom:7px}
+  .account .check{gap:10px;padding:6px 0}
+  .account input[type="file"].input{padding:10px 12px;line-height:1.6}
+  .account .map-ph{margin-bottom:14px}
+  .account .modal__box{padding:24px 20px calc(22px + var(--safe-b))}
+  .account .modal__box .row{gap:8px}
+  .account .modal__box .row .btn{flex:1 1 40%}
+  /* پروفایل: ردیف عکس و دکمه‌ی تغییر شماره در یک خط بمانند */
+  .account .card .row.mb{flex-wrap:nowrap;gap:10px;margin-bottom:16px}
+  .account .card .row.mb .avatar{width:56px!important;height:56px!important;flex:none}
+  .account .card .row.mb>div{min-width:0}
+  .account .card .row.mb .btn{flex:none;margin-inline-start:auto;padding-inline:10px}
+  .account .field .row{flex-wrap:nowrap;gap:8px}
+  .account .field .row .input{min-width:0}
+  .account .field .row .btn{flex:none;white-space:nowrap;padding-inline:12px;min-height:52px}
+  .account .card .row.mt-s{gap:8px}
+  /* تراکنش‌ها */
+  .account .ac-tx-table tr{gap:3px 14px;padding:12px 14px}
+  .account .ac-tx-table td:nth-child(2){line-height:1.75}
+
+  /* ---------- محتوایی: ریتم بخش‌ها ---------- */
+  main:has(>.content-hero) .mb{margin-bottom:16px}
+  main:has(>.content-hero) .mt{margin-top:24px}
+  main:has(>.content-hero) .grid[style*="margin-top:48px"]{margin-top:32px!important}
+  main:has(>.content-hero) .sec{padding:28px 0}
+  main:has(>.content-hero) .sec__head{margin-bottom:14px;gap:8px 12px;align-items:center}
+  main:has(>.content-hero) .sec__note{margin-top:4px;line-height:1.8}
+  main:has(>.content-hero) .alert{gap:10px}
+  main:has(>.content-hero) .btn{padding-inline:16px;gap:8px}
+  main:has(>.content-hero) .empty__art{margin-bottom:16px}
+  main:has(>.content-hero) .empty p{margin-bottom:18px}
+  main:has(>.content-hero) .prose img{margin:16px 0}
+  main:has(>.content-hero) .prose table{margin:16px 0}
+  main:has(>.content-hero) .prose li{margin-bottom:6px}
+  main:has(>.content-hero) .prose .link{padding-block:8px}
+  /* عددهای کلیدی و تأمین‌کننده‌ها */
+  main:has(>.content-hero) .fact-row{gap:10px;margin-bottom:20px}
+  main:has(>.content-hero) .fact-row--5 .stat:last-child{grid-column:1/-1}
+  main:has(>.content-hero) .stat strong{margin-top:4px}
+  main:has(>.content-hero) .stat small{display:block;margin-top:2px;line-height:1.7}
+  main:has(>.content-hero) .providers{margin-bottom:20px}
+  main:has(>.content-hero) .providers__in{padding:16px!important;gap:12px}
+  main:has(>.content-hero) .providers__list{gap:8px}
+  main:has(>.content-hero) .providers__list li{padding:10px 8px}
+  /* ستون کناری و پشتیبانی */
+  main:has(>.content-hero) .c-grid{gap:24px}
+  main:has(>.content-hero) .rel{gap:8px}
+  main:has(>.content-hero) .rel a{padding:12px 14px}
+  main:has(>.content-hero) .c-support h3{margin-bottom:8px}
+  main:has(>.content-hero) .c-support .link{padding-block:8px}
+  /* قدم‌ها، ویژگی‌ها، چک‌لیست، آکاردئون */
+  main:has(>.content-hero) .step-cards{gap:12px}
+  main:has(>.content-hero) .step-card b.n{margin-bottom:12px}
+  main:has(>.content-hero) .step-card h3{margin-bottom:6px}
+  main:has(>.content-hero) .step-card .link{margin-top:8px}
+  main:has(>.content-hero) .feat h3{margin-bottom:4px}
+  main:has(>.content-hero) .checklist{margin:0!important;padding:16px}
+  main:has(>.content-hero) .checklist__head{gap:12px}
+  main:has(>.content-hero) .bar{margin:12px 0 8px}
+  main:has(>.content-hero) .ck{padding:8px 2px;gap:10px}
+  main:has(>.content-hero) .checklist__more{margin-top:8px;padding-top:12px}
+  main:has(>.content-hero) .acc{gap:10px}
+  main:has(>.content-hero) .acc__btn{gap:12px}
+  /* نوار اقدام پایانی */
+  main:has(>.content-hero) .cta-band{gap:16px;margin-top:32px}
+  main:has(>.content-hero) .cta-band p{margin-top:8px}
+  /* فرم‌های محتوا: فاصله‌ی ردیف گرید و حاشیه‌ی فیلد روی هم نیفتد */
+  main:has(>.content-hero) .field{margin-bottom:14px}
+  main:has(>.content-hero) .field label{margin-bottom:7px}
+  main:has(>.content-hero) .field .hint{margin-top:7px;line-height:1.8}
+  main:has(>.content-hero) form .grid{gap:14px;margin-bottom:14px}
+  main:has(>.content-hero) form .grid .field{margin-bottom:0}
+  main:has(>.content-hero) input[type="file"].input{padding:10px 12px;line-height:1.6}
+  main:has(>.content-hero) .map-ph{margin-bottom:14px}
+  /* شغل‌ها: نشان نمونه گوشه‌ی کارت، متا در یک ردیف */
+  main:has(>.content-hero) .row.mb:has(>.chip){padding-bottom:8px;scroll-padding-inline:18px}
+  main:has(>.content-hero) .job{position:relative}
+  main:has(>.content-hero) .job>div{flex:1 1 100%!important}
+  main:has(>.content-hero) .job h3{padding-left:112px;line-height:1.6}
+  main:has(>.content-hero) .job h3 a{display:inline-block;padding-block:4px}
+  main:has(>.content-hero) .job .meta{gap:6px 14px}
+  main:has(>.content-hero) .job .badge{position:absolute;left:16px;top:16px;padding:4px 10px}
+  /* نقشه‌ی سایت، نمادها، دانلود اپ، کارت نوشته */
+  main:has(>.content-hero) .smap .card h3{margin-bottom:8px}
+  main:has(>.content-hero) .smap a{padding:6px 2px}
+  main:has(>.content-hero) .store-btn{min-height:64px;padding:12px 14px;gap:10px}
+  main:has(>.content-hero) .store-btn small{margin-bottom:2px;line-height:1.6}
+  main:has(>.content-hero) .store-btn strong{line-height:1.5}
+  main:has(>.content-hero) .phone .search{padding-inline:14px}
+  main:has(>.content-hero) .phone .search input{height:44px}
+  main:has(>.content-hero) .appnav a{min-height:56px;padding:8px 0 10px}
+  main:has(>.content-hero) .post-card__meta{padding-top:10px}
+  main:has(>.content-hero) .pu-card{padding:16px}
+  main:has(>.content-hero) .skel-card{gap:12px}
+
+  /* ---------- خطاها ---------- */
+  main>.err{padding:28px 18px calc(28px + env(safe-area-inset-bottom,0px))}
+  main>.err .logo{width:88px;margin-bottom:6px}
+  main>.err .err__art{height:138px;margin-bottom:8px}
+  main>.err .eyebrow{margin-bottom:0}
+  main>.err h1{margin:10px 0 8px}
+  main>.err p{line-height:1.95}
+  main>.err form{margin-top:22px!important}
+  main>.err .field{margin-bottom:14px}
+  main>.err .field label{margin-bottom:7px}
+  main>.err .row{margin-top:22px}
+  main>.err form+.row{margin-top:16px}
+  main>.err .err__in>p.small{margin-top:22px!important;line-height:1.9}
+  main>.err .link{padding-block:12px}
+}
+
+@media (max-width:760px){
+  /* ستون چسبان مقایسه: متن برچسب بشکند و روی ستون کالا نیفتد */
+  .account .cmp th:first-child,.account .cmp td:first-child{white-space:normal;line-height:1.7}
+  /* زمان اعلان هم‌ردیف لینک جزئیات، تا تیتر تمام عرض را بگیرد و روی زمان نیفتد */
+  .account .notif strong{padding-left:0}
+  .account .notif>span.small{top:auto;bottom:25px}
+  /* ردیف پروفایل فشرده‌تر تا زیرعنوان نشکند */
+  .account .card .row.mb{gap:8px}
+  .account .card .row.mb .avatar{width:52px!important;height:52px!important}
+  .account .card .row.mb .small{font-size:12px;line-height:1.7;white-space:nowrap}
+  .account .card .row.mb .btn{padding-inline:8px}
+  /* لینک داخل متن: سطح لمس بزرگ‌تر بدون تغییر فاصله‌ی خط‌ها */
+  .account .alert .link,main:has(>.content-hero) .alert .link,
+  main:has(>.content-hero) .c-support .link,main:has(>.content-hero) .card p .link{
+    display:inline-block;padding-block:6px;margin-block:-6px}
+  main:has(>.content-hero) .post-card h3 a{display:block;padding-block:4px}
+}
+@media (max-width:760px){
+  .account .cmp th,.account .cmp td{white-space:normal;line-height:1.7}
+}

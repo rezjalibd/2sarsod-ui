@@ -6,11 +6,14 @@
 }
 
 @media screen and (max-width:760px){
-  /* ===== قاب و فاصله‌ی نوار اقدام ===== */
-  body.has-pnav:has(.seller-page .m-actionbar){padding-bottom:calc(var(--mnav-h) + 84px + var(--safe-b))}
-  body.has-pnav:has(.seller-page .m-actionbar) .panel__body{padding-bottom:calc(var(--mnav-h) + 104px + var(--safe-b))}
-  body:not(.has-pnav):has(.seller-page .m-actionbar) .panel__body{padding-bottom:calc(104px + var(--safe-b))}
-  body:has(.seller-bare .m-actionbar){padding-bottom:calc(84px + var(--safe-b))}
+  /* ===== قاب و فاصله‌ی نوار اقدام =====
+     فاصله‌ی پایین فقط یک بار حساب می‌شود: بدنه‌ی پنل خودش برای ناوبری
+     پایین جا دارد (panel.css)، پس padding بدنه‌ی صفحه صفر است تا پایین
+     صفحه فضای خالی دوبرابر نماند. */
+  body.has-pnav:has(.seller-page){padding-bottom:0}
+  body.has-pnav:has(.seller-page .m-actionbar) .panel__body{padding-bottom:calc(var(--mnav-h) + 86px + var(--safe-b))}
+  body:not(.has-pnav):has(.seller-page .m-actionbar) .panel__body{padding-bottom:calc(86px + var(--safe-b))}
+  body:has(.seller-bare .m-actionbar){padding-bottom:calc(46px + var(--safe-b))}
   body.has-pnav .seller-actionbar{bottom:calc(var(--mnav-h) + var(--safe-b));padding-bottom:10px}
   .seller-actionbar{gap:10px;padding-inline:14px}
   .seller-actionbar .btn{min-height:52px;padding-inline:14px}
@@ -29,6 +32,13 @@
   .seller-page [style*="display:grid;gap:20px"],.seller-bare [style*="display:grid;gap:20px"]{gap:14px!important}
   .seller-page .mb,.seller-bare .mb{margin-bottom:14px}
   .seller-page .mt,.seller-bare .mt{margin-top:14px}
+  .seller-page .divider,.seller-bare .divider{margin:16px 0}
+  .seller-page .badge,.seller-bare .badge{padding:4px 11px;line-height:1.7}
+  /* لینک مستقل (نه داخل جمله) مقصد لمس کامل می‌گیرد */
+  .seller-page a.link.mt-s,.seller-bare a.link.mt-s,
+  .seller-page .alert .link,.seller-bare .alert .link{
+    display:inline-flex;align-items:center;min-height:44px;
+    border-bottom:0;text-decoration:underline;text-underline-offset:4px}
 
   /* ===== تیتر و اقدام‌های بالای صفحه ===== */
   .seller-intro{flex-direction:column;gap:12px;margin-bottom:16px}
@@ -56,7 +66,7 @@
   .seller-page .donut{width:132px;height:132px}
   .seller-page .donut i{width:88px;height:88px;font-size:13px}
   .seller-page .legend{font-size:13px;gap:7px;margin-top:14px}
-  .seller-page .alert,.seller-bare .alert{padding:13px 14px;font-size:13.5px;border-radius:14px}
+  .seller-page .alert,.seller-bare .alert{padding:14px 16px;font-size:13.5px;border-radius:14px}
   .seller-page .kv,.seller-bare .kv,.seller-print .kv{grid-template-columns:104px minmax(0,1fr)!important;gap:8px 12px;font-size:13.5px}
   .seller-page .kv dd,.seller-bare .kv dd,.seller-print .kv dd{overflow-wrap:anywhere}
   .seller-page .price-line{font-size:13.5px;gap:14px}
@@ -66,10 +76,12 @@
   /* ===== دکمه و ورودی لمسی ===== */
   .seller-page .btn,.seller-bare .btn,.seller-print .btn{min-height:48px;padding-inline:16px;font-size:14px}
   .seller-page .btn--line,.seller-bare .btn--line,.seller-print .btn--line{min-height:44px}
+  /* دکمه‌های ردیف تیتر هم‌ارتفاع می‌مانند، اصلی و خطی هر دو ۴۸ */
+  .seller-page .seller-intro__actions .btn{min-height:48px}
   .seller-page .icon-btn,.seller-bare .icon-btn{min-width:44px;min-height:44px}
   .seller-page .chip,.seller-bare .chip{min-height:44px}
   .seller-field{margin-bottom:14px}
-  .seller-field>label{font-size:13.5px;margin-bottom:6px}
+  .seller-field>label{font-size:13.5px;margin-bottom:7px}
   .seller-field .hint{font-size:12px;line-height:1.8}
   .seller-page .input,.seller-bare .input,
   .seller-page select.input,.seller-bare select.input{min-height:52px;font-size:16px;padding:11px 14px;border-radius:12px}
@@ -80,7 +92,9 @@
     min-height:48px;align-items:center;padding:10px 12px;background:var(--canvas);
     border:1px solid var(--line);border-radius:12px;font-size:13.5px;line-height:1.7}
   .seller-switch{min-height:64px;gap:14px}
-  .seller-switch .switch{margin-block:8px}
+  /* مقصد لمس سوییچ ۴۴ پیکسل است، ریل دیداری همان اندازه‌ی همیشگی می‌ماند */
+  .seller-page .switch,.seller-bare .switch{width:54px;height:44px;display:block}
+  .seller-page .switch .tr,.seller-bare .switch .tr{top:8px;bottom:8px}
   .seller-upload{min-height:140px;padding:26px 18px;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:6px;border-radius:16px}
   .seller-upload svg{width:30px;height:30px;color:var(--steel)}
@@ -94,7 +108,7 @@
   .seller-toolbar{gap:8px;margin-bottom:14px}
   .seller-toolbar .panel__search{flex:1 1 100%;width:100%!important;min-height:52px;
     background:#fff;border:1.5px solid var(--line);border-radius:14px;padding-inline:14px}
-  .seller-toolbar .panel__search input{font-size:16px;min-width:0}
+  .seller-toolbar .panel__search input{font-size:16px;min-width:0;min-height:48px}
   .seller-toolbar .seg{flex:1 1 100%;overflow-x:auto;scrollbar-width:none;border-radius:24px}
   .seller-toolbar .seg::-webkit-scrollbar{display:none}
   .seller-toolbar .seg a{flex:none;display:inline-flex;align-items:center;min-height:44px;
@@ -117,7 +131,7 @@
 
   /* ===== جدول‌های کاری پهن: قاب اسکرول افقی خوانا ===== */
   .seller-tbl-wrap{border-radius:14px;-webkit-overflow-scrolling:touch}
-  .seller-tbl-wrap .tbl{min-width:600px;font-size:13px}
+  .seller-tbl-wrap .tbl{min-width:560px;font-size:13px}
   .seller-tbl-wrap .tbl th{position:sticky;top:0;padding:12px;font-size:12.5px}
   .seller-tbl-wrap .tbl td{padding:12px}
   .seller-tbl-wrap .input{min-height:48px!important;font-size:16px}
@@ -168,6 +182,13 @@
     white-space:nowrap;font-weight:700;flex:none}
   .seller-lowrow img{width:48px!important;height:48px!important}
 
+  /* ===== پروفایل فروشگاه =====
+     خط امتیاز در موبایل می‌شکند و از کارت بیرون نمی‌زند */
+  .seller-shopcard__in{padding:16px!important}
+  .seller-shopcard__tx{min-width:0!important;flex:1 1 200px}
+  .seller-shopcard .pc__rate{white-space:normal;overflow:visible;line-height:1.85}
+  .seller-shopcard .row>.btn{flex:1 1 100%;min-height:48px}
+
   /* ===== قیمت و موجودی ===== */
   .seller-pricecard__grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-top:12px}
   .seller-pricecard__grid .seller-field{margin-bottom:10px}
@@ -195,6 +216,9 @@
   /* ===== گام‌ها و فرم‌های مرحله‌ای ===== */
   .seller-page .stepper,.seller-bare .stepper{overflow-x:auto;scrollbar-width:none;
     flex-wrap:nowrap!important;margin-bottom:18px;padding-bottom:6px}
+  /* ریل گام‌ها تا لبه‌ی صفحه می‌رود و شروع و پایانش پدینگ صفحه را دارد */
+  .seller-page .stepper{margin-inline:-14px;padding-inline:14px}
+  .seller-bare .stepper{margin-inline:-16px;padding-inline:16px}
   .seller-page .stepper::-webkit-scrollbar,.seller-bare .stepper::-webkit-scrollbar{display:none}
   .seller-page .stepper li,.seller-bare .stepper li{flex:none;gap:7px}
   .seller-page .stepper li span,.seller-bare .stepper li span{display:inline;font-size:12.5px;white-space:nowrap}
@@ -206,6 +230,7 @@
   .seller-page .post-card{border-radius:16px}
   .seller-page .post-card__body{padding:16px}
   .seller-page .post-card .btn{min-height:48px}
+  .seller-page .pager{margin-top:14px;gap:7px}
   .seller-page .pager a,.seller-page .pager span{min-width:44px;height:44px}
   .seller-page .review__head{flex-wrap:wrap}
 
