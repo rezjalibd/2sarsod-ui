@@ -2,13 +2,18 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F213A">
 <title>مدیریت برندها | دوسر سود</title>
 <meta name="description" content="دوسر سود: بازار آنلاین کالای خانه و جهیزیه، از چند فروشنده، با امکان خرید اقساطی.">
 <link rel="icon" href="../../assets/logo/2sarsoud-logo.svg">
-<link rel="stylesheet" href="../../assets/css/main.css?v=3">
-<link rel="stylesheet" href="../../assets/css/panel.css?v=3">
-</head><body>
+<link rel="stylesheet" href="../../assets/css/main.css?v=4">
+<link rel="stylesheet" href="../../assets/css/panel.css?v=4">
+<link rel="stylesheet" href="../../assets/css/mobile-buyer.css?v=4">
+<link rel="stylesheet" href="../../assets/css/mobile-account.css?v=4">
+<link rel="stylesheet" href="../../assets/css/mobile-seller.css?v=4">
+<link rel="stylesheet" href="../../assets/css/mobile-admin.css?v=4">
+</head><body class="has-pnav">
 <div class="panel">
   <aside class="panel__side" id="panel-side">
     <div class="panel__brand">
@@ -29,141 +34,156 @@
       <div class="panel__user"><span class="avatar">م</span>
         <div><strong>مدیر سامانه</strong><span>مدیر ارشد</span></div></div>
     </div>
-    <main class="panel__body" id="main">
+    <main class="panel__body" id="main"><div class="adm">
   <style>.panel__body .grid>*{min-width:0}.panel__body .card{min-width:0}
   .tbl-wrap{max-width:100%}.seg{flex-wrap:wrap}.seg a{white-space:nowrap}
   .num,.stat strong{word-spacing:.16em}
   @media(max-width:820px){.panel__user div{display:none}.panel__top h1{font-size:17px}}</style>
-  <div class="row row--between mb" style="align-items:flex-start">
-  <p class="muted" style="max-width:62ch;line-height:1.95">برندها متمرکز تعریف می‌شوند تا نامشان یکدست بماند. فروشنده برند تازه را درخواست می‌دهد و پس از تایید شما، برند در فهرست انتخاب همه‌ی فروشندگان قرار می‌گیرد.</p>
-  <div class="row"><span class="badge badge--orange">داده‌ی نمونه</span><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-open-modal="modal-brand">افزودن برند تازه</button></div></div>
+  <div class="row row--between mb adm-intro " style="align-items:flex-start">
+  <p class="muted adm-intro__desc" style="max-width:62ch;line-height:1.95">برندها متمرکز تعریف می‌شوند تا نامشان یکدست بماند. فروشنده برند تازه را درخواست می‌دهد و پس از تایید شما، برند در فهرست انتخاب همه‌ی فروشندگان قرار می‌گیرد.</p>
+  <div class="row adm-intro__acts"><span class="badge badge--orange">داده‌ی نمونه</span><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-open-modal="modal-brand">افزودن برند تازه</button></div></div>
   <div class="grid grid--4 mb">
     <div class="stat"><span>برندهای فعال (نمونه)</span><strong>۹۶</strong><small>با صفحه‌ی اختصاصی برند</small></div>
     <div class="stat"><span>درخواست برند تازه</span><strong>۴</strong><small>از سوی فروشندگان</small></div>
     <div class="stat"><span>برند بدون کالا</span><strong>۶</strong><small>برای گسترش کاتالوگ</small></div>
     <div class="stat"><span>پرفروش‌ترین برند دوره</span><strong>اسنوا</strong><small>در لوازم خانگی بزرگ</small></div>
   </div>
-  <div class="toolbar">
-  <label class="panel__search" style="display:flex;flex:1;min-width:220px;max-width:420px;background:#fff;border:1px solid var(--line)">
+  <div class="toolbar adm-toolbar">
+  <label class="panel__search adm-search" style="display:flex;flex:1;min-width:220px;max-width:420px;background:#fff;border:1px solid var(--line)">
     <svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="جست‌وجو با نام فارسی یا لاتین برند" aria-label="جست‌وجو با نام فارسی یا لاتین برند"></label>
-  <nav class="seg" aria-label="پالایه‌ی وضعیت"><a href="#" class="on">همه</a><a href="#" class="">فعال</a><a href="#" class="">درخواست تازه</a><a href="#" class="">بدون کالا</a></nav>
+  <nav class="seg adm-seg" aria-label="پالایه‌ی وضعیت"><a href="#" class="on">همه</a><a href="#" class="">فعال</a><a href="#" class="">درخواست تازه</a><a href="#" class="">بدون کالا</a></nav>
   <span class="spacer"></span>
   <button class="btn btn--line" type="button" data-demo-toast="خروجی اکسل در نسخه‌ی بررسی طراحی نمونه است."><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg> خروجی اکسل</button>
 </div>
-  <section class="card mb">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+  <section class="card mb adm-card ">
+  <div class="row row--between adm-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">فهرست برندها</h2></div>
-    </div><div class="tbl-wrap"><table class="tbl">
+    </div><div class="tbl-wrap adm-tblwrap adm-tblwrap--cards"><table class="tbl adm-tbl adm-tbl--cards">
   <thead><tr><th>برند</th><th>دسته‌ی اصلی</th><th>کالا</th><th>فروشنده</th><th>فروش این ماه</th><th>وضعیت</th><th></th></tr></thead>
   <tbody><tr>
-        <td><div class="row" style="flex-wrap:nowrap">
+        <td class="adm-cell-main" data-label="برند"><div class="row adm-who" style="flex-wrap:nowrap">
   <span class="avatar" style="width:42px;height:42px;font-size:16px;border-radius:11px">ا</span>
   <div style="min-width:0"><strong style="color:var(--navy);display:block;line-height:1.6">اسنوا</strong>
-  <span class="small muted">snowa</span></div></div></td><td>لوازم خانگی</td><td>۲۴۰ کالا</td>
-        <td>۱۸ فروشنده</td><td><strong class="num">۸۶۰٬۰۰۰٬۰۰۰ تومان</strong></td>
-        <td><span class="badge badge--ok">فعال</span></td>
-        <td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
-        <td><div class="row" style="flex-wrap:nowrap">
+  <span class="small muted">snowa</span></div></div></td><td data-label="دسته‌ی اصلی">لوازم خانگی</td><td data-label="کالا">۲۴۰ کالا</td>
+        <td data-label="فروشنده">۱۸ فروشنده</td><td data-label="فروش این ماه"><strong class="num">۸۶۰٬۰۰۰٬۰۰۰ تومان</strong></td>
+        <td data-label="وضعیت"><span class="badge badge--ok">فعال</span></td>
+        <td class="adm-cell-act" data-label=""><div class="row adm-acts" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
+        <td class="adm-cell-main" data-label="برند"><div class="row adm-who" style="flex-wrap:nowrap">
   <span class="avatar" style="width:42px;height:42px;font-size:16px;border-radius:11px">د</span>
   <div style="min-width:0"><strong style="color:var(--navy);display:block;line-height:1.6">دوو</strong>
-  <span class="small muted">daewoo</span></div></div></td><td>لوازم خانگی</td><td>۲۲۷ کالا</td>
-        <td>۱۷ فروشنده</td><td><strong class="num">۸۱۸٬۰۰۰٬۰۰۰ تومان</strong></td>
-        <td><span class="badge badge--ok">فعال</span></td>
-        <td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
-        <td><div class="row" style="flex-wrap:nowrap">
+  <span class="small muted">daewoo</span></div></div></td><td data-label="دسته‌ی اصلی">لوازم خانگی</td><td data-label="کالا">۲۲۷ کالا</td>
+        <td data-label="فروشنده">۱۷ فروشنده</td><td data-label="فروش این ماه"><strong class="num">۸۱۸٬۰۰۰٬۰۰۰ تومان</strong></td>
+        <td data-label="وضعیت"><span class="badge badge--ok">فعال</span></td>
+        <td class="adm-cell-act" data-label=""><div class="row adm-acts" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
+        <td class="adm-cell-main" data-label="برند"><div class="row adm-who" style="flex-wrap:nowrap">
   <span class="avatar" style="width:42px;height:42px;font-size:16px;border-radius:11px">ا</span>
   <div style="min-width:0"><strong style="color:var(--navy);display:block;line-height:1.6">ال‌جی</strong>
-  <span class="small muted">lg</span></div></div></td><td>لوازم خانگی</td><td>۲۱۴ کالا</td>
-        <td>۱۶ فروشنده</td><td><strong class="num">۷۷۶٬۰۰۰٬۰۰۰ تومان</strong></td>
-        <td><span class="badge badge--ok">فعال</span></td>
-        <td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
-        <td><div class="row" style="flex-wrap:nowrap">
+  <span class="small muted">lg</span></div></div></td><td data-label="دسته‌ی اصلی">لوازم خانگی</td><td data-label="کالا">۲۱۴ کالا</td>
+        <td data-label="فروشنده">۱۶ فروشنده</td><td data-label="فروش این ماه"><strong class="num">۷۷۶٬۰۰۰٬۰۰۰ تومان</strong></td>
+        <td data-label="وضعیت"><span class="badge badge--ok">فعال</span></td>
+        <td class="adm-cell-act" data-label=""><div class="row adm-acts" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
+        <td class="adm-cell-main" data-label="برند"><div class="row adm-who" style="flex-wrap:nowrap">
   <span class="avatar" style="width:42px;height:42px;font-size:16px;border-radius:11px">س</span>
   <div style="min-width:0"><strong style="color:var(--navy);display:block;line-height:1.6">سامسونگ</strong>
-  <span class="small muted">samsung</span></div></div></td><td>صوتی و تصویری</td><td>۲۰۱ کالا</td>
-        <td>۱۵ فروشنده</td><td><strong class="num">۷۳۴٬۰۰۰٬۰۰۰ تومان</strong></td>
-        <td><span class="badge badge--ok">فعال</span></td>
-        <td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
-        <td><div class="row" style="flex-wrap:nowrap">
+  <span class="small muted">samsung</span></div></div></td><td data-label="دسته‌ی اصلی">صوتی و تصویری</td><td data-label="کالا">۲۰۱ کالا</td>
+        <td data-label="فروشنده">۱۵ فروشنده</td><td data-label="فروش این ماه"><strong class="num">۷۳۴٬۰۰۰٬۰۰۰ تومان</strong></td>
+        <td data-label="وضعیت"><span class="badge badge--ok">فعال</span></td>
+        <td class="adm-cell-act" data-label=""><div class="row adm-acts" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
+        <td class="adm-cell-main" data-label="برند"><div class="row adm-who" style="flex-wrap:nowrap">
   <span class="avatar" style="width:42px;height:42px;font-size:16px;border-radius:11px">ب</span>
   <div style="min-width:0"><strong style="color:var(--navy);display:block;line-height:1.6">بوش</strong>
-  <span class="small muted">bosch</span></div></div></td><td>لوازم خانگی</td><td>۱۸۸ کالا</td>
-        <td>۱۴ فروشنده</td><td><strong class="num">۶۹۲٬۰۰۰٬۰۰۰ تومان</strong></td>
-        <td><span class="badge badge--ok">فعال</span></td>
-        <td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
-        <td><div class="row" style="flex-wrap:nowrap">
+  <span class="small muted">bosch</span></div></div></td><td data-label="دسته‌ی اصلی">لوازم خانگی</td><td data-label="کالا">۱۸۸ کالا</td>
+        <td data-label="فروشنده">۱۴ فروشنده</td><td data-label="فروش این ماه"><strong class="num">۶۹۲٬۰۰۰٬۰۰۰ تومان</strong></td>
+        <td data-label="وضعیت"><span class="badge badge--ok">فعال</span></td>
+        <td class="adm-cell-act" data-label=""><div class="row adm-acts" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
+        <td class="adm-cell-main" data-label="برند"><div class="row adm-who" style="flex-wrap:nowrap">
   <span class="avatar" style="width:42px;height:42px;font-size:16px;border-radius:11px">پ</span>
   <div style="min-width:0"><strong style="color:var(--navy);display:block;line-height:1.6">پارس خزر</strong>
-  <span class="small muted">pars</span></div></div></td><td>لوازم برقی کوچک</td><td>۱۷۵ کالا</td>
-        <td>۱۳ فروشنده</td><td><strong class="num">۶۵۰٬۰۰۰٬۰۰۰ تومان</strong></td>
-        <td><span class="badge badge--ok">فعال</span></td>
-        <td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
-        <td><div class="row" style="flex-wrap:nowrap">
+  <span class="small muted">pars</span></div></div></td><td data-label="دسته‌ی اصلی">لوازم برقی کوچک</td><td data-label="کالا">۱۷۵ کالا</td>
+        <td data-label="فروشنده">۱۳ فروشنده</td><td data-label="فروش این ماه"><strong class="num">۶۵۰٬۰۰۰٬۰۰۰ تومان</strong></td>
+        <td data-label="وضعیت"><span class="badge badge--ok">فعال</span></td>
+        <td class="adm-cell-act" data-label=""><div class="row adm-acts" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
+        <td class="adm-cell-main" data-label="برند"><div class="row adm-who" style="flex-wrap:nowrap">
   <span class="avatar" style="width:42px;height:42px;font-size:16px;border-radius:11px">ف</span>
   <div style="min-width:0"><strong style="color:var(--navy);display:block;line-height:1.6">فرش مشهد</strong>
-  <span class="small muted">mashhad</span></div></div></td><td>فرش</td><td>۱۶۲ کالا</td>
-        <td>۱۲ فروشنده</td><td><strong class="num">۶۰۸٬۰۰۰٬۰۰۰ تومان</strong></td>
-        <td><span class="badge badge--ok">فعال</span></td>
-        <td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
-        <td><div class="row" style="flex-wrap:nowrap">
+  <span class="small muted">mashhad</span></div></div></td><td data-label="دسته‌ی اصلی">فرش</td><td data-label="کالا">۱۶۲ کالا</td>
+        <td data-label="فروشنده">۱۲ فروشنده</td><td data-label="فروش این ماه"><strong class="num">۶۰۸٬۰۰۰٬۰۰۰ تومان</strong></td>
+        <td data-label="وضعیت"><span class="badge badge--ok">فعال</span></td>
+        <td class="adm-cell-act" data-label=""><div class="row adm-acts" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
+        <td class="adm-cell-main" data-label="برند"><div class="row adm-who" style="flex-wrap:nowrap">
   <span class="avatar" style="width:42px;height:42px;font-size:16px;border-radius:11px">ف</span>
   <div style="min-width:0"><strong style="color:var(--navy);display:block;line-height:1.6">فرش کاشان</strong>
-  <span class="small muted">kashan</span></div></div></td><td>فرش</td><td>۱۴۹ کالا</td>
-        <td>۱۸ فروشنده</td><td><strong class="num">۵۶۶٬۰۰۰٬۰۰۰ تومان</strong></td>
-        <td><span class="badge badge--ok">فعال</span></td>
-        <td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
-        <td><div class="row" style="flex-wrap:nowrap">
+  <span class="small muted">kashan</span></div></div></td><td data-label="دسته‌ی اصلی">فرش</td><td data-label="کالا">۱۴۹ کالا</td>
+        <td data-label="فروشنده">۱۸ فروشنده</td><td data-label="فروش این ماه"><strong class="num">۵۶۶٬۰۰۰٬۰۰۰ تومان</strong></td>
+        <td data-label="وضعیت"><span class="badge badge--ok">فعال</span></td>
+        <td class="adm-cell-act" data-label=""><div class="row adm-acts" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
+        <td class="adm-cell-main" data-label="برند"><div class="row adm-who" style="flex-wrap:nowrap">
   <span class="avatar" style="width:42px;height:42px;font-size:16px;border-radius:11px">چ</span>
   <div style="min-width:0"><strong style="color:var(--navy);display:block;line-height:1.6">چوبینه</strong>
-  <span class="small muted">choobineh</span></div></div></td><td>مبلمان</td><td>۱۳۶ کالا</td>
-        <td>۱۷ فروشنده</td><td><strong class="num">۵۲۴٬۰۰۰٬۰۰۰ تومان</strong></td>
-        <td><span class="badge badge--ok">فعال</span></td>
-        <td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
-        <td><div class="row" style="flex-wrap:nowrap">
+  <span class="small muted">choobineh</span></div></div></td><td data-label="دسته‌ی اصلی">مبلمان</td><td data-label="کالا">۱۳۶ کالا</td>
+        <td data-label="فروشنده">۱۷ فروشنده</td><td data-label="فروش این ماه"><strong class="num">۵۲۴٬۰۰۰٬۰۰۰ تومان</strong></td>
+        <td data-label="وضعیت"><span class="badge badge--ok">فعال</span></td>
+        <td class="adm-cell-act" data-label=""><div class="row adm-acts" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
+        <td class="adm-cell-main" data-label="برند"><div class="row adm-who" style="flex-wrap:nowrap">
   <span class="avatar" style="width:42px;height:42px;font-size:16px;border-radius:11px">ر</span>
   <div style="min-width:0"><strong style="color:var(--navy);display:block;line-height:1.6">روشنایی نورا</strong>
-  <span class="small muted">noora</span></div></div></td><td>روشنایی</td><td>۱۲۳ کالا</td>
-        <td>۱۶ فروشنده</td><td><strong class="num">۴۸۲٬۰۰۰٬۰۰۰ تومان</strong></td>
-        <td><span class="badge badge--ok">فعال</span></td>
-        <td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
-        <td><div class="row" style="flex-wrap:nowrap">
+  <span class="small muted">noora</span></div></div></td><td data-label="دسته‌ی اصلی">روشنایی</td><td data-label="کالا">۱۲۳ کالا</td>
+        <td data-label="فروشنده">۱۶ فروشنده</td><td data-label="فروش این ماه"><strong class="num">۴۸۲٬۰۰۰٬۰۰۰ تومان</strong></td>
+        <td data-label="وضعیت"><span class="badge badge--ok">فعال</span></td>
+        <td class="adm-cell-act" data-label=""><div class="row adm-acts" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
+        <td class="adm-cell-main" data-label="برند"><div class="row adm-who" style="flex-wrap:nowrap">
   <span class="avatar" style="width:42px;height:42px;font-size:16px;border-radius:11px">آ</span>
   <div style="min-width:0"><strong style="color:var(--navy);display:block;line-height:1.6">آوا</strong>
-  <span class="small muted">ava</span></div></div></td><td>صوتی و تصویری</td><td>۱۱۰ کالا</td>
-        <td>۱۵ فروشنده</td><td><strong class="num">۴۴۰٬۰۰۰٬۰۰۰ تومان</strong></td>
-        <td><span class="badge badge--warn">در انتظار بررسی</span></td>
-        <td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
-        <td><div class="row" style="flex-wrap:nowrap">
+  <span class="small muted">ava</span></div></div></td><td data-label="دسته‌ی اصلی">صوتی و تصویری</td><td data-label="کالا">۱۱۰ کالا</td>
+        <td data-label="فروشنده">۱۵ فروشنده</td><td data-label="فروش این ماه"><strong class="num">۴۴۰٬۰۰۰٬۰۰۰ تومان</strong></td>
+        <td data-label="وضعیت"><span class="badge badge--warn">در انتظار بررسی</span></td>
+        <td class="adm-cell-act" data-label=""><div class="row adm-acts" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr><tr>
+        <td class="adm-cell-main" data-label="برند"><div class="row adm-who" style="flex-wrap:nowrap">
   <span class="avatar" style="width:42px;height:42px;font-size:16px;border-radius:11px">خ</span>
   <div style="min-width:0"><strong style="color:var(--navy);display:block;line-height:1.6">خانه‌ی سبز</strong>
-  <span class="small muted">khaneh</span></div></div></td><td>کالای خواب</td><td>۹۷ کالا</td>
-        <td>۱۴ فروشنده</td><td><strong class="num">۳۹۸٬۰۰۰٬۰۰۰ تومان</strong></td>
-        <td><span class="badge badge--ok">فعال</span></td>
-        <td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr></tbody></table></div></section>
+  <span class="small muted">khaneh</span></div></div></td><td data-label="دسته‌ی اصلی">کالای خواب</td><td data-label="کالا">۹۷ کالا</td>
+        <td data-label="فروشنده">۱۴ فروشنده</td><td data-label="فروش این ماه"><strong class="num">۳۹۸٬۰۰۰٬۰۰۰ تومان</strong></td>
+        <td data-label="وضعیت"><span class="badge badge--ok">فعال</span></td>
+        <td class="adm-cell-act" data-label=""><div class="row adm-acts" style="flex-wrap:nowrap;gap:6px"><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="ویرایش برند در نسخه‌ی بررسی طراحی نمونه است.">ویرایش</button><button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="پیش‌نمایش صفحه‌ی برند در نسخه‌ی بررسی طراحی نمونه است.">صفحه‌ی برند</button></div></td></tr></tbody></table></div></section>
   <nav class="pager" aria-label="صفحه‌بندی">
   <a href="#" aria-label="صفحه‌ی قبل">›</a>
   <span class="on" aria-current="page">۱</span><a href="#">۲</a><a href="#">۳</a><a href="#">۴</a><a href="#">۵</a>
   <a href="#" aria-label="صفحه‌ی بعد">‹</a></nav>
-  <div class="modal" id="modal-brand" role="dialog" aria-modal="true" aria-label="افزودن برند تازه">
+  <div class="modal adm-modal" id="modal-brand" role="dialog" aria-modal="true" aria-label="افزودن برند تازه">
   <div class="modal__box">
     <button class="icon-btn modal__close" type="button" data-close aria-label="بستن"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h2 style="font-size:20px;margin-bottom:18px">افزودن برند تازه</h2>
     <form data-demo-form data-toast="برند نمونه ثبت شد.">
-    <div class="grid grid--2"><div class="field"><label>نام فارسی برند</label><input class="input" placeholder="مثلاً: اسنوا" value="" >
-  </div><div class="field"><label>نام لاتین برند</label><input class="input" placeholder="Snowa" value="" dir="ltr" style="text-align:left">
+    <div class="grid grid--2 adm-formgrid"><div class="field adm-field"><label>نام فارسی برند</label><input class="input" placeholder="مثلاً: اسنوا" value="" >
+  </div><div class="field adm-field"><label>نام لاتین برند</label><input class="input" placeholder="Snowa" value="" dir="ltr" style="text-align:left">
   </div></div>
-    <div class="field"><label>دسته‌ی اصلی</label><select class="input"><option>لوازم خانگی بزرگ</option><option>مبلمان</option><option>فرش و گلیم</option><option>آشپزخانه و ظروف</option><option>کالای خواب</option><option>روشنایی</option><option>صوتی و تصویری</option><option>لوازم برقی کوچک</option></select>
+    <div class="field adm-field"><label>دسته‌ی اصلی</label><select class="input"><option>لوازم خانگی بزرگ</option><option>مبلمان</option><option>فرش و گلیم</option><option>آشپزخانه و ظروف</option><option>کالای خواب</option><option>روشنایی</option><option>صوتی و تصویری</option><option>لوازم برقی کوچک</option></select>
   </div>
-    <div class="field"><label>توضیح برند برای صفحه‌ی برند</label><textarea class="input" rows="3" placeholder="درباره‌ی این برند و کالاهایش بنویسید."></textarea>
+    <div class="field adm-field"><label>توضیح برند برای صفحه‌ی برند</label><textarea class="input" rows="3" placeholder="درباره‌ی این برند و کالاهایش بنویسید."></textarea>
   </div>
     <div class="upload"><strong>لوگوی برند را این‌جا رها کنید</strong><p>فایل شفاف با پس‌زمینه‌ی روشن، حداکثر ۲ مگابایت</p></div>
-      <div class="row mt" style="justify-content:flex-start">
-        <button class="btn btn--navy" type="submit">ثبت برند</button>
+      <div class="row mt adm-modal__foot" style="justify-content:flex-start">
+        <button class="btn btn--navy adm-modal__submit" type="submit">ثبت برند</button>
         <button class="btn btn--line" type="button" data-close>انصراف</button>
-      </div></form></div></div></main>
+      </div></form></div></div></div></main>
   </div>
 </div>
 <div class="scrim" data-scrim></div>
+
+<nav class="pnav" data-pnav aria-label="ناوبری پنل مدیریت">
+  <a href="../../admin/" data-pnav-item="admin/"><span class="mnav__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></span><span>داشبورد</span></a><a href="../../admin/orders/" data-pnav-item="admin/orders/"><span class="mnav__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg></span><span>سفارش‌ها</span></a><a href="../../admin/products/" data-pnav-item="admin/products/"><span class="mnav__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><span class="mnav__n">۱۲</span></span><span>کالاها</span></a><a href="../../admin/support/" data-pnav-item="admin/support/"><span class="mnav__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="mnav__n">۹</span></span><span>پیام‌ها</span></a>
+  <button type="button" data-pnav-more data-open-sheet="panel-more" aria-haspopup="dialog"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>بیشتر</span></button>
+</nav>
+<div class="m-sheet" id="panel-more" role="dialog" aria-modal="true" aria-label="همه‌ی بخش‌های پنل مدیریت" aria-hidden="true">
+  <div class="m-sheet__handle" data-sheet-drag aria-hidden="true"></div>
+  <div class="m-sheet__head"><h2>پنل مدیریت</h2>
+    <button class="icon-btn" type="button" data-close-sheet aria-label="بستن"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="m-sheet__body">
+    <div class="m-rows">
+    <p class="p-sheet__group">منوی مدیریت</p><a class="m-row" href="../../admin/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></span><span class="m-row__tx"><strong>داشبورد</strong></span></a><p class="p-sheet__group">کاربران و فروشندگان</p><a class="m-row" href="../../admin/users/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c1-3.5 3.5-5 6-5s5 1.5 6 5M16 5.5a3.5 3.5 0 010 6.5M21 20c-.7-2.8-2.3-4.4-4.5-4.9"/></svg></span><span class="m-row__tx"><strong>کاربران (خریداران)</strong></span></a><a class="m-row" href="../../admin/sellers/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l1.5-5h13L20 10"/><path d="M4 10a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0 2.7 2.7 0 005.3 0"/><path d="M5.5 13.5V20h13v-6.5M9.5 20v-4h5v4"/></svg></span><span class="m-row__tx"><strong>فروشندگان و صف تایید</strong></span><span class="m-row__n">۷</span></a><a class="m-row" href="../../admin/seller-performance/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><span class="m-row__tx"><strong>عملکرد فروشندگان</strong></span></a><a class="m-row" href="../../admin/roles/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="m-row__tx"><strong>نقش‌ها و دسترسی</strong></span></a><p class="p-sheet__group">کاتالوگ و سفارش</p><a class="m-row" href="../../admin/products/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></span><span class="m-row__tx"><strong>صف تایید کالا</strong></span><span class="m-row__n">۱۲</span></a><a class="m-row" href="../../admin/categories/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span class="m-row__tx"><strong>درخت دسته‌بندی</strong></span></a><a class="m-row on" href="../../admin/brands/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg></span><span class="m-row__tx"><strong>برندها</strong></span></a><a class="m-row" href="../../admin/attributes/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><span class="m-row__tx"><strong>ویژگی‌ها</strong></span></a><a class="m-row" href="../../admin/orders/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg></span><span class="m-row__tx"><strong>سفارش‌ها</strong></span></a><a class="m-row" href="../../admin/returns/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 11-2.3-5.6M20 3v4h-4"/></svg></span><span class="m-row__tx"><strong>مرجوعی و اختلاف</strong></span></a><p class="p-sheet__group">مالی و بازاریابی</p><a class="m-row" href="../../admin/finance/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 15h.01"/></svg></span><span class="m-row__tx"><strong>مالی و تسویه</strong></span></a><a class="m-row" href="../../admin/instalments/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="m-row__tx"><strong>خرید قسطی</strong></span></a><a class="m-row" href="../../admin/club/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><span class="m-row__tx"><strong>باشگاه مشتریان</strong></span></a><a class="m-row" href="../../admin/marketing/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="m-row__tx"><strong>بازاریابی</strong></span></a><a class="m-row" href="../../admin/discount-codes/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2.5 2.5 0 000 5v1a2 2 0 01-2 2H6a2 2 0 01-2-2v-1a2.5 2.5 0 000-5z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg></span><span class="m-row__tx"><strong>کد تخفیف</strong></span></a><a class="m-row" href="../../admin/campaigns/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M12 10v10M4 14h16M12 10a3 3 0 113-3c0 2-3 3-3 3zm0 0a3 3 0 10-3-3c0 2 3 3 3 3z"/></svg></span><span class="m-row__tx"><strong>کمپین‌ها</strong></span></a><a class="m-row" href="../../admin/gift-cards/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M12 10v10M4 14h16M12 10a3 3 0 113-3c0 2-3 3-3 3zm0 0a3 3 0 10-3-3c0 2 3 3 3 3z"/></svg></span><span class="m-row__tx"><strong>کارت هدیه</strong></span></a><p class="p-sheet__group">محتوا و پشتیبانی</p><a class="m-row" href="../../admin/content/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><span class="m-row__tx"><strong>محتوا و صفحه‌ها</strong></span></a><a class="m-row" href="../../admin/banners/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span class="m-row__tx"><strong>بنرها</strong></span></a><a class="m-row" href="../../admin/blog/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h13a1 1 0 011 1v15H6a1 1 0 01-1-1z"/><path d="M5 16a1 1 0 011-1h13"/></svg></span><span class="m-row__tx"><strong>وبلاگ</strong></span></a><a class="m-row" href="../../admin/support/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2.5 2.5 0 000 5v1a2 2 0 01-2 2H6a2 2 0 01-2-2v-1a2.5 2.5 0 000-5z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg></span><span class="m-row__tx"><strong>پشتیبانی و تیکت</strong></span><span class="m-row__n">۹</span></a><a class="m-row" href="../../admin/complaints/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/></svg></span><span class="m-row__tx"><strong>شکایت‌ها</strong></span></a><a class="m-row" href="../../admin/chat/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="m-row__tx"><strong>چت آنلاین</strong></span></a><a class="m-row" href="../../admin/social/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c1-3.5 3.5-5 6-5s5 1.5 6 5M16 5.5a3.5 3.5 0 010 6.5M21 20c-.7-2.8-2.3-4.4-4.5-4.9"/></svg></span><span class="m-row__tx"><strong>سمت اجتماعی</strong></span></a><p class="p-sheet__group">سامانه</p><a class="m-row" href="../../admin/reports/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="m-row__tx"><strong>گزارش‌ها و شاخص‌ها</strong></span></a><a class="m-row" href="../../admin/settings/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><span class="m-row__tx"><strong>تنظیمات و قواعد</strong></span></a><a class="m-row" href="../../admin/security/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="m-row__tx"><strong>امنیت، لاگ و ممیزی</strong></span></a><a class="m-row" href="../../admin/broadcast/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></span><span class="m-row__tx"><strong>ارسال پیام گروهی</strong></span></a>
+    </div>
+  </div>
+</div>
 <div class="toasts" data-toasts aria-live="polite"></div>
 <script src="../../assets/js/data.js"></script>
 <script src="../../assets/js/main.js"></script>
