@@ -1,12 +1,12 @@
 // پنل فروشنده‌ی دوسر سود: ثبت‌نام و احراز، داشبورد، کالا، سفارش، مالی و رشد
 // فروشنده‌ی نمونه: فروشگاه خانه‌ی سبز، تهران. همه‌ی عددها داده‌ی نمونه‌ی همین فروشگاه‌اند.
-import { panelShell, bareShell, subhead, sheet, url, img, icon, badge, statCard, stars, root } from '../lib.mjs';
+import { panelShell, bareShell, subhead, sheet, url, img, icon, badge, statCard, stars, root, ASSET_V } from '../lib.mjs';
 import { CATS, PRODUCTS, SELLERS, fa, toman, productById, catBySlug } from '../data.mjs';
 
 const SHOP = SELLERS[0];
 const pct = n => '٪' + fa(n);
 const faCode = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
-const panelCss = () => `\n<link rel="stylesheet" href="${root()}assets/css/panel.css">`;
+const panelCss = () => `\n<link rel="stylesheet" href="${root()}assets/css/panel.css?v=${ASSET_V}">`;
 const COLS = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:20px;align-items:start';
 const COLS3 = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px;align-items:start';
 
