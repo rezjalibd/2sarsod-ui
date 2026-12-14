@@ -2,13 +2,18 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F213A">
 <title>کد تخفیف فروشنده | دوسر سود</title>
 <meta name="description" content="دوسر سود: بازار آنلاین کالای خانه و جهیزیه، از چند فروشنده، با امکان خرید اقساطی.">
 <link rel="icon" href="../../assets/logo/2sarsoud-logo.svg">
-<link rel="stylesheet" href="../../assets/css/main.css?v=3">
-<link rel="stylesheet" href="../../assets/css/panel.css?v=3">
-</head><body>
+<link rel="stylesheet" href="../../assets/css/main.css?v=7">
+<link rel="stylesheet" href="../../assets/css/panel.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-buyer.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-account.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-seller.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-admin.css?v=7">
+</head><body class="has-pnav">
 <div class="panel">
   <aside class="panel__side" id="panel-side">
     <div class="panel__brand">
@@ -46,8 +51,8 @@
   .stat{padding:16px}.stat strong{font-size:20px}
   .toolbar>select.input{flex:1 1 150px}
 }
-</style>
-  <div class="row row--between mb" style="align-items:flex-start">
+</style><div class="seller-page">
+  <div class="row row--between mb seller-intro" style="align-items:flex-start">
   <p class="muted" style="max-width:46em;line-height:1.95">برای کالاهایتان کد تخفیف بسازید؛ درصدی یا مبلغ ثابت، عمومی یا فقط برای خریداران قبلی فروشگاهتان. هزینه‌ی تخفیف با خود شماست و در ریز مالی هر سفارش جدا دیده می‌شود.</p>
   </div>
   <div class="grid grid--4 mb">
@@ -56,10 +61,10 @@
     <div class="stat"><span>فروش با کد تخفیف</span><strong>۲۱۴ میلیون تومان</strong><small>۲۵٪ فروش این ماه</small></div>
     <div class="stat"><span>هزینه‌ی تخفیف شما</span><strong>۱۸٫۶ میلیون تومان</strong><small>در ریز مالی سفارش‌ها جدا دیده می‌شود</small></div>
   </div>
-  <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+  <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">کدهای تخفیف شما</h2></div></div>
-  <div class="tbl-wrap"><table class="tbl">
+  <div class="tbl-wrap seller-tbl-wrap seller-deskonly"><table class="tbl">
   <thead><tr><th>کد</th><th>میزان تخفیف</th><th>شرط استفاده</th><th>اعتبار</th><th>تعداد استفاده</th><th>وضعیت</th><th>اقدام</th></tr></thead>
   <tbody><tr><td class="num" dir="ltr" style="text-align:right">JAHIZIEH10</td>
       <td>۱۰٪ تخفیف</td><td class="muted" style="min-width:190px">خرید بالای ۱۰ میلیون تومان</td><td>تا ۳۰ آذر ۱۴۰۵</td><td>۱۴۲ از ۳۰۰</td>
@@ -73,33 +78,80 @@
       <td><button class="btn btn--line" type="button" data-demo-toast="متوقف کردن کد در نسخه‌ی بررسی طراحی نمونه است.">متوقف کردن</button></td></tr><tr><td class="num" dir="ltr" style="text-align:right">YALDA</td>
       <td>۱۵٪ تخفیف</td><td class="muted" style="min-width:190px">دسته‌ی آشپزخانه و ظروف</td><td>پایان‌یافته</td><td>۳۰۰ از ۳۰۰</td>
       <td><span class="badge">بسته‌شده</span></td>
-      <td><button class="btn btn--line" type="button" data-demo-toast="متوقف کردن کد در نسخه‌ی بررسی طراحی نمونه است.">متوقف کردن</button></td></tr></tbody></table></div></section>
+      <td><button class="btn btn--line" type="button" data-demo-toast="متوقف کردن کد در نسخه‌ی بررسی طراحی نمونه است.">متوقف کردن</button></td></tr></tbody></table></div><div class="seller-monly"><div class="seller-cards"><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    
+    <div class="seller-lcard__tx"><strong>JAHIZIEH10</strong><span>۱۰٪ تخفیف</span></div>
+    <span class="badge badge--ok">فعال</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>شرط استفاده</dt><dd>خرید بالای ۱۰ میلیون تومان</dd></div><div><dt>اعتبار</dt><dd>تا ۳۰ آذر ۱۴۰۵</dd></div><div><dt>تعداد استفاده</dt><dd>۱۴۲ از ۳۰۰</dd></div></dl>
+  <div class="seller-lcard__actions"><button class="btn btn--line" type="button" data-demo-toast="متوقف کردن کد در نسخه‌ی بررسی طراحی نمونه است.">متوقف کردن کد</button></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    
+    <div class="seller-lcard__tx"><strong>KHANEH500</strong><span>۵۰۰ هزار تومان</span></div>
+    <span class="badge badge--ok">فعال</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>شرط استفاده</dt><dd>خرید بالای ۵ میلیون تومان</dd></div><div><dt>اعتبار</dt><dd>تا ۱۵ دی ۱۴۰۵</dd></div><div><dt>تعداد استفاده</dt><dd>۸۷ از ۲۰۰</dd></div></dl>
+  <div class="seller-lcard__actions"><button class="btn btn--line" type="button" data-demo-toast="متوقف کردن کد در نسخه‌ی بررسی طراحی نمونه است.">متوقف کردن کد</button></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    
+    <div class="seller-lcard__tx"><strong>WELCOME</strong><span>۵٪ تخفیف</span></div>
+    <span class="badge badge--ok">فعال</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>شرط استفاده</dt><dd>خریداران قبلی فروشگاه</dd></div><div><dt>اعتبار</dt><dd>تا ۱ بهمن ۱۴۰۵</dd></div><div><dt>تعداد استفاده</dt><dd>۲۱۰ از ۵۰۰</dd></div></dl>
+  <div class="seller-lcard__actions"><button class="btn btn--line" type="button" data-demo-toast="متوقف کردن کد در نسخه‌ی بررسی طراحی نمونه است.">متوقف کردن کد</button></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    
+    <div class="seller-lcard__tx"><strong>YALDA</strong><span>۱۵٪ تخفیف</span></div>
+    <span class="badge">بسته‌شده</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>شرط استفاده</dt><dd>دسته‌ی آشپزخانه و ظروف</dd></div><div><dt>اعتبار</dt><dd>پایان‌یافته</dd></div><div><dt>تعداد استفاده</dt><dd>۳۰۰ از ۳۰۰</dd></div></dl>
+  <div class="seller-lcard__actions"><button class="btn btn--line" type="button" data-demo-toast="متوقف کردن کد در نسخه‌ی بررسی طراحی نمونه است.">متوقف کردن کد</button></div>
+</article></div></div></section>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:20px;align-items:start" class="mt">
-    <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+    <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">ساخت کد تخفیف تازه</h2></div></div>
   
       <form data-demo-form data-toast="کد تخفیفتان برای بررسی و تأیید فرستاده شد.">
         <div class="grid grid--2">
-          <div class="field"><label>نام کد</label><input class="input" value="ZEMESTAN" placeholder="" dir="ltr" style="text-align:left"></div>
-          <div class="field"><label>نوع تخفیف</label><select class="input"><option selected>درصدی</option><option>مبلغ ثابت</option></select></div>
-          <div class="field"><label>میزان تخفیف</label><input class="input" value="۱۰٪" placeholder="" ></div>
-          <div class="field"><label>سقف مبلغ تخفیف (تومان)</label><input class="input" value="۲٬۰۰۰٬۰۰۰" placeholder="" inputmode="numeric"></div>
-          <div class="field"><label>حداقل مبلغ خرید (تومان)</label><input class="input" value="۱۰٬۰۰۰٬۰۰۰" placeholder="" inputmode="numeric"></div>
-          <div class="field"><label>سقف تعداد استفاده</label><input class="input" value="۳۰۰" placeholder="" inputmode="numeric"></div>
-          <div class="field"><label>تاریخ شروع</label><input class="input" value="۲۲ آذر ۱۴۰۵" placeholder="" ></div>
-          <div class="field"><label>تاریخ پایان</label><input class="input" value="۱۵ دی ۱۴۰۵" placeholder="" ></div>
+          <div class="field seller-field"><label>نام کد</label><input class="input" value="ZEMESTAN" placeholder="" dir="ltr" style="text-align:left"></div>
+          <div class="field seller-field"><label>نوع تخفیف</label><select class="input"><option selected>درصدی</option><option>مبلغ ثابت</option></select></div>
+          <div class="field seller-field"><label>میزان تخفیف</label><input class="input" value="۱۰٪" placeholder="" ></div>
+          <div class="field seller-field"><label>سقف مبلغ تخفیف (تومان)</label><input class="input" value="۲٬۰۰۰٬۰۰۰" placeholder="" inputmode="numeric"></div>
+          <div class="field seller-field"><label>حداقل مبلغ خرید (تومان)</label><input class="input" value="۱۰٬۰۰۰٬۰۰۰" placeholder="" inputmode="numeric"></div>
+          <div class="field seller-field"><label>سقف تعداد استفاده</label><input class="input" value="۳۰۰" placeholder="" inputmode="numeric"></div>
+          <div class="field seller-field"><label>تاریخ شروع</label><input class="input" value="۲۲ آذر ۱۴۰۵" placeholder="" ></div>
+          <div class="field seller-field"><label>تاریخ پایان</label><input class="input" value="۱۵ دی ۱۴۰۵" placeholder="" ></div>
         </div>
-        <div class="field"><label>کالاها یا دسته‌های هدف</label><select class="input"><option selected>همه‌ی کالاهای فروشگاه</option><option>آشپزخانه و ظروف</option><option>کالای خواب</option><option>فقط خریداران قبلی فروشگاه</option></select></div>
+        <div class="field seller-field"><label>کالاها یا دسته‌های هدف</label><select class="input"><option selected>همه‌ی کالاهای فروشگاه</option><option>آشپزخانه و ظروف</option><option>کالای خواب</option><option>فقط خریداران قبلی فروشگاه</option></select></div>
         <button class="btn btn--primary" type="submit">ساخت کد و فرستادن برای تأیید</button>
       </form></section>
     <div class="alert alert--info"><span>کد تخفیف پس از بررسی و تأیید فعال می‌شود و هر وقت خواستید آن را متوقف می‌کنید؛ سفارش‌های انجام‌شده با آن کد سر جای خود می‌مانند. قیمت ویژه‌ی زمان‌دار هر کالا را هم در بخش <a class="link" href="../../seller/pricing-stock/">قیمت و موجودی</a> می‌گذارید.</span></div>
-  </div></main>
+  </div><p class="small muted mt" style="line-height:1.9">این نسخه برای بررسی طراحی است و داده‌های آن نمونه‌اند.</p></div></main>
   </div>
 </div>
 <div class="scrim" data-scrim></div>
+
+<nav class="pnav" data-pnav aria-label="ناوبری پنل فروشنده">
+  <a href="../../seller/" data-pnav-item="seller/"><span class="mnav__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></span><span>داشبورد</span></a><a href="../../seller/orders/" data-pnav-item="seller/orders/"><span class="mnav__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="mnav__n">۵</span></span><span>سفارش‌ها</span></a><a href="../../seller/products/" data-pnav-item="seller/products/"><span class="mnav__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></span><span>کالاها</span></a><a href="../../seller/messages/" data-pnav-item="seller/messages/"><span class="mnav__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="mnav__n">۴</span></span><span>پیام‌ها</span></a>
+  <button type="button" data-pnav-more data-open-sheet="panel-more" aria-haspopup="dialog"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>بیشتر</span></button>
+</nav>
+<div class="m-sheet" id="panel-more" role="dialog" aria-modal="true" aria-label="همه‌ی بخش‌های پنل فروشنده" aria-hidden="true">
+  <div class="m-sheet__handle" data-sheet-drag aria-hidden="true"></div>
+  <div class="m-sheet__head"><h2>پنل فروشنده</h2>
+    <button class="icon-btn" type="button" data-close-sheet aria-label="بستن"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="m-sheet__body">
+    <div class="m-rows">
+    <p class="p-sheet__group">منوی فروشگاه</p><a class="m-row" href="../../seller/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></span><span class="m-row__tx"><strong>داشبورد</strong></span></a><a class="m-row" href="../../seller/shop-profile/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l1.5-5h13L20 10"/><path d="M4 10a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0 2.7 2.7 0 005.3 0"/><path d="M5.5 13.5V20h13v-6.5M9.5 20v-4h5v4"/></svg></span><span class="m-row__tx"><strong>پروفایل فروشگاه</strong></span></a><a class="m-row" href="../../seller/staff/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c1-3.5 3.5-5 6-5s5 1.5 6 5M16 5.5a3.5 3.5 0 010 6.5M21 20c-.7-2.8-2.3-4.4-4.5-4.9"/></svg></span><span class="m-row__tx"><strong>کارکنان و امنیت</strong></span></a><p class="p-sheet__group">کالا و فروش</p><a class="m-row" href="../../seller/products/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></span><span class="m-row__tx"><strong>کالاها</strong></span></a><a class="m-row" href="../../seller/product-new/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="m-row__tx"><strong>افزودن کالا</strong></span></a><a class="m-row" href="../../seller/bulk-upload/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 8l5-5 5 5M4 20h16"/></svg></span><span class="m-row__tx"><strong>بارگذاری گروهی</strong></span></a><a class="m-row" href="../../seller/pricing-stock/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg></span><span class="m-row__tx"><strong>قیمت، تخفیف و موجودی</strong></span></a><a class="m-row" href="../../seller/orders/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg></span><span class="m-row__tx"><strong>سفارش‌ها</strong></span><span class="m-row__n">۵</span></a><a class="m-row" href="../../seller/shipping/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></span><span class="m-row__tx"><strong>ارسال و رهگیری</strong></span></a><a class="m-row" href="../../seller/returns/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 11-2.3-5.6M20 3v4h-4"/></svg></span><span class="m-row__tx"><strong>مرجوعی و اختلاف</strong></span></a><p class="p-sheet__group">مالی و رشد</p><a class="m-row" href="../../seller/finance/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 15h.01"/></svg></span><span class="m-row__tx"><strong>مالی و کمیسیون</strong></span></a><a class="m-row" href="../../seller/settlement/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="m-row__tx"><strong>تسویه</strong></span></a><a class="m-row" href="../../seller/statement/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><span class="m-row__tx"><strong>صورتحساب</strong></span></a><a class="m-row" href="../../seller/ads/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="m-row__tx"><strong>تبلیغات</strong></span></a><a class="m-row on" href="../../seller/discount-codes/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2.5 2.5 0 000 5v1a2 2 0 01-2 2H6a2 2 0 01-2-2v-1a2.5 2.5 0 000-5z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg></span><span class="m-row__tx"><strong>کد تخفیف</strong></span></a><a class="m-row" href="../../seller/reports/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="m-row__tx"><strong>گزارش و آمار</strong></span></a><a class="m-row" href="../../seller/performance/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><span class="m-row__tx"><strong>عملکرد و امتیاز</strong></span></a><p class="p-sheet__group">ارتباط و پشتیبانی</p><a class="m-row" href="../../seller/messages/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="m-row__tx"><strong>پیام و پرسش خریدار</strong></span><span class="m-row__n">۴</span></a><a class="m-row" href="../../seller/academy/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h13a1 1 0 011 1v15H6a1 1 0 01-1-1z"/><path d="M5 16a1 1 0 011-1h13"/></svg></span><span class="m-row__tx"><strong>آموزش و آکادمی</strong></span></a><a class="m-row" href="../../seller/support/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2.5 2.5 0 000 5v1a2 2 0 01-2 2H6a2 2 0 01-2-2v-1a2.5 2.5 0 000-5z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg></span><span class="m-row__tx"><strong>پشتیبانی و تیکت</strong></span></a><a class="m-row" href="../../seller/notifications/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0112 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 004 0"/></svg></span><span class="m-row__tx"><strong>اعلان‌ها</strong></span><span class="m-row__n">۲</span></a><a class="m-row" href="../../seller/settings/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><span class="m-row__tx"><strong>تنظیمات ارسال و مرجوعی</strong></span></a>
+    </div>
+  </div>
+</div>
 <div class="toasts" data-toasts aria-live="polite"></div>
-<script src="../../assets/js/data.js"></script>
-<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/data.js?v=7"></script>
+<script src="../../assets/js/main.js?v=7"></script>
 </body>
 </html>

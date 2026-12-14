@@ -2,13 +2,18 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F213A">
 <title>سفارش‌های فروشنده | دوسر سود</title>
 <meta name="description" content="دوسر سود: بازار آنلاین کالای خانه و جهیزیه، از چند فروشنده، با امکان خرید اقساطی.">
 <link rel="icon" href="../../assets/logo/2sarsoud-logo.svg">
-<link rel="stylesheet" href="../../assets/css/main.css?v=3">
-<link rel="stylesheet" href="../../assets/css/panel.css?v=3">
-</head><body>
+<link rel="stylesheet" href="../../assets/css/main.css?v=7">
+<link rel="stylesheet" href="../../assets/css/panel.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-buyer.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-account.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-seller.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-admin.css?v=7">
+</head><body class="has-pnav">
 <div class="panel">
   <aside class="panel__side" id="panel-side">
     <div class="panel__brand">
@@ -46,10 +51,10 @@
   .stat{padding:16px}.stat strong{font-size:20px}
   .toolbar>select.input{flex:1 1 150px}
 }
-</style>
-  <div class="row row--between mb" style="align-items:flex-start">
+</style><div class="seller-page">
+  <div class="row row--between mb seller-intro" style="align-items:flex-start">
   <p class="muted" style="max-width:46em;line-height:1.95">سفارش پس از پرداخت خریدار این‌جا دیده می‌شود. اگر سبد خریدار کالای چند فروشنده داشته باشد، هر فروشنده فقط قلم‌های خودش را می‌بیند. روش پرداخت هر سفارش روشن نوشته شده و در سفارش قسطی، نام تأمین‌کننده‌ی اعتبار هم آمده است.</p>
-  <div class="row"><a class="btn btn--line" href="../../seller/shipping/">ارسال و رهگیری</a>
+  <div class="row seller-intro__actions"><a class="btn btn--line" href="../../seller/shipping/">ارسال و رهگیری</a>
      <a class="btn btn--primary" href="../../seller/shipping-label/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> چاپ برچسب سفارش‌های آماده</a></div></div>
   <div class="grid grid--4 mb">
     <div class="stat"><span>سفارش تازه</span><strong>۵</strong><small>منتظر تأیید شما</small></div>
@@ -57,14 +62,33 @@
     <div class="stat"><span>آماده‌ی ارسال</span><strong>۳</strong><small>برچسب و کد رهگیری می‌خواهد</small></div>
     <div class="stat"><span>فروش ۳۰ روز</span><strong>۸۴۲ میلیون تومان</strong><small>۴۷ سفارش</small></div>
   </div>
-  <div class="toolbar">
+  <div class="toolbar seller-toolbar">
   <label class="panel__search" style="display:flex;width:min(320px,100%)"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="جست‌وجو با شماره‌ی سفارش، نام خریدار یا کد رهگیری" aria-label="جست‌وجو با شماره‌ی سفارش، نام خریدار یا کد رهگیری"></label>
-  <select class="input"><option selected>همه‌ی شهرها</option><option>تهران</option><option>اصفهان</option></select><select class="input"><option selected>همه‌ی پرداخت‌ها</option><option>نقدی</option><option>قسطی، بانک تجارت</option><option>قسطی، بانک مهر</option><option>قسطی، دیجی‌پی</option><option>قسطی، تارا</option></select><span class="spacer"></span></div>
+  <select class="input seller-deskonly"><option selected>همه‌ی شهرها</option><option>تهران</option><option>اصفهان</option></select><select class="input seller-deskonly"><option selected>همه‌ی پرداخت‌ها</option><option>نقدی</option><option>قسطی، بانک تجارت</option><option>قسطی، بانک مهر</option><option>قسطی، دیجی‌پی</option><option>قسطی، تارا</option></select>
+     <button class="btn btn--line seller-monly-btn" type="button" data-open-sheet="seller-orders-filter"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> فیلتر شهر و پرداخت</button><span class="spacer"></span></div>
+  <div class="m-sheet" id="seller-orders-filter" role="dialog" aria-modal="true" aria-label="فیلتر سفارش‌ها" aria-hidden="true">
+  <div class="m-sheet__handle" data-sheet-drag aria-hidden="true"></div>
+  <div class="m-sheet__head"><h2>فیلتر سفارش‌ها</h2>
+    <button class="icon-btn" type="button" data-close-sheet aria-label="بستن"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="m-sheet__body"><p class="seller-sheet__label">شهر خریدار</p>
+    <div class="m-rows"><button class="m-row on" type="button" data-close-sheet data-demo-toast="فیلتر «همه‌ی شهرها» روی فهرست اعمال شد.">
+      <span class="m-row__tx"><strong>همه‌ی شهرها</strong></span><span class="badge badge--ok">انتخاب‌شده</span></button><button class="m-row" type="button" data-close-sheet data-demo-toast="فیلتر «تهران» روی فهرست اعمال شد.">
+      <span class="m-row__tx"><strong>تهران</strong></span></button><button class="m-row" type="button" data-close-sheet data-demo-toast="فیلتر «اصفهان» روی فهرست اعمال شد.">
+      <span class="m-row__tx"><strong>اصفهان</strong></span></button></div><p class="seller-sheet__label">روش پرداخت</p>
+    <div class="m-rows"><button class="m-row on" type="button" data-close-sheet data-demo-toast="فیلتر «همه‌ی پرداخت‌ها» روی فهرست اعمال شد.">
+      <span class="m-row__tx"><strong>همه‌ی پرداخت‌ها</strong></span><span class="badge badge--ok">انتخاب‌شده</span></button><button class="m-row" type="button" data-close-sheet data-demo-toast="فیلتر «نقدی» روی فهرست اعمال شد.">
+      <span class="m-row__tx"><strong>نقدی</strong></span></button><button class="m-row" type="button" data-close-sheet data-demo-toast="فیلتر «قسطی، بانک تجارت» روی فهرست اعمال شد.">
+      <span class="m-row__tx"><strong>قسطی، بانک تجارت</strong></span></button><button class="m-row" type="button" data-close-sheet data-demo-toast="فیلتر «قسطی، بانک مهر» روی فهرست اعمال شد.">
+      <span class="m-row__tx"><strong>قسطی، بانک مهر</strong></span></button><button class="m-row" type="button" data-close-sheet data-demo-toast="فیلتر «قسطی، دیجی‌پی» روی فهرست اعمال شد.">
+      <span class="m-row__tx"><strong>قسطی، دیجی‌پی</strong></span></button><button class="m-row" type="button" data-close-sheet data-demo-toast="فیلتر «قسطی، تارا» روی فهرست اعمال شد.">
+      <span class="m-row__tx"><strong>قسطی، تارا</strong></span></button></div></div>
+  <div class="m-sheet__foot"><button class="btn btn--primary btn--block" type="button" data-close-sheet>دیدن نتیجه‌ها</button></div>
+</div>
   <section>
-    <div style="overflow-x:auto" class="mb"><div class="tabs" role="tablist" aria-label="وضعیت سفارش" style="width:max-content;max-width:none">
+    <div style="overflow-x:auto" class="mb seller-tabs-wrap"><div class="tabs seller-tabs" role="tablist" aria-label="وضعیت سفارش" style="width:max-content;max-width:none">
       <button type="button" role="tab" class="tab on" data-panel="ord-0" style="white-space:nowrap">همه</button><button type="button" role="tab" class="tab" data-panel="ord-1" style="white-space:nowrap">تازه (۵)</button><button type="button" role="tab" class="tab" data-panel="ord-2" style="white-space:nowrap">در حال آماده‌سازی</button><button type="button" role="tab" class="tab" data-panel="ord-3" style="white-space:nowrap">آماده‌ی ارسال</button><button type="button" role="tab" class="tab" data-panel="ord-4" style="white-space:nowrap">در حال ارسال</button><button type="button" role="tab" class="tab" data-panel="ord-5" style="white-space:nowrap">تحویل‌شده</button><button type="button" role="tab" class="tab" data-panel="ord-6" style="white-space:nowrap">لغوشده</button>
     </div></div>
-    <div data-tab-panel="ord-0"><div class="tbl-wrap"><table class="tbl">
+    <div data-tab-panel="ord-0"><div class="tbl-wrap seller-tbl-wrap seller-deskonly"><table class="tbl">
   <thead><tr><th>سفارش</th><th>خریدار و شهر</th><th>قلم‌ها</th><th>مبلغ سفارش</th><th>پرداخت</th><th>وضعیت</th><th>مهلت و اقدام</th></tr></thead>
   <tbody><tr>
       <td><a class="link" href="../../seller/order/">DS-۱۰۵۲۱</a><div class="small muted">۲۱ آذر ۱۴۰۵</div></td>
@@ -156,7 +180,142 @@
       <td class="muted" style="min-width:190px">تلویزیون سامسونگ ۵۵ اینچ 4K</td>
       <td class="num">۶۹٬۹۰۰٬۰۰۰ تومان</td><td>نقدی</td>
       <td><span class="badge">لغوشده</span></td>
-      <td class="muted" style="min-width:150px">لغو به درخواست خریدار<div class="mt-s"><a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div></td></tr></tbody></table></div></div><div data-tab-panel="ord-1" hidden><div class="tbl-wrap"><table class="tbl">
+      <td class="muted" style="min-width:150px">لغو به درخواست خریدار<div class="mt-s"><a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div></td></tr></tbody></table></div><div class="seller-monly"><div class="seller-cards"><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/cat-dishes.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۲۱</strong><span>سارا محمدی، تهران · ۲۱ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--orange">تازه</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>سرویس غذاخوری چینی ۶ نفره، سرویس روتختی دونفره خانه‌ی سبز × ۲</dd></div><div><dt>مبلغ سفارش</dt><dd>۱۳٬۷۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>قسطی، بانک تجارت</dd></div><div><dt>مهلت</dt><dd>تأیید تا امروز ساعت ۱۸</dd></div></dl>
+  <div class="seller-lcard__actions"><button class="btn btn--primary" type="button" data-demo-toast="سفارش DS-۱۰۵۲۱ تأیید شد و آماده‌سازی آن شروع شد.">تأیید سفارش</button>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/washer.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۲۰</strong><span>امیر رضایی، تهران · ۲۱ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--orange">تازه</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>ماشین لباسشویی دوو ۸ کیلویی</dd></div><div><dt>مبلغ سفارش</dt><dd>۳۵٬۹۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>نقدی</dd></div><div><dt>مهلت</dt><dd>تأیید تا امروز ساعت ۲۰</dd></div></dl>
+  <div class="seller-lcard__actions"><button class="btn btn--primary" type="button" data-demo-toast="سفارش DS-۱۰۵۲۰ تأیید شد و آماده‌سازی آن شروع شد.">تأیید سفارش</button>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/bedding.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۹</strong><span>لیلا محمدی، اصفهان · ۲۱ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--orange">تازه</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>سرویس روتختی دونفره خانه‌ی سبز، قهوه‌ساز پارس خزر</dd></div><div><dt>مبلغ سفارش</dt><dd>۷٬۷۸۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>نقدی</dd></div><div><dt>مهلت</dt><dd>تأیید تا فردا ساعت ۹</dd></div></dl>
+  <div class="seller-lcard__actions"><button class="btn btn--primary" type="button" data-demo-toast="سفارش DS-۱۰۵۱۹ تأیید شد و آماده‌سازی آن شروع شد.">تأیید سفارش</button>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/stove.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۷</strong><span>کیان احمدی، تهران · ۲۰ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--orange">تازه</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>اجاق گاز صفحه‌ای بوش ۵ شعله</dd></div><div><dt>مبلغ سفارش</dt><dd>۱۲٬۹۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>قسطی، تارا</dd></div><div><dt>مهلت</dt><dd>تأیید تا امروز ساعت ۲۱</dd></div></dl>
+  <div class="seller-lcard__actions"><button class="btn btn--primary" type="button" data-demo-toast="سفارش DS-۱۰۵۱۷ تأیید شد و آماده‌سازی آن شروع شد.">تأیید سفارش</button>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/robot.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۶</strong><span>سحر کریمی، تهران · ۲۰ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--orange">تازه</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>جاروی رباتیک پارس خزر</dd></div><div><dt>مبلغ سفارش</dt><dd>۲۰٬۲۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>نقدی</dd></div><div><dt>مهلت</dt><dd>تأیید تا فردا ساعت ۹</dd></div></dl>
+  <div class="seller-lcard__actions"><button class="btn btn--primary" type="button" data-demo-toast="سفارش DS-۱۰۵۱۶ تأیید شد و آماده‌سازی آن شروع شد.">تأیید سفارش</button>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/cat-dishes.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۴</strong><span>پارسا رضایی، اصفهان · ۲۰ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--info">در حال آماده‌سازی</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>سرویس غذاخوری چینی ۶ نفره × ۲</dd></div><div><dt>مبلغ سفارش</dt><dd>۱۳٬۸۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>نقدی</dd></div><div><dt>مهلت</dt><dd>ارسال تا ۲۳ آذر</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--line" href="../../seller/invoice-print/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> فاکتور</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/cat-appliances.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۳</strong><span>مهدی حسینی، تهران · ۱۹ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--info">در حال آماده‌سازی</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>ماشین ظرفشویی ال‌جی ۱۴ نفره</dd></div><div><dt>مبلغ سفارش</dt><dd>۴۸٬۶۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>قسطی، بانک تجارت</dd></div><div><dt>مهلت</dt><dd>ارسال تا ۲۲ آذر</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--line" href="../../seller/invoice-print/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> فاکتور</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/bedding.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۲</strong><span>الهام صادقی، تهران · ۱۹ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--warn">آماده‌ی ارسال</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>سرویس روتختی دونفره خانه‌ی سبز × ۳</dd></div><div><dt>مبلغ سفارش</dt><dd>۱۰٬۲۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>نقدی</dd></div><div><dt>مهلت</dt><dd>تحویل به پیک امروز</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--primary" href="../../seller/shipping-label/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> چاپ برچسب</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/fridge.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۰</strong><span>امید موسوی، اصفهان · ۱۹ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--warn">آماده‌ی ارسال</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>یخچال فریزر دوو ۲۸ فوت</dd></div><div><dt>مبلغ سفارش</dt><dd>۶۱٬۲۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>قسطی، بانک مهر</dd></div><div><dt>مهلت</dt><dd>تحویل به باربری فردا</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--primary" href="../../seller/shipping-label/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> چاپ برچسب</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/sofa.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۸</strong><span>مریم احمدی، اصفهان · ۲۰ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--info">در حال آماده‌سازی</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>مبل راحتی سه‌نفره چوبینه</dd></div><div><dt>مبلغ سفارش</dt><dd>۲۹٬۸۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>قسطی، دیجی‌پی</dd></div><div><dt>مهلت</dt><dd>ارسال تا ۲۴ آذر</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--line" href="../../seller/invoice-print/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> فاکتور</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/kitchen.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۵</strong><span>علی کریمی، تهران · ۲۰ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--warn">آماده‌ی ارسال</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>قهوه‌ساز پارس خزر، سرویس غذاخوری چینی ۶ نفره</dd></div><div><dt>مبلغ سفارش</dt><dd>۱۱٬۲۸۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>نقدی</dd></div><div><dt>مهلت</dt><dd>تحویل به پیک امروز</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--primary" href="../../seller/shipping-label/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> چاپ برچسب</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/carpet.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۱</strong><span>زهرا حسینی، تهران · ۱۹ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--info">در حال ارسال</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>فرش ماشینی فرش مشهد ۶ متری</dd></div><div><dt>مبلغ سفارش</dt><dd>۲۲٬۳۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>قسطی، تارا</dd></div><div><dt>مهلت</dt><dd>کد رهگیری ثبت شده</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--line" href="../../seller/invoice-print/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> فاکتور</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/fridge.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۰۷</strong><span>رضا موسوی، اصفهان · ۱۸ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--ok">تحویل‌شده</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>یخچال و فریزر ساید بای ساید اسنوا</dd></div><div><dt>مبلغ سفارش</dt><dd>۹۴٬۵۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>قسطی، بانک مهر</dd></div><div><dt>مهلت</dt><dd>تحویل در ۲۰ آذر</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--line" href="../../seller/invoice-print/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> فاکتور</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/bedding.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۰۲</strong><span>نگار صادقی، تهران · ۱۷ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--ok">تحویل‌شده</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>سرویس روتختی دونفره خانه‌ی سبز</dd></div><div><dt>مبلغ سفارش</dt><dd>۳٬۴۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>نقدی</dd></div><div><dt>مهلت</dt><dd>تحویل در ۱۹ آذر</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--line" href="../../seller/invoice-print/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> فاکتور</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/cat-tv.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۴۹۸</strong><span>حسین نجفی، تهران · ۱۶ آذر ۱۴۰۵</span></div>
+    <span class="badge">لغوشده</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>تلویزیون سامسونگ ۵۵ اینچ 4K</dd></div><div><dt>مبلغ سفارش</dt><dd>۶۹٬۹۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>نقدی</dd></div><div><dt>مهلت</dt><dd>لغو به درخواست خریدار</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--line" href="../../seller/invoice-print/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> فاکتور</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article></div></div></div><div data-tab-panel="ord-1" hidden><div class="tbl-wrap seller-tbl-wrap seller-deskonly"><table class="tbl">
   <thead><tr><th>سفارش</th><th>خریدار و شهر</th><th>قلم‌ها</th><th>مبلغ سفارش</th><th>پرداخت</th><th>وضعیت</th><th>مهلت و اقدام</th></tr></thead>
   <tbody><tr>
       <td><a class="link" href="../../seller/order/">DS-۱۰۵۲۱</a><div class="small muted">۲۱ آذر ۱۴۰۵</div></td>
@@ -188,7 +347,52 @@
       <td class="muted" style="min-width:190px">جاروی رباتیک پارس خزر</td>
       <td class="num">۲۰٬۲۰۰٬۰۰۰ تومان</td><td>نقدی</td>
       <td><span class="badge badge--orange">تازه</span></td>
-      <td class="muted" style="min-width:150px">تأیید تا فردا ساعت ۹<div class="mt-s"><a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div></td></tr></tbody></table></div></div><div data-tab-panel="ord-2" hidden><div class="tbl-wrap"><table class="tbl">
+      <td class="muted" style="min-width:150px">تأیید تا فردا ساعت ۹<div class="mt-s"><a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div></td></tr></tbody></table></div><div class="seller-monly"><div class="seller-cards"><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/cat-dishes.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۲۱</strong><span>سارا محمدی، تهران · ۲۱ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--orange">تازه</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>سرویس غذاخوری چینی ۶ نفره، سرویس روتختی دونفره خانه‌ی سبز × ۲</dd></div><div><dt>مبلغ سفارش</dt><dd>۱۳٬۷۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>قسطی، بانک تجارت</dd></div><div><dt>مهلت</dt><dd>تأیید تا امروز ساعت ۱۸</dd></div></dl>
+  <div class="seller-lcard__actions"><button class="btn btn--primary" type="button" data-demo-toast="سفارش DS-۱۰۵۲۱ تأیید شد و آماده‌سازی آن شروع شد.">تأیید سفارش</button>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/washer.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۲۰</strong><span>امیر رضایی، تهران · ۲۱ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--orange">تازه</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>ماشین لباسشویی دوو ۸ کیلویی</dd></div><div><dt>مبلغ سفارش</dt><dd>۳۵٬۹۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>نقدی</dd></div><div><dt>مهلت</dt><dd>تأیید تا امروز ساعت ۲۰</dd></div></dl>
+  <div class="seller-lcard__actions"><button class="btn btn--primary" type="button" data-demo-toast="سفارش DS-۱۰۵۲۰ تأیید شد و آماده‌سازی آن شروع شد.">تأیید سفارش</button>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/bedding.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۹</strong><span>لیلا محمدی، اصفهان · ۲۱ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--orange">تازه</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>سرویس روتختی دونفره خانه‌ی سبز، قهوه‌ساز پارس خزر</dd></div><div><dt>مبلغ سفارش</dt><dd>۷٬۷۸۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>نقدی</dd></div><div><dt>مهلت</dt><dd>تأیید تا فردا ساعت ۹</dd></div></dl>
+  <div class="seller-lcard__actions"><button class="btn btn--primary" type="button" data-demo-toast="سفارش DS-۱۰۵۱۹ تأیید شد و آماده‌سازی آن شروع شد.">تأیید سفارش</button>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/stove.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۷</strong><span>کیان احمدی، تهران · ۲۰ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--orange">تازه</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>اجاق گاز صفحه‌ای بوش ۵ شعله</dd></div><div><dt>مبلغ سفارش</dt><dd>۱۲٬۹۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>قسطی، تارا</dd></div><div><dt>مهلت</dt><dd>تأیید تا امروز ساعت ۲۱</dd></div></dl>
+  <div class="seller-lcard__actions"><button class="btn btn--primary" type="button" data-demo-toast="سفارش DS-۱۰۵۱۷ تأیید شد و آماده‌سازی آن شروع شد.">تأیید سفارش</button>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/robot.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۶</strong><span>سحر کریمی، تهران · ۲۰ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--orange">تازه</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>جاروی رباتیک پارس خزر</dd></div><div><dt>مبلغ سفارش</dt><dd>۲۰٬۲۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>نقدی</dd></div><div><dt>مهلت</dt><dd>تأیید تا فردا ساعت ۹</dd></div></dl>
+  <div class="seller-lcard__actions"><button class="btn btn--primary" type="button" data-demo-toast="سفارش DS-۱۰۵۱۶ تأیید شد و آماده‌سازی آن شروع شد.">تأیید سفارش</button>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article></div></div></div><div data-tab-panel="ord-2" hidden><div class="tbl-wrap seller-tbl-wrap seller-deskonly"><table class="tbl">
   <thead><tr><th>سفارش</th><th>خریدار و شهر</th><th>قلم‌ها</th><th>مبلغ سفارش</th><th>پرداخت</th><th>وضعیت</th><th>مهلت و اقدام</th></tr></thead>
   <tbody><tr>
       <td><a class="link" href="../../seller/order/">DS-۱۰۵۱۴</a><div class="small muted">۲۰ آذر ۱۴۰۵</div></td>
@@ -208,7 +412,34 @@
       <td class="muted" style="min-width:190px">مبل راحتی سه‌نفره چوبینه</td>
       <td class="num">۲۹٬۸۰۰٬۰۰۰ تومان</td><td>قسطی، دیجی‌پی</td>
       <td><span class="badge badge--info">در حال آماده‌سازی</span></td>
-      <td class="muted" style="min-width:150px">ارسال تا ۲۴ آذر<div class="mt-s"><a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div></td></tr></tbody></table></div></div><div data-tab-panel="ord-3" hidden><div class="tbl-wrap"><table class="tbl">
+      <td class="muted" style="min-width:150px">ارسال تا ۲۴ آذر<div class="mt-s"><a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div></td></tr></tbody></table></div><div class="seller-monly"><div class="seller-cards"><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/cat-dishes.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۴</strong><span>پارسا رضایی، اصفهان · ۲۰ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--info">در حال آماده‌سازی</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>سرویس غذاخوری چینی ۶ نفره × ۲</dd></div><div><dt>مبلغ سفارش</dt><dd>۱۳٬۸۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>نقدی</dd></div><div><dt>مهلت</dt><dd>ارسال تا ۲۳ آذر</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--line" href="../../seller/invoice-print/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> فاکتور</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/cat-appliances.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۳</strong><span>مهدی حسینی، تهران · ۱۹ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--info">در حال آماده‌سازی</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>ماشین ظرفشویی ال‌جی ۱۴ نفره</dd></div><div><dt>مبلغ سفارش</dt><dd>۴۸٬۶۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>قسطی، بانک تجارت</dd></div><div><dt>مهلت</dt><dd>ارسال تا ۲۲ آذر</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--line" href="../../seller/invoice-print/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> فاکتور</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/sofa.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۸</strong><span>مریم احمدی، اصفهان · ۲۰ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--info">در حال آماده‌سازی</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>مبل راحتی سه‌نفره چوبینه</dd></div><div><dt>مبلغ سفارش</dt><dd>۲۹٬۸۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>قسطی، دیجی‌پی</dd></div><div><dt>مهلت</dt><dd>ارسال تا ۲۴ آذر</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--line" href="../../seller/invoice-print/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> فاکتور</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article></div></div></div><div data-tab-panel="ord-3" hidden><div class="tbl-wrap seller-tbl-wrap seller-deskonly"><table class="tbl">
   <thead><tr><th>سفارش</th><th>خریدار و شهر</th><th>قلم‌ها</th><th>مبلغ سفارش</th><th>پرداخت</th><th>وضعیت</th><th>مهلت و اقدام</th></tr></thead>
   <tbody><tr>
       <td><a class="link" href="../../seller/order/">DS-۱۰۵۱۲</a><div class="small muted">۱۹ آذر ۱۴۰۵</div></td>
@@ -228,7 +459,34 @@
       <td class="muted" style="min-width:190px">قهوه‌ساز پارس خزر، سرویس غذاخوری چینی ۶ نفره</td>
       <td class="num">۱۱٬۲۸۰٬۰۰۰ تومان</td><td>نقدی</td>
       <td><span class="badge badge--warn">آماده‌ی ارسال</span></td>
-      <td class="muted" style="min-width:150px">تحویل به پیک امروز<div class="mt-s"><a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div></td></tr></tbody></table></div></div><div data-tab-panel="ord-4" hidden><div class="tbl-wrap"><table class="tbl">
+      <td class="muted" style="min-width:150px">تحویل به پیک امروز<div class="mt-s"><a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div></td></tr></tbody></table></div><div class="seller-monly"><div class="seller-cards"><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/bedding.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۲</strong><span>الهام صادقی، تهران · ۱۹ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--warn">آماده‌ی ارسال</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>سرویس روتختی دونفره خانه‌ی سبز × ۳</dd></div><div><dt>مبلغ سفارش</dt><dd>۱۰٬۲۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>نقدی</dd></div><div><dt>مهلت</dt><dd>تحویل به پیک امروز</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--primary" href="../../seller/shipping-label/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> چاپ برچسب</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/fridge.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۰</strong><span>امید موسوی، اصفهان · ۱۹ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--warn">آماده‌ی ارسال</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>یخچال فریزر دوو ۲۸ فوت</dd></div><div><dt>مبلغ سفارش</dt><dd>۶۱٬۲۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>قسطی، بانک مهر</dd></div><div><dt>مهلت</dt><dd>تحویل به باربری فردا</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--primary" href="../../seller/shipping-label/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> چاپ برچسب</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/kitchen.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۵</strong><span>علی کریمی، تهران · ۲۰ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--warn">آماده‌ی ارسال</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>قهوه‌ساز پارس خزر، سرویس غذاخوری چینی ۶ نفره</dd></div><div><dt>مبلغ سفارش</dt><dd>۱۱٬۲۸۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>نقدی</dd></div><div><dt>مهلت</dt><dd>تحویل به پیک امروز</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--primary" href="../../seller/shipping-label/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> چاپ برچسب</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article></div></div></div><div data-tab-panel="ord-4" hidden><div class="tbl-wrap seller-tbl-wrap seller-deskonly"><table class="tbl">
   <thead><tr><th>سفارش</th><th>خریدار و شهر</th><th>قلم‌ها</th><th>مبلغ سفارش</th><th>پرداخت</th><th>وضعیت</th><th>مهلت و اقدام</th></tr></thead>
   <tbody><tr>
       <td><a class="link" href="../../seller/order/">DS-۱۰۵۱۱</a><div class="small muted">۱۹ آذر ۱۴۰۵</div></td>
@@ -236,7 +494,16 @@
       <td class="muted" style="min-width:190px">فرش ماشینی فرش مشهد ۶ متری</td>
       <td class="num">۲۲٬۳۰۰٬۰۰۰ تومان</td><td>قسطی، تارا</td>
       <td><span class="badge badge--info">در حال ارسال</span></td>
-      <td class="muted" style="min-width:150px">کد رهگیری ثبت شده<div class="mt-s"><a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div></td></tr></tbody></table></div></div><div data-tab-panel="ord-5" hidden><div class="tbl-wrap"><table class="tbl">
+      <td class="muted" style="min-width:150px">کد رهگیری ثبت شده<div class="mt-s"><a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div></td></tr></tbody></table></div><div class="seller-monly"><div class="seller-cards"><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/carpet.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۱۱</strong><span>زهرا حسینی، تهران · ۱۹ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--info">در حال ارسال</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>فرش ماشینی فرش مشهد ۶ متری</dd></div><div><dt>مبلغ سفارش</dt><dd>۲۲٬۳۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>قسطی، تارا</dd></div><div><dt>مهلت</dt><dd>کد رهگیری ثبت شده</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--line" href="../../seller/invoice-print/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> فاکتور</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article></div></div></div><div data-tab-panel="ord-5" hidden><div class="tbl-wrap seller-tbl-wrap seller-deskonly"><table class="tbl">
   <thead><tr><th>سفارش</th><th>خریدار و شهر</th><th>قلم‌ها</th><th>مبلغ سفارش</th><th>پرداخت</th><th>وضعیت</th><th>مهلت و اقدام</th></tr></thead>
   <tbody><tr>
       <td><a class="link" href="../../seller/order/">DS-۱۰۵۰۷</a><div class="small muted">۱۸ آذر ۱۴۰۵</div></td>
@@ -250,7 +517,25 @@
       <td class="muted" style="min-width:190px">سرویس روتختی دونفره خانه‌ی سبز</td>
       <td class="num">۳٬۴۰۰٬۰۰۰ تومان</td><td>نقدی</td>
       <td><span class="badge badge--ok">تحویل‌شده</span></td>
-      <td class="muted" style="min-width:150px">تحویل در ۱۹ آذر<div class="mt-s"><a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div></td></tr></tbody></table></div></div><div data-tab-panel="ord-6" hidden><div class="tbl-wrap"><table class="tbl">
+      <td class="muted" style="min-width:150px">تحویل در ۱۹ آذر<div class="mt-s"><a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div></td></tr></tbody></table></div><div class="seller-monly"><div class="seller-cards"><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/fridge.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۰۷</strong><span>رضا موسوی، اصفهان · ۱۸ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--ok">تحویل‌شده</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>یخچال و فریزر ساید بای ساید اسنوا</dd></div><div><dt>مبلغ سفارش</dt><dd>۹۴٬۵۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>قسطی، بانک مهر</dd></div><div><dt>مهلت</dt><dd>تحویل در ۲۰ آذر</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--line" href="../../seller/invoice-print/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> فاکتور</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/bedding.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۵۰۲</strong><span>نگار صادقی، تهران · ۱۷ آذر ۱۴۰۵</span></div>
+    <span class="badge badge--ok">تحویل‌شده</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>سرویس روتختی دونفره خانه‌ی سبز</dd></div><div><dt>مبلغ سفارش</dt><dd>۳٬۴۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>نقدی</dd></div><div><dt>مهلت</dt><dd>تحویل در ۱۹ آذر</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--line" href="../../seller/invoice-print/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> فاکتور</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article></div></div></div><div data-tab-panel="ord-6" hidden><div class="tbl-wrap seller-tbl-wrap seller-deskonly"><table class="tbl">
   <thead><tr><th>سفارش</th><th>خریدار و شهر</th><th>قلم‌ها</th><th>مبلغ سفارش</th><th>پرداخت</th><th>وضعیت</th><th>مهلت و اقدام</th></tr></thead>
   <tbody><tr>
       <td><a class="link" href="../../seller/order/">DS-۱۰۴۹۸</a><div class="small muted">۱۶ آذر ۱۴۰۵</div></td>
@@ -258,14 +543,38 @@
       <td class="muted" style="min-width:190px">تلویزیون سامسونگ ۵۵ اینچ 4K</td>
       <td class="num">۶۹٬۹۰۰٬۰۰۰ تومان</td><td>نقدی</td>
       <td><span class="badge">لغوشده</span></td>
-      <td class="muted" style="min-width:150px">لغو به درخواست خریدار<div class="mt-s"><a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div></td></tr></tbody></table></div></div>
+      <td class="muted" style="min-width:150px">لغو به درخواست خریدار<div class="mt-s"><a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div></td></tr></tbody></table></div><div class="seller-monly"><div class="seller-cards"><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/cat-tv.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سفارش DS-۱۰۴۹۸</strong><span>حسین نجفی، تهران · ۱۶ آذر ۱۴۰۵</span></div>
+    <span class="badge">لغوشده</span>
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>قلم‌ها</dt><dd>تلویزیون سامسونگ ۵۵ اینچ 4K</dd></div><div><dt>مبلغ سفارش</dt><dd>۶۹٬۹۰۰٬۰۰۰ تومان</dd></div><div><dt>پرداخت</dt><dd>نقدی</dd></div><div><dt>مهلت</dt><dd>لغو به درخواست خریدار</dd></div></dl>
+  <div class="seller-lcard__actions"><a class="btn btn--line" href="../../seller/invoice-print/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> فاکتور</a>
+    <a class="btn btn--line" href="../../seller/order/">جزئیات سفارش</a></div>
+</article></div></div></div>
   </section>
-  <div class="alert alert--info mt"><span>سفارش تازه را در مهلت اعلام‌شده تأیید کنید؛ تأیید یعنی کالا موجود است و در زمان تعهدشده ارسال می‌شود. اگر نتوانستید سفارشی را انجام دهید، همان‌جا با دلیل روشن لغوش کنید تا خریدار معطل نماند و پولش برگردد.</span></div></main>
+  <div class="alert alert--info mt"><span>سفارش تازه را در مهلت اعلام‌شده تأیید کنید؛ تأیید یعنی کالا موجود است و در زمان تعهدشده ارسال می‌شود. اگر نتوانستید سفارشی را انجام دهید، همان‌جا با دلیل روشن لغوش کنید تا خریدار معطل نماند و پولش برگردد.</span></div><p class="small muted mt" style="line-height:1.9">این نسخه برای بررسی طراحی است و داده‌های آن نمونه‌اند.</p></div></main>
   </div>
 </div>
 <div class="scrim" data-scrim></div>
+
+<nav class="pnav" data-pnav aria-label="ناوبری پنل فروشنده">
+  <a href="../../seller/" data-pnav-item="seller/"><span class="mnav__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></span><span>داشبورد</span></a><a href="../../seller/orders/" data-pnav-item="seller/orders/"><span class="mnav__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="mnav__n">۵</span></span><span>سفارش‌ها</span></a><a href="../../seller/products/" data-pnav-item="seller/products/"><span class="mnav__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></span><span>کالاها</span></a><a href="../../seller/messages/" data-pnav-item="seller/messages/"><span class="mnav__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="mnav__n">۴</span></span><span>پیام‌ها</span></a>
+  <button type="button" data-pnav-more data-open-sheet="panel-more" aria-haspopup="dialog"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>بیشتر</span></button>
+</nav>
+<div class="m-sheet" id="panel-more" role="dialog" aria-modal="true" aria-label="همه‌ی بخش‌های پنل فروشنده" aria-hidden="true">
+  <div class="m-sheet__handle" data-sheet-drag aria-hidden="true"></div>
+  <div class="m-sheet__head"><h2>پنل فروشنده</h2>
+    <button class="icon-btn" type="button" data-close-sheet aria-label="بستن"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="m-sheet__body">
+    <div class="m-rows">
+    <p class="p-sheet__group">منوی فروشگاه</p><a class="m-row" href="../../seller/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></span><span class="m-row__tx"><strong>داشبورد</strong></span></a><a class="m-row" href="../../seller/shop-profile/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l1.5-5h13L20 10"/><path d="M4 10a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0 2.7 2.7 0 005.3 0"/><path d="M5.5 13.5V20h13v-6.5M9.5 20v-4h5v4"/></svg></span><span class="m-row__tx"><strong>پروفایل فروشگاه</strong></span></a><a class="m-row" href="../../seller/staff/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c1-3.5 3.5-5 6-5s5 1.5 6 5M16 5.5a3.5 3.5 0 010 6.5M21 20c-.7-2.8-2.3-4.4-4.5-4.9"/></svg></span><span class="m-row__tx"><strong>کارکنان و امنیت</strong></span></a><p class="p-sheet__group">کالا و فروش</p><a class="m-row" href="../../seller/products/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></span><span class="m-row__tx"><strong>کالاها</strong></span></a><a class="m-row" href="../../seller/product-new/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="m-row__tx"><strong>افزودن کالا</strong></span></a><a class="m-row" href="../../seller/bulk-upload/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 8l5-5 5 5M4 20h16"/></svg></span><span class="m-row__tx"><strong>بارگذاری گروهی</strong></span></a><a class="m-row" href="../../seller/pricing-stock/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg></span><span class="m-row__tx"><strong>قیمت، تخفیف و موجودی</strong></span></a><a class="m-row on" href="../../seller/orders/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg></span><span class="m-row__tx"><strong>سفارش‌ها</strong></span><span class="m-row__n">۵</span></a><a class="m-row" href="../../seller/shipping/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></span><span class="m-row__tx"><strong>ارسال و رهگیری</strong></span></a><a class="m-row" href="../../seller/returns/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 11-2.3-5.6M20 3v4h-4"/></svg></span><span class="m-row__tx"><strong>مرجوعی و اختلاف</strong></span></a><p class="p-sheet__group">مالی و رشد</p><a class="m-row" href="../../seller/finance/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 15h.01"/></svg></span><span class="m-row__tx"><strong>مالی و کمیسیون</strong></span></a><a class="m-row" href="../../seller/settlement/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg></span><span class="m-row__tx"><strong>تسویه</strong></span></a><a class="m-row" href="../../seller/statement/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><span class="m-row__tx"><strong>صورتحساب</strong></span></a><a class="m-row" href="../../seller/ads/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="m-row__tx"><strong>تبلیغات</strong></span></a><a class="m-row" href="../../seller/discount-codes/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2.5 2.5 0 000 5v1a2 2 0 01-2 2H6a2 2 0 01-2-2v-1a2.5 2.5 0 000-5z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg></span><span class="m-row__tx"><strong>کد تخفیف</strong></span></a><a class="m-row" href="../../seller/reports/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="m-row__tx"><strong>گزارش و آمار</strong></span></a><a class="m-row" href="../../seller/performance/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><span class="m-row__tx"><strong>عملکرد و امتیاز</strong></span></a><p class="p-sheet__group">ارتباط و پشتیبانی</p><a class="m-row" href="../../seller/messages/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="m-row__tx"><strong>پیام و پرسش خریدار</strong></span><span class="m-row__n">۴</span></a><a class="m-row" href="../../seller/academy/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h13a1 1 0 011 1v15H6a1 1 0 01-1-1z"/><path d="M5 16a1 1 0 011-1h13"/></svg></span><span class="m-row__tx"><strong>آموزش و آکادمی</strong></span></a><a class="m-row" href="../../seller/support/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2.5 2.5 0 000 5v1a2 2 0 01-2 2H6a2 2 0 01-2-2v-1a2.5 2.5 0 000-5z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg></span><span class="m-row__tx"><strong>پشتیبانی و تیکت</strong></span></a><a class="m-row" href="../../seller/notifications/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0112 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 004 0"/></svg></span><span class="m-row__tx"><strong>اعلان‌ها</strong></span><span class="m-row__n">۲</span></a><a class="m-row" href="../../seller/settings/"><span class="m-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><span class="m-row__tx"><strong>تنظیمات ارسال و مرجوعی</strong></span></a>
+    </div>
+  </div>
+</div>
 <div class="toasts" data-toasts aria-live="polite"></div>
-<script src="../../assets/js/data.js"></script>
-<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/data.js?v=7"></script>
+<script src="../../assets/js/main.js?v=7"></script>
 </body>
 </html>

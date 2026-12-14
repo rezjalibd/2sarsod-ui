@@ -2,12 +2,17 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F213A">
 <title>ویرایش کالا و تنوع | دوسر سود</title>
 <meta name="description" content="دوسر سود: بازار آنلاین کالای خانه و جهیزیه، از چند فروشنده، با امکان خرید اقساطی.">
 <link rel="icon" href="../../assets/logo/2sarsoud-logo.svg">
-<link rel="stylesheet" href="../../assets/css/main.css?v=3">
-<link rel="stylesheet" href="../../assets/css/panel.css?v=3">
+<link rel="stylesheet" href="../../assets/css/main.css?v=7">
+<link rel="stylesheet" href="../../assets/css/panel.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-buyer.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-account.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-seller.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-admin.css?v=7">
 </head><body>
 <div class="panel">
   <aside class="panel__side" id="panel-side">
@@ -46,27 +51,32 @@
   .stat{padding:16px}.stat strong{font-size:20px}
   .toolbar>select.input{flex:1 1 150px}
 }
-</style>
-  <div class="row row--between mb" style="align-items:flex-start">
+</style><div class="seller-page seller-subpage seller-formpage">
+  <div class="m-subhead">
+  <a class="m-subhead__back" href="../../seller/products/" aria-label="بازگشت"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  <h1>ویرایش کالا</h1>
+  <span class="m-subhead__action"><a class="icon-btn" href="../../product/" aria-label="دیدن کالا در سایت"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a></span>
+</div>
+  <div class="row row--between mb seller-intro" style="align-items:flex-start">
   <p class="muted" style="max-width:46em;line-height:1.95">ویرایش «فرش ماشینی فرش مشهد ۶ متری، زمینه‌ی سرمه‌ای». تغییر قیمت و موجودی همان لحظه روی سایت اثر می‌گذارد؛ ویرایش عنوان، عکس و ویژگی برای بررسی می‌رود و تا تأیید آن، نسخه‌ی فعلی روی سایت می‌ماند.</p>
-  <div class="row"><span class="badge badge--ok">منتشرشده</span><a class="btn btn--line" href="../../product/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg> دیدن در سایت</a></div></div>
+  <div class="row seller-intro__actions"><span class="badge badge--ok">منتشرشده</span><a class="btn btn--line" href="../../product/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg> دیدن در سایت</a></div></div>
   <form data-demo-form data-toast="ویرایش کالا ذخیره شد و بخش‌های نیازمند بررسی برای تأیید رفت.">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:20px;align-items:start">
     <div style="display:grid;gap:20px">
-      <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+      <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">اطلاعات کالا</h2></div></div>
   
         <div class="grid grid--2">
-          <div class="field"><label>عنوان کالا</label><input class="input" value="فرش ماشینی فرش مشهد ۶ متری، زمینه‌ی سرمه‌ای" placeholder="" ></div>
-          <div class="field"><label>برند</label><select class="input"><option selected>فرش مشهد</option><option>فرش کاشان</option><option>خانه‌ی سبز</option></select></div>
-          <div class="field"><label>دسته‌بندی</label><select class="input"><option>لوازم خانگی بزرگ</option><option>مبلمان</option><option selected>فرش و گلیم</option><option>آشپزخانه و ظروف</option><option>کالای خواب</option><option>روشنایی</option><option>صوتی و تصویری</option><option>لوازم برقی کوچک</option></select></div>
-          <div class="field"><label>شناسه‌ی داخلی</label><input class="input" value="KS-۱٬۰۴۹" placeholder="" ></div>
+          <div class="field seller-field"><label>عنوان کالا</label><input class="input" value="فرش ماشینی فرش مشهد ۶ متری، زمینه‌ی سرمه‌ای" placeholder="" ></div>
+          <div class="field seller-field"><label>برند</label><select class="input"><option selected>فرش مشهد</option><option>فرش کاشان</option><option>خانه‌ی سبز</option></select></div>
+          <div class="field seller-field"><label>دسته‌بندی</label><select class="input"><option>لوازم خانگی بزرگ</option><option>مبلمان</option><option selected>فرش و گلیم</option><option>آشپزخانه و ظروف</option><option>کالای خواب</option><option>روشنایی</option><option>صوتی و تصویری</option><option>لوازم برقی کوچک</option></select></div>
+          <div class="field seller-field"><label>شناسه‌ی داخلی</label><input class="input" value="KS-۱٬۰۴۹" placeholder="" ></div>
         </div>
-        <div class="field"><label>توضیح کالا</label><textarea class="input" rows="3">فرش ماشینی شش‌متری با ترنج و حاشیه‌ی کلاسیک روی زمینه‌ی سرمه‌ای. با آریس می‌توانید همین فرش را روی کف اتاق خودتان ببینید.</textarea></div>
+        <div class="field seller-field"><label>توضیح کالا</label><textarea class="input" rows="3">فرش ماشینی شش‌متری با ترنج و حاشیه‌ی کلاسیک روی زمینه‌ی سرمه‌ای. با آریس می‌توانید همین فرش را روی کف اتاق خودتان ببینید.</textarea></div>
         <div class="grid grid--2">
-          <div class="field"><label>ابعاد</label><input class="input" value="۲ × ۳ متر" placeholder="" ></div><div class="field"><label>تراکم</label><input class="input" value="۱۲۰۰ شانه" placeholder="" ></div>
-          <div class="field"><label>جنس نخ</label><input class="input" value="اکریلیک" placeholder="" ></div><div class="field"><label>رنگ زمینه</label><input class="input" value="سرمه‌ای" placeholder="" ></div>
+          <div class="field seller-field"><label>ابعاد</label><input class="input" value="۲ × ۳ متر" placeholder="" ></div><div class="field seller-field"><label>تراکم</label><input class="input" value="۱۲۰۰ شانه" placeholder="" ></div>
+          <div class="field seller-field"><label>جنس نخ</label><input class="input" value="اکریلیک" placeholder="" ></div><div class="field seller-field"><label>رنگ زمینه</label><input class="input" value="سرمه‌ای" placeholder="" ></div>
         </div>
         <div class="row" style="gap:10px">
           <span style="position:relative">
@@ -78,10 +88,10 @@
             </span>
           <button class="btn btn--line" type="button" data-demo-toast="افزودن عکس در نسخه‌ی بررسی طراحی نمونه است."><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> افزودن عکس</button>
         </div></section>
-      <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+      <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">تنوع‌ها: اندازه‌ی فرش</h2><p class="small muted mt-s">تنوع ناموجود روی سایت دیده می‌شود اما قابل خرید نیست، مگر خودتان آن را پنهان کنید.</p></div></div>
-  <div class="tbl-wrap"><table class="tbl">
+  <div class="tbl-wrap seller-tbl-wrap"><table class="tbl">
   <thead><tr><th>اندازه</th><th>قیمت (تومان)</th><th>موجودی</th><th>وضعیت</th></tr></thead>
   <tbody><tr><td><strong style="color:var(--navy)">۶ متری، ۲ × ۳ متر</strong></td>
             <td><input class="input" value="۲۲٬۳۰۰٬۰۰۰" style="min-height:42px;min-width:140px" aria-label="قیمت تنوع"></td>
@@ -93,8 +103,8 @@
             <td><input class="input" value="۴۱٬۵۰۰٬۰۰۰" style="min-height:42px;min-width:140px" aria-label="قیمت تنوع"></td>
             <td><input class="input" value="۰" style="min-height:42px;width:90px" aria-label="موجودی تنوع"></td>
             <td><span class="badge badge--err">ناموجود</span></td></tr></tbody></table></div></section>
-      <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+      <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">آریس و مدل سه‌بعدی کالا</h2></div></div>
   
         <div class="row" style="align-items:flex-start;flex-wrap:nowrap">
@@ -106,42 +116,46 @@
           </div>
         </div>
         <div class="grid grid--2 mt">
-          <div class="field"><label>تصویر ساخت مدل فرش</label><div class="upload" role="button" tabindex="0" data-demo-toast="در نسخه‌ی بررسی طراحی، فایل نمونه بارگذاری می‌شود.">
+          <div class="field seller-field"><label>تصویر ساخت مدل فرش</label><div class="upload seller-upload" role="button" tabindex="0" data-demo-toast="در نسخه‌ی بررسی طراحی، فایل نمونه بارگذاری می‌شود.">
   <svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 8l5-5 5 5M4 20h16"/></svg><strong>تصویر تازه را انتخاب کنید</strong><p>روبه‌رو، کامل و با رنگ واقعی</p></div></div>
-          <div class="field"><label>فایل مدل سه‌بعدی</label><div class="upload" role="button" tabindex="0" data-demo-toast="در نسخه‌ی بررسی طراحی، فایل نمونه بارگذاری می‌شود.">
+          <div class="field seller-field"><label>فایل مدل سه‌بعدی</label><div class="upload seller-upload" role="button" tabindex="0" data-demo-toast="در نسخه‌ی بررسی طراحی، فایل نمونه بارگذاری می‌شود.">
   <svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 8l5-5 5 5M4 20h16"/></svg><strong>فایل مدل را انتخاب کنید</strong><p>قالب GLB یا GLTF و در صورت امکان USDZ، حداکثر ۱۰ مگابایت</p></div></div>
         </div>
         <p class="small muted" style="line-height:1.9">ابعاد مدل باید با ابعاد واقعی کالا یکی باشد. مدل تازه دوباره بررسی می‌شود و تا تأیید آن، مدل قبلی روی سایت می‌ماند. اگر مدل ندارید، از همین‌جا درخواست ساخت مدل بدهید؛ قیمت و زمان ساخت پیش از ثبت درخواست روشن نشان داده می‌شود.</p>
         <button class="btn btn--line mt-s" type="button" data-demo-toast="درخواست ساخت مدل در نسخه‌ی بررسی طراحی نمونه است.">درخواست ساخت مدل سه‌بعدی</button></section>
     </div>
     <div style="display:grid;gap:20px">
-      <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+      <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">قیمت و کمیسیون این کالا</h2></div></div>
   
-        <div class="field"><label>قیمت شما (تومان)</label><input class="input" value="۲۲٬۳۰۰٬۰۰۰" placeholder="" inputmode="numeric"></div>
+        <div class="field seller-field"><label>قیمت شما (تومان)</label><input class="input" value="۲۲٬۳۰۰٬۰۰۰" placeholder="" inputmode="numeric"></div>
         <div class="price-line"><span>کمیسیون دسته‌ی فرش و گلیم (٪۱۰)</span><span>۲٬۲۳۰٬۰۰۰ تومان</span></div>
         <div class="price-line total"><span>مبلغ خالص شما از هر فروش</span><span>۲۰٬۰۷۰٬۰۰۰ تومان</span></div>
         <p class="small muted mt-s" style="line-height:1.9">پیشنهاد شما میان ۲ فروشنده‌ی این کالا جایگاه دوم را دارد؛ پیشنهاد جلوتر قیمت پایین‌تری دارد. با قیمت یا زمان ارسال بهتر، جایگاهتان بهتر می‌شود.</p></section>
-      <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+      <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">ارسال و گارانتی</h2></div></div>
   
         <div class="grid grid--2">
-          <div class="field"><label>زمان آماده‌سازی</label><select class="input"><option selected>۲ تا ۴ روز کاری</option><option>۱ تا ۳ روز کاری</option><option>۳ تا ۵ روز کاری</option></select></div>
-          <div class="field"><label>محدوده‌ی ارسال</label><select class="input"><option selected>تهران و اصفهان</option><option>فقط تهران</option></select></div>
+          <div class="field seller-field"><label>زمان آماده‌سازی</label><select class="input"><option selected>۲ تا ۴ روز کاری</option><option>۱ تا ۳ روز کاری</option><option>۳ تا ۵ روز کاری</option></select></div>
+          <div class="field seller-field"><label>محدوده‌ی ارسال</label><select class="input"><option selected>تهران و اصفهان</option><option>فقط تهران</option></select></div>
         </div>
-        <div class="field"><label>گارانتی و ضمانت</label><input class="input" value="ضمانت اصالت کالا" placeholder="" ></div>
+        <div class="field seller-field"><label>گارانتی و ضمانت</label><input class="input" value="ضمانت اصالت کالا" placeholder="" ></div>
         <div class="alert alert--warn mt-s"><span>فرش ۹ و ۱۲ متری در گروه کالای حجیم است و همیشه پس‌کرایه ارسال می‌شود. فرش ۶ متری بالای ۵ میلیون تومان است و برای خریدار رایگان ارسال می‌شود.</span></div>
-        <button class="btn btn--primary btn--block mt" type="submit">ذخیره‌ی ویرایش کالا</button>
+        <button class="btn btn--primary btn--block mt seller-deskonly-btn" type="submit">ذخیره‌ی ویرایش کالا</button>
         <button class="btn btn--line btn--block mt-s" type="button" data-demo-toast="کالا موقتاً از فروش خارج شد و حذف نشده است.">غیرفعال کردن موقت کالا</button></section>
     </div>
-  </div></form></main>
+  </div>
+  <div class="m-actionbar seller-actionbar">
+  <div class="m-actionbar__price"><small>قیمت شما</small><strong>۲۲٬۳۰۰٬۰۰۰ تومان</strong></div><button class="btn btn--primary" type="submit">ذخیره‌ی ویرایش کالا</button></div>
+  </form><p class="small muted mt" style="line-height:1.9">این نسخه برای بررسی طراحی است و داده‌های آن نمونه‌اند.</p></div></main>
   </div>
 </div>
 <div class="scrim" data-scrim></div>
+
 <div class="toasts" data-toasts aria-live="polite"></div>
-<script src="../../assets/js/data.js"></script>
-<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/data.js?v=7"></script>
+<script src="../../assets/js/main.js?v=7"></script>
 </body>
 </html>

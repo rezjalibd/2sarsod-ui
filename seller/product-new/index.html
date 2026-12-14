@@ -2,12 +2,17 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F213A">
 <title>افزودن کالا | دوسر سود</title>
 <meta name="description" content="دوسر سود: بازار آنلاین کالای خانه و جهیزیه، از چند فروشنده، با امکان خرید اقساطی.">
 <link rel="icon" href="../../assets/logo/2sarsoud-logo.svg">
-<link rel="stylesheet" href="../../assets/css/main.css?v=3">
-<link rel="stylesheet" href="../../assets/css/panel.css?v=3">
+<link rel="stylesheet" href="../../assets/css/main.css?v=7">
+<link rel="stylesheet" href="../../assets/css/panel.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-buyer.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-account.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-seller.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-admin.css?v=7">
 </head><body>
 <div class="panel">
   <aside class="panel__side" id="panel-side">
@@ -46,8 +51,13 @@
   .stat{padding:16px}.stat strong{font-size:20px}
   .toolbar>select.input{flex:1 1 150px}
 }
-</style>
-  <div class="row row--between mb" style="align-items:flex-start">
+</style><div class="seller-page seller-subpage seller-formpage">
+  <div class="m-subhead">
+  <a class="m-subhead__back" href="../../seller/products/" aria-label="بازگشت"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  <h1>افزودن کالا</h1>
+  <span class="m-subhead__action"></span>
+</div>
+  <div class="row row--between mb seller-intro" style="align-items:flex-start">
   <p class="muted" style="max-width:46em;line-height:1.95">کالای تازه را مرحله‌ای ثبت کنید. هر مرحله ذخیره می‌شود و می‌توانید کار را نیمه‌کاره بگذارید و بعد برگردید. پیش از ساخت کالای تازه، در کاتالوگ جست‌وجو کنید؛ اگر کالا هست، فقط پیشنهاد خودتان را روی آن بگذارید.</p>
   </div>
   <ol class="stepper">
@@ -66,31 +76,31 @@
   <form data-demo-form data-toast="کالایتان برای بررسی فرستاده شد. نتیجه با اعلان پنل خبر داده می‌شود." data-goto="../../seller/products/">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:20px;align-items:start">
     <div style="display:grid;gap:20px">
-      <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+      <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">اطلاعات پایه</h2></div></div>
   
-        <div class="field"><label>جست‌وجو در کاتالوگ دوسر سود</label><input class="input" value="" placeholder="نام کالا یا بارکد را بنویسید تا کالای تکراری ساخته نشود" ></div>
+        <div class="field seller-field"><label>جست‌وجو در کاتالوگ دوسر سود</label><input class="input" value="" placeholder="نام کالا یا بارکد را بنویسید تا کالای تکراری ساخته نشود" ></div>
         <div class="grid grid--2">
-          <div class="field"><label>عنوان کالا</label><input class="input" value="سرویس غذاخوری چینی ۶ نفره، سفید" placeholder="" ><p class="hint">عنوان روشن و بدون کلمه‌ی تکراری بنویسید.</p></div>
-          <div class="field"><label>برند</label><select class="input"><option selected>خانه‌ی سبز</option><option>اسنوا</option><option>دوو</option><option>فرش مشهد</option><option>برند دیگر</option></select></div>
-          <div class="field"><label>دسته‌بندی</label><select class="input"><option>لوازم خانگی بزرگ</option><option>مبلمان</option><option>فرش و گلیم</option><option selected>آشپزخانه و ظروف</option><option>کالای خواب</option><option>روشنایی</option><option>صوتی و تصویری</option><option>لوازم برقی کوچک</option></select></div>
-          <div class="field"><label>زیردسته</label><select class="input"><option selected>سرویس غذاخوری</option><option>سرویس قابلمه</option><option>لوازم پذیرایی</option><option>ابزار آشپزخانه</option></select></div>
-          <div class="field"><label>شناسه‌ی داخلی فروشنده</label><input class="input" value="KS-۱۰۱۴" placeholder="" ></div>
-          <div class="field"><label>بارکد کالا</label><input class="input" value="" placeholder="اگر کالا بارکد دارد" ></div>
+          <div class="field seller-field"><label>عنوان کالا</label><input class="input" value="سرویس غذاخوری چینی ۶ نفره، سفید" placeholder="" ><p class="hint">عنوان روشن و بدون کلمه‌ی تکراری بنویسید.</p></div>
+          <div class="field seller-field"><label>برند</label><select class="input"><option selected>خانه‌ی سبز</option><option>اسنوا</option><option>دوو</option><option>فرش مشهد</option><option>برند دیگر</option></select></div>
+          <div class="field seller-field"><label>دسته‌بندی</label><select class="input"><option>لوازم خانگی بزرگ</option><option>مبلمان</option><option>فرش و گلیم</option><option selected>آشپزخانه و ظروف</option><option>کالای خواب</option><option>روشنایی</option><option>صوتی و تصویری</option><option>لوازم برقی کوچک</option></select></div>
+          <div class="field seller-field"><label>زیردسته</label><select class="input"><option selected>سرویس غذاخوری</option><option>سرویس قابلمه</option><option>لوازم پذیرایی</option><option>ابزار آشپزخانه</option></select></div>
+          <div class="field seller-field"><label>شناسه‌ی داخلی فروشنده</label><input class="input" value="KS-۱۰۱۴" placeholder="" ></div>
+          <div class="field seller-field"><label>بارکد کالا</label><input class="input" value="" placeholder="اگر کالا بارکد دارد" ></div>
         </div>
-        <div class="field"><label>توضیح کامل کالا</label><textarea class="input" rows="3">سرویس غذاخوری چینی ۲۶ پارچه برای شش نفر. قابل استفاده در ماشین ظرفشویی و مایکروویو، با لعاب براق و لبه‌ی طلایی ظریف.</textarea></div>
+        <div class="field seller-field"><label>توضیح کامل کالا</label><textarea class="input" rows="3">سرویس غذاخوری چینی ۲۶ پارچه برای شش نفر. قابل استفاده در ماشین ظرفشویی و مایکروویو، با لعاب براق و لبه‌ی طلایی ظریف.</textarea></div>
         <div class="grid grid--2">
-          <div class="field"><label>تعداد پارچه</label><input class="input" value="۲۶ پارچه" placeholder="" ></div>
-          <div class="field"><label>جنس</label><input class="input" value="چینی سخت" placeholder="" ></div>
-          <div class="field"><label>وزن بسته‌بندی</label><input class="input" value="۹ کیلوگرم" placeholder="" ></div>
-          <div class="field"><label>ابعاد بسته‌بندی</label><input class="input" value="۴۵ × ۳۵ × ۳۰ سانتی‌متر" placeholder="" ><p class="hint">از ابعاد و وزن بسته، حجیم بودن کالا مشخص می‌شود.</p></div>
+          <div class="field seller-field"><label>تعداد پارچه</label><input class="input" value="۲۶ پارچه" placeholder="" ></div>
+          <div class="field seller-field"><label>جنس</label><input class="input" value="چینی سخت" placeholder="" ></div>
+          <div class="field seller-field"><label>وزن بسته‌بندی</label><input class="input" value="۹ کیلوگرم" placeholder="" ></div>
+          <div class="field seller-field"><label>ابعاد بسته‌بندی</label><input class="input" value="۴۵ × ۳۵ × ۳۰ سانتی‌متر" placeholder="" ><p class="hint">از ابعاد و وزن بسته، حجیم بودن کالا مشخص می‌شود.</p></div>
         </div></section>
-      <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+      <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">عکس و ویدئوی کالا</h2></div></div>
   
-        <div class="upload" role="button" tabindex="0" data-demo-toast="در نسخه‌ی بررسی طراحی، فایل نمونه بارگذاری می‌شود.">
+        <div class="upload seller-upload" role="button" tabindex="0" data-demo-toast="در نسخه‌ی بررسی طراحی، فایل نمونه بارگذاری می‌شود.">
   <svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 8l5-5 5 5M4 20h16"/></svg><strong>عکس‌های کالا را این‌جا رها کنید</strong><p>عکس واقعی خود کالا، روشن و با رنگ درست، بدون نوشته و نشان فروشگاه روی عکس</p></div>
         <div class="row mt-s" style="gap:10px">
           <span style="position:relative">
@@ -102,10 +112,10 @@
             </span>
           <span class="small muted">ترتیب عکس‌ها را می‌توانید جابه‌جا کنید و یک عکس، عکس اصلی است.</span>
         </div></section>
-      <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+      <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">تنوع‌های کالا</h2><p class="small muted mt-s">هر تنوع قیمت، موجودی، شناسه و عکس خودش را دارد.</p></div><button class="btn btn--line" type="button" data-demo-toast="ساخت گروهی تنوع در نسخه‌ی بررسی طراحی نمونه است."><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> ساخت گروهی تنوع</button></div>
-  <div class="tbl-wrap"><table class="tbl">
+  <div class="tbl-wrap seller-tbl-wrap"><table class="tbl">
   <thead><tr><th>تنوع</th><th>قیمت (تومان)</th><th>موجودی</th><th>شناسه‌ی داخلی</th></tr></thead>
   <tbody><tr><td><strong style="color:var(--navy)">سفید، لبه‌ی طلایی</strong></td>
             <td><input class="input" value="۶٬۹۰۰٬۰۰۰" style="min-height:42px;min-width:130px" aria-label="قیمت تنوع"></td>
@@ -116,30 +126,30 @@
             <td><input class="input" value="۰" style="min-height:42px;width:90px" aria-label="موجودی تنوع"></td><td>KS-۱۰۱۴-۳</td></tr></tbody></table></div></section>
     </div>
     <div style="display:grid;gap:20px">
-      <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+      <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">قیمت، کمیسیون و مبلغ خالص</h2></div></div>
   
-        <div class="field"><label>قیمت فروش شما (تومان)</label><input class="input" value="۶٬۹۰۰٬۰۰۰" placeholder="" inputmode="numeric"></div>
+        <div class="field seller-field"><label>قیمت فروش شما (تومان)</label><input class="input" value="۶٬۹۰۰٬۰۰۰" placeholder="" inputmode="numeric"></div>
         <div class="price-line"><span>کمیسیون دسته‌ی آشپزخانه و ظروف (٪۱۵)</span><span>۱٬۰۳۵٬۰۰۰ تومان</span></div>
         <div class="price-line"><span>مالیات بر ارزش افزوده‌ی روی کمیسیون</span><span>در صورتحساب جدا دیده می‌شود</span></div>
         <div class="price-line total"><span>مبلغ خالص شما از هر فروش</span><span>۵٬۸۶۵٬۰۰۰ تومان</span></div>
         <p class="small muted mt-s" style="line-height:1.9">کمیسیون همه‌ی دسته‌ها بین ۵ تا ۲۵ درصد است و نرخ دقیق دسته‌ی شما پیش از انتشار همین‌جا دیده می‌شود.</p></section>
-      <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+      <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">ارسال، گارانتی و مرجوعی</h2></div></div>
   
         <div class="grid grid--2">
-          <div class="field"><label>زمان آماده‌سازی</label><select class="input"><option selected>۱ تا ۳ روز کاری</option><option>همان روز</option><option>۳ تا ۵ روز کاری</option></select></div>
-          <div class="field"><label>محدوده‌ی ارسال</label><select class="input"><option selected>تهران و اصفهان</option><option>فقط تهران</option><option>فقط اصفهان</option></select></div>
+          <div class="field seller-field"><label>زمان آماده‌سازی</label><select class="input"><option selected>۱ تا ۳ روز کاری</option><option>همان روز</option><option>۳ تا ۵ روز کاری</option></select></div>
+          <div class="field seller-field"><label>محدوده‌ی ارسال</label><select class="input"><option selected>تهران و اصفهان</option><option>فقط تهران</option><option>فقط اصفهان</option></select></div>
         </div>
-        <div class="field"><label>گارانتی و ضمانت</label><input class="input" value="ضمانت سلامت کالا" placeholder="" ><p class="hint">اگر کالا گارانتی ندارد، همین را روشن بنویسید تا خریدار پیش از خرید بداند.</p></div>
-        <div class="row row--between" style="padding:13px 0;border-bottom:1px solid var(--line);flex-wrap:nowrap">
+        <div class="field seller-field"><label>گارانتی و ضمانت</label><input class="input" value="ضمانت سلامت کالا" placeholder="" ><p class="hint">اگر کالا گارانتی ندارد، همین را روشن بنویسید تا خریدار پیش از خرید بداند.</p></div>
+        <div class="row row--between seller-switch" style="padding:13px 0;border-bottom:1px solid var(--line);flex-wrap:nowrap">
   <div><strong style="color:var(--navy);display:block;font-size:14.5px">ارسال اکسپرس برای این کالا</strong><span class="small muted">هزینه و زمان اکسپرس پیش از خرید به خریدار نشان داده می‌شود</span></div>
   <label class="switch"><input type="checkbox" aria-label="ارسال اکسپرس برای این کالا"><span class="tr"></span></label></div>
         <div class="alert alert--info mt-s"><span>این کالا حجیم نیست؛ سفارش بالای ۵ میلیون تومان برای خریدار رایگان ارسال می‌شود و زیر آن پس‌کرایه است.</span></div></section>
-      <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+      <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">کامل بودن اطلاعات کالا</h2></div></div>
   
         <div class="row row--between"><span>امتیاز کامل بودن</span><strong class="num">٪۷۵</strong></div>
@@ -148,15 +158,20 @@
           <li>یک عکس نزدیک از لبه‌ی بشقاب، دیده‌شدن کالا را بهتر می‌کند.</li>
           <li>وزن هر بشقاب را به ویژگی‌ها اضافه کنید.</li>
           <li>کلمه‌های کلیدی: سرویس غذاخوری، چینی، جهیزیه.</li></ul>
-        <button class="btn btn--primary btn--block mt" type="submit">بررسی و فرستادن کالا</button>
-        <button class="btn btn--line btn--block mt-s" type="button" data-demo-toast="پیش‌نویس کالا ذخیره شد.">ذخیره‌ی پیش‌نویس</button></section>
+        <button class="btn btn--primary btn--block mt seller-deskonly-btn" type="submit">بررسی و فرستادن کالا</button>
+        <button class="btn btn--line btn--block mt-s seller-deskonly-btn" type="button" data-demo-toast="پیش‌نویس کالا ذخیره شد.">ذخیره‌ی پیش‌نویس</button></section>
     </div>
-  </div></form></main>
+  </div>
+  <div class="m-actionbar seller-actionbar">
+  <div class="m-actionbar__price"><small>کامل بودن اطلاعات</small><strong>٪۷۵</strong></div><button class="btn btn--line seller-actionbar__alt" type="button" data-demo-toast="پیش‌نویس کالا ذخیره شد.">پیش‌نویس</button>
+     <button class="btn btn--primary" type="submit">بررسی و فرستادن</button></div>
+  </form><p class="small muted mt" style="line-height:1.9">این نسخه برای بررسی طراحی است و داده‌های آن نمونه‌اند.</p></div></main>
   </div>
 </div>
 <div class="scrim" data-scrim></div>
+
 <div class="toasts" data-toasts aria-live="polite"></div>
-<script src="../../assets/js/data.js"></script>
-<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/data.js?v=7"></script>
+<script src="../../assets/js/main.js?v=7"></script>
 </body>
 </html>
