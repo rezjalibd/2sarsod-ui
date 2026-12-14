@@ -1,5 +1,5 @@
 // حساب کاربری خریدار: داشبورد تا امنیت (۱۵ صفحه)
-import { accountShell, url, img, icon, productCard, emptyState, statCard, badge, stars, pager } from '../lib.mjs';
+import { accountShell, subhead, url, img, icon, productCard, emptyState, statCard, badge, stars, pager } from '../lib.mjs';
 import { PRODUCTS, ORDERS, fa, toman, sellerById, productById } from '../data.mjs';
 
 const STYLE = `<style>
@@ -98,18 +98,80 @@ const orderCard = o => `<article class="ocard">
 const tabs = (list, label) => `<div class="tabs mb" role="tablist" aria-label="${label}">${list.map(([id, t], i) =>
   `<button type="button" role="tab" aria-selected="${i === 0}" class="tab${i === 0 ? ' on' : ''}" data-panel="${id}">${t}</button>`).join('')}</div>`;
 const panel = (id, body, first = false) => `<div data-tab-panel="${id}"${first ? '' : ' hidden'}>${body}</div>`;
+/* زیرصفحه‌ی حساب در موبایل: سربرگ برگشت‌دار فشرده به جای هدر کامل و بردکرامب.
+   در دسکتاپ .m-subhead دیده نمی‌شود و چیدمان همان قبلی است. */
+const subPage = (title, active, body) =>
+  accountShell({ title, active, mheader: false, body: `${subhead(title, 'account/')}${body}` });
 
 /* ================= داشبورد ================= */
 function dashboard() {
   const recent = [ORDERS[2], ORDERS[1], ORDERS[0]];
+  const count = s => fa(ORDERS.filter(o => o.status === s).length);
+  const row = (p, ic, t, d, n = '') => `<a class="m-row" href="${url(p)}">
+    <span class="m-row__ic">${icon(ic)}</span>
+    <span class="m-row__tx"><strong>${t}</strong><small>${d}</small></span>
+    ${n ? `<span class="m-row__n">${n}</span>` : ''}</a>`;
+  /* داشبورد موبایل اپ‌مانند؛ فقط در موبایل دیده می‌شود و در دسکتاپ پنهان است. */
+  const mobileDash = `<div class="ac-m">
+    <a class="ac-profile" href="${url('account/profile/')}">
+      <span class="ac-profile__top">
+        <span class="avatar">س</span>
+        <span class="ac-profile__tx"><strong>سارا محمدی</strong>
+        <small dir="ltr">0912 ••• 4831</small></span>
+        <span class="badge badge--orange">حساب نمونه</span>
+      </span>
+      <span class="ac-profile__stats">
+        <span><small>باشگاه مشتریان</small><strong>سطح نقره‌ای · ${fa(185)} امتیاز</strong></span>
+        <span><small>موجودی کیف پول</small><strong>${toman(680000)}</strong></span>
+      </span>
+    </a>
+    <section class="ac-status" aria-label="وضعیت سفارش‌های شما">
+      <div class="ac-status__head"><h2>سفارش‌های من</h2>
+        <a href="${url('account/orders/')}">همه‌ی سفارش‌ها</a></div>
+      <div class="ac-status__grid">
+        ${[['clock', 'در حال پردازش', count('در حال آماده‌سازی'), 'account/orders/'],
+           ['truck', 'ارسال‌شده', count('در حال ارسال'), 'account/orders/'],
+           ['check', 'تحویل‌شده', count('تحویل شده'), 'account/orders/'],
+           ['refresh', 'مرجوعی', fa(1), 'account/returns/']]
+          .map(([ic, t, n, p]) => `<a href="${url(p)}">
+            <span class="ac-status__ic">${icon(ic)}<span class="ac-status__n">${n}</span></span>${t}</a>`).join('')}
+      </div>
+    </section>
+    <h2 class="ac-label">خرید و سفارش</h2>
+    <nav class="m-rows" aria-label="بخش‌های خرید و سفارش حساب">
+      ${row('account/orders/', 'box', 'سفارش‌های من', '۲ سفارش جاری دارید', fa(2))}
+      ${row('account/returns/', 'refresh', 'مرجوعی و گارانتی', '۱ درخواست در حال انجام', fa(1))}
+      ${row('account/addresses/', 'pin', 'نشانی‌ها', 'نشانی پیش‌فرض: خانه، تهران')}
+      ${row('account/favorites/', 'heart', 'علاقه‌مندی‌ها', '۶ کالای ذخیره‌شده', fa(6))}
+      ${row('account/compare/', 'scale', 'مقایسه‌ی کالاها', '۳ کالا کنار هم')}
+    </nav>
+    <h2 class="ac-label">امتیاز و پول</h2>
+    <nav class="m-rows" aria-label="بخش‌های امتیاز و پول حساب">
+      ${row('account/club/', 'star', 'باشگاه مشتریان و امتیاز', `${fa(185)} امتیاز، سطح نقره‌ای`)}
+      ${row('account/wallet/', 'wallet', 'کیف پول', `موجودی: ${toman(680000)}`)}
+      ${row('account/gift-cards/', 'gift', 'کارت هدیه‌ها', '۱ کارت فعال')}
+    </nav>
+    <h2 class="ac-label">ارتباط و تنظیمات</h2>
+    <nav class="m-rows" aria-label="بخش‌های ارتباط و تنظیمات حساب">
+      ${row('account/notifications/', 'bell', 'اعلان‌ها', '۳ اعلان خوانده‌نشده', fa(3))}
+      ${row('account/tickets/', 'ticket', 'تیکت و پشتیبانی', 'پشتیبانی ۲۴ ساعته')}
+      ${row('account/reviews/', 'msg', 'نظرها و پرسش‌ها', '۱ کالا منتظر نظر شماست', fa(1))}
+      ${row('account/profile/', 'user', 'پروفایل و تنظیمات', 'اطلاعات و خبرنامه')}
+      ${row('account/security/', 'shield', 'امنیت و رمز عبور', 'رمز عبور و دستگاه‌ها')}
+      <a class="m-row ac-row--out" href="${url('login/')}">
+        <span class="m-row__ic">${icon('out')}</span>
+        <span class="m-row__tx"><strong>خروج از حساب</strong></span></a>
+    </nav>
+  </div>`;
   const body = `${STYLE}
-  <div class="hero-card mb">
+  ${mobileDash}
+  <div class="hero-card ac-dash-hero mb">
     <h2>سلام سارا، به خانه‌ی تازه‌تان خوش آمدید</h2>
     <p>سفارش مبل راحتی شما در حال آماده‌سازی است و سفارش سرویس غذاخوری و روتختی در راه خانه است. هر وقت خواستید، از همین‌جا پیگیری‌شان کنید.</p>
     <div class="row mt"><a class="btn btn--primary" href="${url('account/orders/')}">پیگیری سفارش‌های من</a>
     <a class="btn btn--white" href="${url('jahizieh/')}">ادامه‌ی فهرست جهیزیه</a></div>
   </div>
-  <div class="grid grid--4 mb">
+  <div class="grid grid--4 ac-dash-stats mb">
     ${statCard('سفارش‌های شما', fa(4) + ' سفارش', '۲ سفارش جاری')}
     ${statCard('امتیاز باشگاه', fa(185) + ' امتیاز', 'معادل ' + toman(185000) + ' اعتبار خرید')}
     ${statCard('موجودی کیف پول', toman(680000), 'کش‌بک سفارش فرش به آن نشست')}
@@ -117,7 +179,7 @@ function dashboard() {
   </div>
   <h2 class="st">سفارش‌های اخیر <a class="link" href="${url('account/orders/')}">همه‌ی سفارش‌ها</a></h2>
   ${recent.map(orderCard).join('')}
-  <div class="grid grid--2 mt">
+  <div class="grid grid--2 ac-dash-cards mt">
     <div class="card">
       <h2 style="font-size:18px;margin-bottom:14px">اعلان‌های مهم</h2>
       ${[['truck', 'سفارش شما ارسال شد', 'سرویس غذاخوری، روتختی و قهوه‌ساز در راه تهران است.', 'امروز'],
@@ -137,8 +199,8 @@ function dashboard() {
       <a class="btn btn--line" href="${url('account/wallet/')}">کیف پول: ${toman(680000)}</a></div>
     </div>
   </div>
-  <h2 class="st">میانبرها</h2>
-  <div class="short">
+  <h2 class="st ac-dash-short-title">میانبرها</h2>
+  <div class="short ac-dash-short">
     ${[['account/addresses/', 'pin', 'نشانی‌ها', 'نشانی پیش‌فرض: خانه، تهران'],
        ['account/favorites/', 'heart', 'علاقه‌مندی‌ها', '۶ کالای ذخیره‌شده'],
        ['account/compare/', 'scale', 'مقایسه', '۳ کالا کنار هم'],
@@ -150,7 +212,7 @@ function dashboard() {
       .map(([p, ic, t, d]) => `<a href="${url(p)}">${icon(ic)}${t}<small>${d}</small></a>`).join('')}
   </div>
   <h2 class="st">اخیراً دیده‌اید <a class="link" href="${url('category/')}">ادامه‌ی خرید</a></h2>
-  <div class="favgrid">${['p2', 'p13', 'p12'].map(id => productCard(productById(id))).join('')}</div>`;
+  <div class="favgrid ac-recent">${['p2', 'p13', 'p12'].map(id => productCard(productById(id))).join('')}</div>`;
   return accountShell({ title: 'داشبورد حساب کاربری', active: 'account/', body });
 }
 
@@ -166,13 +228,13 @@ function orders() {
   ${panel('returned', emptyState('سفارش مرجوع‌شده‌ای ندارید', 'اگر کالایی را برگردانید، سفارشش این‌جا دیده می‌شود و وضعیت بازگشت پولش را همین‌جا دنبال می‌کنید.', 'دیدن مرجوعی و گارانتی', 'account/returns/'))}
   ${panel('cancelled', emptyState('سفارش لغوشده‌ای ندارید', 'تا پیش از ارسال می‌توانید سفارش را از صفحه‌ی جزئیات همان سفارش لغو کنید و مبلغش به همان روش پرداخت برمی‌گردد.', 'ادامه‌ی خرید', 'category/'))}
   <div class="alert alert--info mt"><span>${icon('info')} <strong>ارسال سفارش‌های بالای ۵ میلیون تومان رایگان است</strong> و برای خریدهای کمتر، هزینه‌ی ارسال پس‌کرایه حساب می‌شود. هر مرسوله‌ی فروشنده کد رهگیری خودش را دارد.</span></div>`;
-  return accountShell({ title: 'سفارش‌های من', active: 'account/orders/', body });
+  return subPage('سفارش‌های من', 'account/orders/', body);
 }
 
 /* ================= جزئیات سفارش ================= */
 function orderDetail() {
   const o = ORDERS[0];
-  const body = `${head('جزئیات سفارش', '', `<a class="btn btn--line" href="${url('account/orders/')}">بازگشت به سفارش‌ها</a>`)}
+  const body = `${head('جزئیات سفارش', '', `<a class="btn btn--line ac-hide-m" href="${url('account/orders/')}">بازگشت به سفارش‌ها</a>`)}
   <article class="ocard">
     <div class="ocard__head">
       <div><strong>سفارش <span class="lat" dir="ltr">${o.id}</span></strong>
@@ -214,7 +276,7 @@ function orderDetail() {
       <a class="btn btn--line" href="${url('account/tickets/')}">گفت‌وگو با پشتیبانی</a>
     </div>
   </div>`;
-  return accountShell({ title: 'جزئیات و پیگیری سفارش', active: 'account/orders/', body });
+  return subPage('جزئیات و پیگیری سفارش', 'account/orders/', body);
 }
 
 /* ================= مرجوعی و گارانتی ================= */
@@ -281,7 +343,7 @@ function returns() {
       </div>
     </div>
   </div>`;
-  return accountShell({ title: 'مرجوعی و گارانتی', active: 'account/returns/', body });
+  return subPage('مرجوعی و گارانتی', 'account/returns/', body);
 }
 
 /* ================= نشانی‌ها ================= */
@@ -305,7 +367,7 @@ function addresses() {
   <div class="card">
     <h2 style="font-size:19px;margin-bottom:6px">افزودن نشانی تازه</h2>
     <p class="muted small mb">پین را روی نقشه بگذارید تا شهر و محله خودکار پر شود؛ بعد نشانی و کد پستی ۱۰ رقمی را کامل کنید.</p>
-    <form data-demo-form data-toast="نشانی تازه‌ی شما ذخیره شد.">
+    <form id="ad-form" data-demo-form data-toast="نشانی تازه‌ی شما ذخیره شد.">
       <div class="map-ph mb" role="img" aria-label="نقشه‌ی انتخاب نشانی"><span class="pin" style="top:38%;right:46%"></span><span>پین نشانی را روی نقشه بگذارید</span></div>
       <div class="grid grid--2">
         <div class="field"><label for="ad-title">نام نشانی</label><input class="input" id="ad-title" placeholder="مثلاً: خانه‌ی تازه"></div>
@@ -319,10 +381,11 @@ function addresses() {
       <div class="field"><label for="ad-text">نشانی کامل، با پلاک و واحد</label>
         <textarea class="input" id="ad-text" placeholder="خیابان، کوچه، پلاک و واحد را بنویسید."></textarea></div>
       <label class="check"><input type="checkbox"><span class="box"></span>این نشانی، نشانی پیش‌فرض من شود</label>
-      <button class="btn btn--primary mt-s" type="submit">ذخیره‌ی نشانی</button>
+      <button class="btn btn--primary ac-hide-m mt-s" type="submit">ذخیره‌ی نشانی</button>
     </form>
-  </div>`;
-  return accountShell({ title: 'نشانی‌ها', active: 'account/addresses/', body });
+  </div>
+  <div class="m-actionbar"><button class="btn btn--primary" type="submit" form="ad-form">ذخیره‌ی نشانی</button></div>`;
+  return subPage('نشانی‌ها', 'account/addresses/', body);
 }
 
 /* ================= علاقه‌مندی‌ها ================= */
@@ -340,7 +403,7 @@ function favorites() {
       ${notes[id] ? `<p class="pc__ship">${notes[id]}</p>` : ''}
       ${p.old ? `<p class="pc__old">${fa(p.old)}</p>` : ''}
       <p class="pc__price">${fa(p.price)} <small>تومان</small></p>
-      <div class="row" style="gap:8px">
+      <div class="row ac-fav-actions" style="gap:8px">
         <button class="btn btn--navy" type="button" data-add-cart style="flex:1;min-height:44px">افزودن به سبد</button>
         <button class="btn btn--line" type="button" data-demo-toast="کالا از علاقه‌مندی‌هایتان برداشته شد." aria-label="حذف از علاقه‌مندی‌ها">${icon('trash')}</button>
       </div></article>`;
@@ -350,7 +413,7 @@ function favorites() {
   <div class="favgrid">${favs.map(card).join('')}</div>
   <div class="alert alert--info mt"><span>${icon('truck')} <strong>یادآوری ارسال:</strong> خرید بالای ۵ میلیون تومان ارسال رایگان دارد و خرید کمتر، پس‌کرایه است. بیشتر کالاهای این فهرست به‌تنهایی هم ارسال رایگان دارند.</span></div>
   ${pager(1, 1)}`;
-  return accountShell({ title: 'علاقه‌مندی‌ها', active: 'account/favorites/', body });
+  return subPage('علاقه‌مندی‌ها', 'account/favorites/', body);
 }
 
 /* ================= مقایسه ================= */
@@ -382,7 +445,7 @@ function compare() {
     </tbody></table></div>
   <p class="small muted mt-s">قیمت و موجودی هر کالا زنده است و از پیشنهاد فروشنده‌های همان کالا خوانده می‌شود. ارسال هر سه کالا رایگان است، چون مبلغشان بالای ۵ میلیون تومان است.</p>
   <div class="alert alert--info mt"><span>${icon('scale')} <strong>پیشنهاد ما:</strong> اگر فضای آشپزخانه‌تان بزرگ است، یخچال ساید بای ساید اسنوا گنجایش بیشتری دارد. برای بودجه‌ی کمتر، یخچال دوو همان کار را با قیمت پایین‌تری انجام می‌دهد.</span></div>`;
-  return accountShell({ title: 'مقایسه‌ی کالاها', active: 'account/compare/', body });
+  return subPage('مقایسه‌ی کالاها', 'account/compare/', body);
 }
 
 /* ================= باشگاه ================= */
@@ -435,7 +498,7 @@ function club() {
     </div>
   </div>
   <h2 class="st">تاریخچه‌ی امتیاز و کش‌بک</h2>
-  <div class="tbl-wrap"><table class="tbl">
+  <div class="tbl-wrap"><table class="tbl ac-tx-table ac-club-table">
     <thead><tr><th>تاریخ</th><th>دلیل</th><th>امتیاز</th><th>کش‌بک کیف پول</th><th>وضعیت</th></tr></thead>
     <tbody>
       <tr><td>۱۱ آذر ۱۴۰۵</td><td>خرید یخچال ساید بای ساید اسنوا، سفارش DS-10482</td><td class="plus">+${fa(920)}</td><td class="plus">+${toman(500000)}</td><td>${badge('در انتظار قطعی شدن', 'warn')}</td></tr>
@@ -445,7 +508,7 @@ function club() {
       <tr><td>۵ آذر ۱۴۰۵</td><td>استفاده از امتیاز در سفارش فرش</td><td class="minus">−${fa(65)}</td><td>ـ</td><td>${badge('خرج شد')}</td></tr>
       <tr><td>۳ آذر ۱۴۰۵</td><td>مأموریت کامل کردن پروفایل و نظر تأییدشده</td><td class="plus">+${fa(25)}</td><td>ـ</td><td>${badge('قطعی شد', 'ok')}</td></tr>
     </tbody></table></div>`;
-  return accountShell({ title: 'باشگاه مشتریان من', active: 'account/club/', body });
+  return subPage('باشگاه مشتریان من', 'account/club/', body);
 }
 
 /* ================= کیف پول ================= */
@@ -472,7 +535,7 @@ function wallet() {
     </div>
   </div>
   <h2 class="st">تراکنش‌های کیف پول</h2>
-  <div class="tbl-wrap"><table class="tbl">
+  <div class="tbl-wrap"><table class="tbl ac-tx-table ac-wallet-table">
     <thead><tr><th>تاریخ</th><th>دلیل</th><th>مبلغ</th><th>مانده پس از تراکنش</th></tr></thead>
     <tbody>
       <tr><td>۹ آذر ۱۴۰۵</td><td>پرداخت بخشی از سفارش یخچال اسنوا، DS-10482</td><td class="minus">−${toman(200000)}</td><td>${toman(680000)}</td></tr>
@@ -481,7 +544,7 @@ function wallet() {
       <tr><td>۷ آذر ۱۴۰۵</td><td>شارژ کیف پول از درگاه بانکی</td><td class="plus">+${toman(200000)}</td><td>${toman(200000)}</td></tr>
     </tbody></table></div>
   <div class="alert alert--info mt"><span>${icon('info')} <strong>برداشت از کیف پول</strong> به شبای هم‌نام خودتان و پس از تأیید هویت سطح ۲ انجام می‌شود و حداکثر تا ۳ روز کاری می‌نشیند. برای فعال کردنش از <a class="link" href="${url('account/profile/')}">پروفایل</a> کد ملی و تاریخ تولدتان را ثبت کنید.</span></div>`;
-  return accountShell({ title: 'کیف پول', active: 'account/wallet/', body });
+  return subPage('کیف پول', 'account/wallet/', body);
 }
 
 /* ================= کارت هدیه ================= */
@@ -521,7 +584,7 @@ function giftCards() {
       <p class="small muted mt-s">اگر سفارشی را که با کارت هدیه پرداخته‌اید برگردانید، مبلغ کارت به همان کارت برمی‌گردد.</p>
     </div>
   </div>`;
-  return accountShell({ title: 'کارت هدیه‌های من', active: 'account/gift-cards/', body });
+  return subPage('کارت هدیه‌های من', 'account/gift-cards/', body);
 }
 
 /* ================= نظرها و پرسش‌ها ================= */
@@ -566,13 +629,13 @@ function reviews() {
       <p class="mt-s"><strong style="color:var(--navy)">پرسش شما:</strong> نور لوستر برای پذیرایی ۳۰ متری کافی است یا آباژور هم لازم می‌شود؟</p>
       <p class="small muted mt-s">پرسیده‌شده در ۱۲ آذر ۱۴۰۵ · فروشنده تا ۴۸ ساعت پاسخ می‌دهد و خبرتان می‌کنیم. ${badge('منتظر پاسخ فروشنده', 'warn')}</p>
     </article>`)}`;
-  return accountShell({ title: 'نظرها و پرسش‌های من', active: 'account/reviews/', body });
+  return subPage('نظرها و پرسش‌های من', 'account/reviews/', body);
 }
 
 /* ================= تیکت‌ها ================= */
 function tickets() {
-  const ticket = (id, t, when, status, kind) => `<article class="ocard" style="margin-bottom:10px;padding:16px 18px">
-    <div class="row row--between"><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy)">${t}</strong>${badge(status, kind)}</div>
+  const ticket = (id, t, when, status, kind) => `<article class="ocard ac-ticket" style="margin-bottom:10px;padding:16px 18px">
+    <div class="row row--between"><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy)"><a href="#ticket-thread">${t}</a></strong>${badge(status, kind)}</div>
     <p class="small muted mt-s">شماره‌ی پیگیری: <span class="lat" dir="ltr">${id}</span> · ${when}</p></article>`;
   const body = `${head('تیکت و پشتیبانی', 'پشتیبانی دوسر سود شبانه‌روزی و همه‌ی روزهای هفته پاسخ‌گوی شماست: تلفن، گفت‌وگوی آنلاین و تیکت.')}
   <div class="alert alert--ok mb"><span>${icon('phone')} <strong>اگر عجله دارید</strong> با <a class="link" href="tel:+982182804980">۰۲۱-۸۲۸۰۴۹۸۰</a> تا ۸۴ تماس بگیرید؛ هر ساعت از شبانه‌روز پاسخ می‌دهیم.</span></div>
@@ -582,7 +645,7 @@ function tickets() {
       ${ticket('TK-8841', 'زمان تحویل مبل راحتی', '۱۲ آذر ۱۴۰۵', 'پاسخ داده شد', 'ok')}
       ${ticket('TK-8790', 'پرسش درباره‌ی خرید اقساطی یخچال', '۹ آذر ۱۴۰۵', 'بسته شد', '')}
       ${ticket('TK-8712', 'تغییر بازه‌ی تحویل سفارش فرش', '۳ آذر ۱۴۰۵', 'بسته شد', '')}
-      <div class="card mt">
+      <div class="card mt" id="ticket-thread">
         <h2 style="font-size:18px;margin-bottom:12px">گفت‌وگوی تیکت TK-8841</h2>
         <div class="thread">
           <p class="bubble bubble--me">سلام، مبل راحتی را برای خانه‌ی اصفهان سفارش داده‌ام. روز تحویلش مشخص شده است؟ چون باید آن روز خانه باشیم.</p>
@@ -618,7 +681,7 @@ function tickets() {
       </form>
     </div>
   </div>`;
-  return accountShell({ title: 'تیکت و پشتیبانی', active: 'account/tickets/', body });
+  return subPage('تیکت و پشتیبانی', 'account/tickets/', body);
 }
 
 /* ================= اعلان‌ها ================= */
@@ -648,7 +711,7 @@ function notifications() {
     ${sw('افت قیمت علاقه‌مندی‌ها', 'وقتی کالای ذخیره‌شده‌تان ارزان‌تر شود', true)}
     ${sw('خبرنامه و پیشنهادها', 'پیشنهادهای شگفت‌انگیز و جشنواره‌ها، فقط با اجازه‌ی شما', false)}
   </div>`;
-  return accountShell({ title: 'اعلان‌ها', active: 'account/notifications/', body });
+  return subPage('اعلان‌ها', 'account/notifications/', body);
 }
 
 /* ================= پروفایل ================= */
@@ -660,7 +723,7 @@ function profile() {
         <div><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);font-size:18px">سارا محمدی</strong>
         <div class="small muted">عضو باشگاه نقره‌ای از آذر ۱۴۰۵</div></div>
         <button class="btn btn--line" type="button" data-demo-toast="عکس پروفایل شما به‌روز شد." style="margin-right:auto">تغییر عکس</button></div>
-      <form data-demo-form data-toast="اطلاعات پروفایل شما ذخیره شد.">
+      <form id="pf-form" data-demo-form data-toast="اطلاعات پروفایل شما ذخیره شد.">
         <div class="grid grid--2">
           <div class="field"><label for="pf-name">نام</label><input class="input" id="pf-name" value="سارا"></div>
           <div class="field"><label for="pf-family">نام خانوادگی</label><input class="input" id="pf-family" value="محمدی"></div>
@@ -682,7 +745,7 @@ function profile() {
           <div><strong>خبرنامه‌ی دوسر سود</strong><span class="small muted">پیشنهادهای شگفت‌انگیز و راهنمای چیدن خانه، هفته‌ای یک بار</span></div>
           <label class="switch"><input type="checkbox" checked aria-label="خبرنامه"><span class="tr"></span></label>
         </div>
-        <button class="btn btn--primary mt" type="submit">ذخیره‌ی اطلاعات</button>
+        <button class="btn btn--primary ac-hide-m mt" type="submit">ذخیره‌ی اطلاعات</button>
       </form>
     </div>
     <div>
@@ -705,8 +768,9 @@ function profile() {
         </div>
       </div>
     </div>
-  </div>`;
-  return accountShell({ title: 'پروفایل و تنظیمات', active: 'account/profile/', body });
+  </div>
+  <div class="m-actionbar"><button class="btn btn--primary" type="submit" form="pf-form">ذخیره‌ی اطلاعات</button></div>`;
+  return subPage('پروفایل و تنظیمات', 'account/profile/', body);
 }
 
 /* ================= امنیت ================= */
@@ -721,7 +785,7 @@ function security() {
   <div class="grid grid--2">
     <div class="card">
       <h2 style="font-size:18px;margin-bottom:12px">تغییر رمز عبور</h2>
-      <form data-demo-form data-toast="رمز عبور شما عوض شد و نشست‌های دیگر بسته شد.">
+      <form id="sc-form" data-demo-form data-toast="رمز عبور شما عوض شد و نشست‌های دیگر بسته شد.">
         <div class="field"><label for="sc-current">رمز فعلی</label>
           <input class="input" id="sc-current" type="password" autocomplete="current-password"></div>
         <div class="field"><label for="sc-new">رمز تازه</label>
@@ -729,7 +793,7 @@ function security() {
           <p class="hint">دست‌کم ۸ کاراکتر، با حرف و رقم. با عوض شدن رمز، نشست‌های دیگر بسته می‌شود.</p></div>
         <div class="field"><label for="sc-again">تکرار رمز تازه</label>
           <input class="input" id="sc-again" type="password" autocomplete="new-password"></div>
-        <button class="btn btn--primary" type="submit">تغییر رمز عبور</button>
+        <button class="btn btn--primary ac-hide-m" type="submit">تغییر رمز عبور</button>
       </form>
       <hr class="divider">
       <div class="switch-row">
@@ -758,8 +822,9 @@ function security() {
         <button class="btn btn--line" type="button" data-close>نه، بمانم</button>
       </div>
     </div>
-  </div>`;
-  return accountShell({ title: 'امنیت و رمز عبور', active: 'account/security/', body });
+  </div>
+  <div class="m-actionbar"><button class="btn btn--primary" type="submit" form="sc-form">تغییر رمز عبور</button></div>`;
+  return subPage('امنیت و رمز عبور', 'account/security/', body);
 }
 
 export default {

@@ -1,7 +1,11 @@
 // صفحه‌های خریدار دوسر سود: آرشیوها، آریس، جهیزیه، سبد و تسویه، ورود، مجله و لندینگ‌ها
-import { shell, bareShell, url, img, icon, eyebrow, crumbs, productCard, productGrid,
-  shopCard, brandCard, postCard, pager, filters, sortBar, emptyState, statCard, badge, stars } from '../lib.mjs';
+import { shell, url, img, icon, eyebrow, crumbs, productCard, productGrid,
+  shopCard, brandCard, postCard, pager, filters, sortBar, emptyState, statCard, badge, stars, sheet } from '../lib.mjs';
 import { CATS, BRANDS, SELLERS, PRODUCTS, POSTS, ORDERS, fa, toman, sellerById, productById, catBySlug } from '../data.mjs';
+/* خانه، دسته‌بندی و کالا در 00-reference.mjs هستند و آن فایل مال این گروه نیست؛
+   نسخه‌ی موبایل آن سه صفحه پایین همین فایل، روی خروجی همان قالب‌ها سوار می‌شود
+   (نشانه‌گذاری فقط‌موبایل با کلاس b-m که در دسکتاپ پنهان است). */
+import refPages from './00-reference.mjs';
 
 const STYLE = `<style>
 .arch-grid{grid-template-columns:repeat(3,1fr)}
@@ -72,6 +76,114 @@ const discounted = PRODUCTS.filter(p => p.off);
 const byReviews = [...PRODUCTS].sort((a, b) => b.reviews - a.reviews);
 const fresh = [...PRODUCTS].reverse();
 
+/* ---------- ابزارهای موبایل فهرست کالا (فقط موبایل، کلاس b-m) ---------- */
+const SORTS = [['pop', 'پربازدیدترین'], ['cheap', 'ارزان‌ترین'], ['exp', 'گران‌ترین'], ['rate', 'بیشترین امتیاز']];
+const sortSheet = sheet({
+  id: 'b-sort-sheet', title: 'مرتب‌سازی',
+  body: `<div class="b-sort-opts">${SORTS.map(([k, t], i) =>
+    `<button type="button" class="b-sort-opt${i === 0 ? ' on' : ''}" data-sort="${k}" data-close-sheet><span>${t}</span>${icon('check')}</button>`).join('')}</div>`,
+});
+/* فیلتر سریع برای فهرست‌هایی که سایدبار فیلتر ندارند (فروشگاه، پیشنهادها، کمپین) */
+const quickFilterSheet = sheet({
+  id: 'b-filter-sheet', title: 'فیلترها',
+  body: `<div class="b-qfilter">
+    ${[['discount', 'فقط کالاهای تخفیف‌دار'], ['instalment', 'قابل خرید اقساطی'], ['aris', 'قابل دیدن با آریس']]
+      .map(([k, t]) => `<label class="check"><input type="checkbox" data-qfilter="${k}"><span class="box"></span>${t}</label>`).join('')}
+  </div>`,
+  foot: `<div class="b-filter-foot"><button type="button" class="btn btn--line" data-clear-filters>حذف همه</button>
+    <button type="button" class="btn btn--primary" data-close-sheet data-filter-apply>مشاهده‌ی کالاها</button></div>`,
+});
+/* نوار چسبان فیلتر و مرتب‌سازی زیر هدر فشرده؛ filterMode: aside یعنی سایدبار فیلتر، sheet یعنی فیلتر سریع */
+const listBar = (count, filterMode = 'aside') => `<div class="b-m b-listbar">
+  <button type="button" class="b-listbar__btn" ${filterMode === 'aside' ? 'data-open-filters' : 'data-open-sheet="b-filter-sheet"'}>${icon('filter')} فیلتر</button>
+  <span class="b-listbar__sep" aria-hidden="true"></span>
+  <button type="button" class="b-listbar__btn" data-open-sheet="b-sort-sheet">${icon('layers')} مرتب‌سازی: <strong data-sort-label>پربازدیدترین</strong></button>
+  <span class="b-listbar__count" data-list-count>${fa(count)} کالا</span>
+</div>`;
+const loadMore = `<div class="b-m b-loadmore"><button type="button" class="btn btn--line btn--block" data-load-more>بارگذاری کالاهای بیشتر</button></div>`;
+/* دکمه‌های ثابت پایین باتم‌شیت فیلتر سایدباری */
+const filterFoot = n => `<div class="b-m b-filter-foot">
+  <button type="button" class="btn btn--line" data-clear-filters>حذف همه</button>
+  <button type="button" class="btn btn--primary" data-filter-apply>مشاهده‌ی ${fa(n)} کالا</button>
+</div>`;
+const filtersWithFoot = (activeCat, n) => filters(activeCat).replace('</aside>', filterFoot(n) + '</aside>');
+
+/* رفتار مشترک فهرست‌ها: شمارنده‌ی فیلتر، حذف همه، فیلتر سریع، برچسب مرتب‌سازی، بارگذاری بیشتر */
+const ARCHIVE_JS = `<script>
+(function () {
+  var grid = document.querySelector('[data-archive-grid]');
+  if (!grid) return;
+  var fa = function (n) { return Number(n).toLocaleString('fa-IR'); };
+  function shown() { return [...grid.querySelectorAll('.pc')].filter(function (c) { return !c.hidden; }).length; }
+  function upd() {
+    document.querySelectorAll('[data-filter-apply]').forEach(function (b) {
+      b.textContent = 'مشاهده‌ی ' + fa(shown()) + ' کالا';
+    });
+    var lc = document.querySelector('[data-list-count]');
+    if (lc) lc.textContent = fa(shown()) + ' کالا';
+  }
+  function revealAll() {
+    grid.classList.add('b-show-all');
+    var lm = document.querySelector('[data-load-more]');
+    if (lm) lm.closest('.b-loadmore').hidden = true;
+  }
+  /* فیلتر سریع (صفحه‌های بدون سایدبار) */
+  function applyQuick() {
+    var flags = [...document.querySelectorAll('[data-qfilter]:checked')].map(function (i) { return i.dataset.qfilter; });
+    grid.querySelectorAll('.pc').forEach(function (c) {
+      var p = (window.DATA && window.DATA.products.find(function (x) { return x.name === c.dataset.name; })) || {};
+      var ok = true;
+      if (flags.includes('instalment') && p.tag !== 'خرید اقساطی') ok = false;
+      if (flags.includes('discount') && !p.off) ok = false;
+      if (flags.includes('aris') && p.tag !== 'آریس') ok = false;
+      c.hidden = !ok;
+    });
+    var empty = document.querySelector('[data-archive-empty]');
+    if (empty) empty.hidden = shown() > 0;
+  }
+  document.querySelectorAll('[data-qfilter]').forEach(function (i) {
+    i.addEventListener('change', function () { applyQuick(); revealAll(); upd(); });
+  });
+  document.querySelectorAll('[data-filter-cat],[data-filter-flag],input[name=fr]').forEach(function (i) {
+    i.addEventListener('change', function () { setTimeout(function () { revealAll(); upd(); }, 0); });
+  });
+  var priceBtn = document.querySelector('[data-apply-price]');
+  if (priceBtn) priceBtn.addEventListener('click', function () { setTimeout(function () { revealAll(); upd(); }, 0); });
+  document.querySelectorAll('[data-clear-filters]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('[data-filter-cat],[data-filter-flag],[data-qfilter]').forEach(function (i) { i.checked = false; });
+      document.querySelectorAll('[data-price-min],[data-price-max]').forEach(function (i) { i.value = ''; });
+      var all = document.querySelector('input[name=fr][value="0"]');
+      if (all) all.checked = true;
+      var any = document.querySelector('[data-filter-cat]');
+      if (any) any.dispatchEvent(new Event('change'));
+      applyQuick(); revealAll(); upd();
+      if (window.toast) toast('همه‌ی فیلترها برداشته شد.', 'ok');
+    });
+  });
+  document.querySelectorAll('[data-filter-apply]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.getElementById('filters');
+      if (f) f.classList.remove('on');
+      if (window.closeSheet) window.closeSheet();
+    });
+  });
+  var SORT_LABELS = { pop: 'پربازدیدترین', cheap: 'ارزان‌ترین', exp: 'گران‌ترین', rate: 'بیشترین امتیاز' };
+  document.querySelectorAll('[data-sort]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var lbl = document.querySelector('[data-sort-label]');
+      if (lbl && SORT_LABELS[a.dataset.sort]) lbl.textContent = SORT_LABELS[a.dataset.sort];
+    });
+  });
+  var lm = document.querySelector('[data-load-more]');
+  if (lm) lm.addEventListener('click', function () {
+    revealAll();
+    if (window.toast) toast('کالاهای بیشتری بارگذاری شد.', 'ok');
+  });
+  upd();
+})();
+</script>`;
+
 const trustRow = `<ul class="b-trust">
   <li>${icon('refresh')}<strong>۷ روز مهلت بازگشت</strong><span>تا ۷ روز بعد از تحویل می‌توانید درخواست بازگشت بدهید.</span></li>
   <li>${icon('truck')}<strong>ارسال بالای ۵ میلیون رایگان</strong><span>زیر این مبلغ، هزینه‌ی ارسال پس‌کرایه است.</span></li>
@@ -85,27 +197,29 @@ const acc = (items, openFirst = true) => `<div class="acc">${items.map(([q, a], 
     <div class="acc__body">${a}</div>
   </div>`).join('')}</div>`;
 
-const chips = (list, href) => `<div class="row mb" style="gap:8px">${list.map((t, i) =>
+const chips = (list, href) => `<div class="row mb b-chips" style="gap:8px">${list.map((t, i) =>
   `<a class="chip${i === 0 ? ' on' : ''}" href="${url(href)}">${t}</a>`).join('')}</div>`;
 
-function archive({ title, crumbTrail, head, list, count, chipList, chipHref, note, activeCat = '' }) {
-  const body = `${STYLE}<section class="page"><div class="wrap">
+function archive({ title, crumbTrail, head, list, count, chipList, chipHref, note, activeCat = '', pageClass = 'b-archive', extraScripts = '' }) {
+  const body = `${STYLE}<section class="page b-page ${pageClass}"><div class="wrap">
     ${crumbs(crumbTrail)}
     ${head}
     ${chipList ? chips(chipList, chipHref) : ''}
+    ${listBar(count)}
     <div class="archive">
-      ${filters(activeCat)}
+      ${filtersWithFoot(activeCat, list.length)}
       <div>
         ${sortBar(count)}
-        <div class="products arch-grid" data-archive-grid>${list.map(productCard).join('')}</div>
+        <div class="products arch-grid b-grid" data-archive-grid>${list.map(productCard).join('')}</div>
         <div data-archive-empty hidden class="mt">${emptyState('با این فیلترها کالایی پیدا نشد', 'یک یا دو فیلتر را بردارید تا کالاهای بیشتری ببینید.', 'دیدن همه‌ی کالاها', 'category/')}</div>
         ${pager(1, 6)}
+        ${loadMore}
         ${note ? `<div class="alert alert--info mt"><span>${note}</span></div>` : ''}
       </div>
     </div>
     ${trustRow}
-  </div></section>`;
-  return shell({ title, body });
+  </div>${sortSheet}</section>`;
+  return shell({ title, body, extraScripts: ARCHIVE_JS + extraScripts });
 }
 
 const pageHead = (h1, sub) => `<div class="page__head"><h1>${h1}</h1><p class="page__sub">${sub}</p></div>`;
@@ -113,8 +227,8 @@ const pageHead = (h1, sub) => `<div class="page__head"><h1>${h1}</h1><p class="p
 /* ---------- برند و فروشگاه ---------- */
 function brand() {
   const list = PRODUCTS.filter(p => p.brand === 'چوبینه');
-  const head = `<div class="card mb" style="padding:0;overflow:hidden"><div class="b-split" style="gap:0">
-    <div style="padding:36px 40px">
+  const head = `<div class="card mb b-brand-head" style="padding:0;overflow:hidden"><div class="b-split" style="gap:0">
+    <div class="b-brand-head__tx" style="padding:36px 40px">
       ${eyebrow('برند مبلمان و کالای خواب')}
       <h1 style="font-size:36px">چوبینه</h1>
       <p class="muted mt-s" style="line-height:1.95">مبل، میز ناهارخوری، تخت و کمد چوبینه با کلاف چوب راش و ضمانت ساخت. هر کالا را از فروشنده‌های مختلف ببینید و قیمت و زمان تحویلشان را کنار هم مقایسه کنید.</p>
@@ -134,7 +248,7 @@ function brand() {
 
 function brands() {
   const cats = ['همه‌ی برندها', ...new Set(BRANDS.map(b => b.cat))];
-  const body = `${STYLE}<section class="page"><div class="wrap">
+  const body = `${STYLE}<section class="page b-page b-brands"><div class="wrap">
     ${crumbs([['خانه', ''], ['برندها']])}
     ${pageHead('همه‌ی برندها', 'برند موردنظرتان را پیدا کنید و کالاهایش را از چند فروشنده کنار هم ببینید. قیمت، گارانتی و زمان تحویل هر فروشنده شفاف نوشته شده است.')}
     <div class="card mb">
@@ -144,8 +258,8 @@ function brands() {
       </form>
       <div class="b-tagcloud mt">${cats.map((c, i) => `<a class="chip${i === 0 ? ' on' : ''}" href="${url('brands/')}">${c}</a>`).join('')}</div>
     </div>
-    <div class="grid grid--4">${BRANDS.map(brandCard).join('')}</div>
-    <section class="sec" style="padding-bottom:0">
+    <div class="grid grid--4 b-brand-grid">${BRANDS.map(brandCard).join('')}</div>
+    <section class="sec b-rail-sec" style="padding-bottom:0">
       <div class="sec__head"><div><h2 style="font-size:26px">از برندهای پرطرفدار</h2>
       <p class="sec__note">چند کالا که این روزها بیشتر دیده می‌شوند.</p></div>
       <a class="link" href="${url('bestsellers/')}">پرفروش‌ها</a></div>
@@ -157,11 +271,11 @@ function brands() {
 }
 
 function shops() {
-  const body = `${STYLE}<section class="page"><div class="wrap">
+  const body = `${STYLE}<section class="page b-page b-shops"><div class="wrap">
     ${crumbs([['خانه', ''], ['فروشگاه‌ها']])}
     ${pageHead('همه‌ی فروشگاه‌ها', 'فروشنده‌های دوسر سود در تهران و اصفهان هستند. امتیاز هر فروشگاه از نظر خریداران خودش می‌آید و پیش از خرید، شرایط ارسال و گارانتی هر پیشنهاد را می‌بینید.')}
     ${chips(['همه‌ی شهرها', 'تهران', 'اصفهان'], 'shops/')}
-    <div class="grid grid--3">${SELLERS.map(shopCard).join('')}</div>
+    <div class="grid grid--3 b-shop-grid">${SELLERS.map(shopCard).join('')}</div>
     <div class="card mt"><div class="b-split">
       <div>
         <h2 style="font-size:24px">فروشنده‌ی کالای خانه هستید؟</h2>
@@ -179,11 +293,11 @@ function shops() {
 function shop() {
   const s = sellerById('s1');
   const list = PRODUCTS.filter(p => p.offers.some(o => o.seller === 's1')).slice(0, 8);
-  const body = `${STYLE}<section class="page"><div class="wrap">
+  const body = `${STYLE}<section class="page b-page b-shop"><div class="wrap">
     ${crumbs([['خانه', ''], ['فروشگاه‌ها', 'shops/'], [s.name]])}
-    <div class="card mb" style="padding:0;overflow:hidden">
-      <div class="b-img" style="border-radius:0"><img src="${img('shop.webp')}" alt="فروشگاه خانه‌ی سبز" style="aspect-ratio:4.4/1;min-height:170px"></div>
-      <div style="padding:28px 36px">
+    <div class="card mb b-shop-head" style="padding:0;overflow:hidden">
+      <div class="b-img b-shop-cover" style="border-radius:0"><img src="${img('shop.webp')}" alt="فروشگاه خانه‌ی سبز" style="aspect-ratio:4.4/1;min-height:170px"></div>
+      <div class="b-shop-head__tx" style="padding:28px 36px">
         <div class="row row--between" style="align-items:flex-start">
           <div class="row" style="align-items:flex-start">
             <span class="avatar" style="width:64px;height:64px;font-size:26px">${s.initial}</span>
@@ -193,9 +307,9 @@ function shop() {
               <div class="row mt-s" style="gap:8px">${badge('فروشنده‌ی تأییدشده', 'ok')}${badge(s.ship)}${badge('پاسخ‌گویی سریع')}</div>
             </div>
           </div>
-          <button class="btn btn--line" type="button" data-demo-toast="پیام شما برای فروشگاه ثبت شد. پاسخش برایتان پیامک می‌شود.">${icon('msg')} پیام به فروشگاه</button>
+          <button class="btn btn--line b-shop-msg" type="button" data-demo-toast="پیام شما برای فروشگاه ثبت شد. پاسخش برایتان پیامک می‌شود.">${icon('msg')} پیام به فروشگاه</button>
         </div>
-        <div class="grid grid--4 mt">
+        <div class="grid grid--4 mt b-shop-stats">
           ${statCard('امتیاز خریداران', fa(s.rating) + ' از ۵', fa(s.reviews) + ' نظر ثبت‌شده')}
           ${statCard('شهر فروشگاه', s.city, s.ship)}
           ${statCard('زمان آماده‌سازی', '۱ تا ۳ روز کاری', 'برای بیشتر کالاها')}
@@ -209,9 +323,12 @@ function shop() {
       <button type="button" role="tab" class="tab" data-panel="shop-reviews">نظر خریداران (${fa(s.reviews)})</button>
     </div>
     <div data-tab-panel="shop-products" class="mt">
+      ${listBar(list.length, 'sheet')}
       ${sortBar(list.length)}
-      <div class="products" data-archive-grid>${list.map(productCard).join('')}</div>
+      <div class="products b-grid" data-archive-grid>${list.map(productCard).join('')}</div>
+      <div data-archive-empty hidden class="mt">${emptyState('با این فیلترها کالایی پیدا نشد', 'یک یا دو فیلتر را بردارید تا کالاهای بیشتری ببینید.', 'دیدن همه‌ی کالاها', 'category/')}</div>
       ${pager(1, 4)}
+      ${loadMore}
     </div>
     <div data-tab-panel="shop-about" class="card mt" hidden>
       <h2 style="font-size:21px;margin-bottom:12px">درباره‌ی خانه‌ی سبز</h2>
@@ -234,27 +351,118 @@ function shop() {
           <p class="muted" style="line-height:1.95">${t}</p></div>`).join('')}
     </div>
     ${trustRow}
-  </div></section>`;
-  return shell({ title: s.name, body });
+  </div>${sortSheet}${quickFilterSheet}</section>`;
+  return shell({ title: s.name, body, extraScripts: ARCHIVE_JS });
 }
 
 /* ---------- جست‌وجو و آرشیوهای ویژه ---------- */
+/* صفحه‌ی نتایج، واژه‌ی جست‌وجو را از پارامتر q نشانی می‌خواند و نشان می‌دهد؛
+   اگر کالایی با آن واژه در داده‌ی نمونه باشد، همان‌ها در فهرست می‌نشینند. */
+const SEARCH_JS = `<script>
+(function () {
+  var q = (new URLSearchParams(location.search).get('q') || '').trim();
+  if (!q) return;
+  var h1 = document.querySelector('.b-search .page__head h1');
+  if (h1) h1.textContent = 'نتایج جست‌وجو برای «' + q + '»';
+  document.title = 'نتایج جست‌وجوی ' + q + ' | دوسر سود';
+  var grid = document.querySelector('[data-archive-grid]');
+  if (!grid || !window.DATA) return;
+  var norm = function (s) { return String(s).replace(/ي/g, 'ی').replace(/ك/g, 'ک').toLowerCase(); };
+  var hits = window.DATA.products.filter(function (p) {
+    return norm(p.name + ' ' + p.brand).includes(norm(q));
+  });
+  var fa = function (n) { return Number(n).toLocaleString('fa-IR'); };
+  if (!hits.length) {
+    grid.innerHTML = '';
+    var empty = document.querySelector('[data-archive-empty]');
+    if (empty) {
+      empty.hidden = false;
+      var h = empty.querySelector('h3'); if (h) h.textContent = 'برای «' + q + '» کالایی پیدا نشد';
+      var t = empty.querySelector('p'); if (t) t.textContent = 'واژه‌ی دیگری را امتحان کنید یا از دسته‌بندی‌ها کالای موردنظرتان را پیدا کنید.';
+    }
+  } else {
+    grid.innerHTML = hits.map(function (p) {
+      var n = p.offers.length;
+      return '<article class="pc" data-cat="' + p.cat + '" data-price="' + p.price + '" data-rating="' + p.rating + '" data-name="' + p.name + '">'
+        + '<div class="pc__img"><a href="../product/" aria-label="' + p.name + '"><img src=../assets/img/' + p.img + ' alt="" loading="lazy"></a>'
+        + (p.tag ? '<span class="tag">' + p.tag + '</span>' : '')
+        + (p.off ? '<span class="pc__off">٪' + fa(p.off) + ' تخفیف</span>' : '')
+        + '<button class="pc__fav" type="button" data-fav aria-label="افزودن به علاقه‌مندی‌ها"></button></div>'
+        + '<h3><a href="../product/">' + p.name + '</a></h3>'
+        + '<p class="pc__rate"><span class="stars" aria-hidden="true">★★★★★</span><span>' + fa(p.rating) + ' (' + fa(p.reviews) + ' نظر)</span></p>'
+        + '<p class="pc__sellers">' + fa(n) + ' فروشنده این کالا را ' + (n === 1 ? 'دارد' : 'دارند') + '</p>'
+        + (p.old ? '<p class="pc__old">' + fa(p.old) + '</p>' : '')
+        + '<p class="pc__price"><small>' + (n > 1 ? 'از ' : '') + '</small>' + fa(p.price) + ' <small>تومان</small></p>'
+        + '<a class="pc__btn" href="../product/">' + (n > 1 ? 'مقایسه‌ی فروشنده‌ها' : 'دیدن کالا') + '</a></article>';
+    }).join('');
+    grid.classList.add('b-show-all');
+    var lm = document.querySelector('[data-load-more]');
+    if (lm) lm.closest('.b-loadmore').hidden = true;
+  }
+  var lc = document.querySelector('[data-list-count]');
+  if (lc) lc.textContent = fa(hits.length) + ' کالا';
+  var bar = document.querySelector('.archive__bar .muted');
+  if (bar) bar.textContent = fa(hits.length) + ' کالا';
+  /* مرتب‌سازی و فیلتر روی کارت‌های تازه‌ی نتیجه‌ها هم کار کند */
+  document.querySelectorAll('[data-sort]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var key = a.dataset.sort;
+      [...grid.querySelectorAll('.pc')].sort(function (x, y) {
+        return key === 'cheap' ? x.dataset.price - y.dataset.price
+          : key === 'exp' ? y.dataset.price - x.dataset.price
+          : key === 'rate' ? y.dataset.rating - x.dataset.rating : 0;
+      }).forEach(function (c) { grid.appendChild(c); });
+    });
+  });
+  function applyFilters() {
+    var cats = [...document.querySelectorAll('[data-filter-cat]:checked')].map(function (i) { return i.dataset.filterCat; });
+    var flags = [...document.querySelectorAll('[data-filter-flag]:checked')].map(function (i) { return i.dataset.filterFlag; });
+    var min = Number((document.querySelector('[data-price-min]') || {}).value?.replace(/[^0-9]/g, '')) || 0;
+    var max = Number((document.querySelector('[data-price-max]') || {}).value?.replace(/[^0-9]/g, '')) || Infinity;
+    var rate = Number((document.querySelector('input[name=fr]:checked') || {}).value) || 0;
+    var shown = 0;
+    grid.querySelectorAll('.pc').forEach(function (c) {
+      var p = window.DATA.products.find(function (x) { return x.name === c.dataset.name; }) || {};
+      var ok = true;
+      if (cats.length && !cats.includes(c.dataset.cat)) ok = false;
+      if (Number(c.dataset.price) < min || Number(c.dataset.price) > max) ok = false;
+      if (Number(c.dataset.rating) < rate) ok = false;
+      if (flags.includes('instalment') && p.tag !== 'خرید اقساطی') ok = false;
+      if (flags.includes('discount') && !p.off) ok = false;
+      if (flags.includes('aris') && p.tag !== 'آریس') ok = false;
+      c.hidden = !ok; if (ok) shown++;
+    });
+    var empty = document.querySelector('[data-archive-empty]');
+    if (empty && hits.length) empty.hidden = shown > 0;
+    if (lc) lc.textContent = fa(shown) + ' کالا';
+    document.querySelectorAll('[data-filter-apply]').forEach(function (b) {
+      b.textContent = 'مشاهده‌ی ' + fa(shown) + ' کالا';
+    });
+  }
+  document.querySelectorAll('[data-filter-cat],[data-filter-flag],input[name=fr]').forEach(function (i) {
+    i.addEventListener('change', applyFilters);
+  });
+  var pb = document.querySelector('[data-apply-price]');
+  if (pb) pb.addEventListener('click', applyFilters);
+})();
+</script>`;
+
 function search() {
   const list = [PRODUCTS[0], PRODUCTS[18], PRODUCTS[1], PRODUCTS[14], PRODUCTS[2], PRODUCTS[12]];
   return archive({
     title: 'نتایج جست‌وجوی یخچال',
     crumbTrail: [['خانه', ''], ['جست‌وجو']],
     head: `${pageHead('نتایج جست‌وجو برای «یخچال»', 'یخچال و فریزرهای چند فروشنده را کنار هم ببینید. اگر دنبال مدل یا برند خاصی هستید، از فیلترها کمک بگیرید.')}
-      <div class="row mb" style="gap:8px"><span class="small muted">جست‌وجوهای مرتبط:</span>
+      <div class="row mb b-chips" style="gap:8px"><span class="small muted b-chips__lbl">جست‌وجوهای مرتبط:</span>
       ${['یخچال دوقلو', 'یخچال اسنوا', 'فریزر', 'یخچال ساید بای ساید'].map(t =>
-        `<a class="chip" href="${url('search/')}">${t}</a>`).join('')}</div>`,
-    list, count: 46, activeCat: 'appliances',
+        `<a class="chip" href="${url('search/')}?q=${encodeURIComponent(t)}">${t}</a>`).join('')}</div>`,
+    list, count: 46, activeCat: 'appliances', pageClass: 'b-archive b-search', extraScripts: SEARCH_JS,
     note: 'کالای موردنظرتان را پیدا نکردید؟ با پشتیبانی ۲۴ ساعته در میان بگذارید تا راهنمایی‌تان کنیم: ۰۲۱-۸۲۸۰۴۹۸۰ تا ۸۴.',
   });
 }
 
 function offers() {
-  const body = `${STYLE}<section class="page"><div class="wrap">
+  const body = `${STYLE}<section class="page b-page b-offers"><div class="wrap">
     ${crumbs([['خانه', ''], ['پیشنهادهای شگفت‌انگیز']])}
     <div class="b-hero">
       ${eyebrow('تخفیف‌های زمان‌دار', true)}
@@ -266,13 +474,16 @@ function offers() {
       </div>
     </div>
     ${chips(['همه‌ی پیشنهادها', 'لوازم خانگی بزرگ', 'مبلمان', 'فرش', 'آشپزخانه', 'کالای خواب'], 'offers/')}
+    ${listBar(discounted.length, 'sheet')}
     ${sortBar(discounted.length)}
-    <div class="products" data-archive-grid>${discounted.slice(0, 8).map(productCard).join('')}</div>
+    <div class="products b-grid" data-archive-grid>${discounted.slice(0, 8).map(productCard).join('')}</div>
+    <div data-archive-empty hidden class="mt">${emptyState('با این فیلترها کالایی پیدا نشد', 'یک یا دو فیلتر را بردارید تا کالاهای بیشتری ببینید.', 'دیدن همه‌ی کالاها', 'category/')}</div>
     ${pager(1, 3)}
+    ${loadMore}
     <div class="alert alert--info mt"><span>تخفیف هر کالا از قیمت همان فروشنده کم شده است. خرید قسطی و ارسال رایگان بالای ۵ میلیون تومان برای این کالاها هم برقرار است.</span></div>
     ${trustRow}
-  </div></section>`;
-  return shell({ title: 'پیشنهادهای شگفت‌انگیز', body });
+  </div>${sortSheet}${quickFilterSheet}</section>`;
+  return shell({ title: 'پیشنهادهای شگفت‌انگیز', body, extraScripts: ARCHIVE_JS });
 }
 
 const discounts = () => archive({
@@ -302,7 +513,7 @@ const freshPage = () => archive({
 /* ---------- آریس ---------- */
 function aris() {
   const carpets = [PRODUCTS[8], PRODUCTS[9], PRODUCTS[3], PRODUCTS[15]];
-  const body = `${STYLE}<section class="page"><div class="wrap">
+  const body = `${STYLE}<section class="page b-page b-aris"><div class="wrap">
     ${crumbs([['خانه', ''], ['آریس']])}
     ${pageHead('آریس؛ فرش را در اتاق خودتان ببینید', 'از کف اتاقتان یک عکس بگیرید و فرش را با اندازه‌ی واقعی روی همان عکس ببینید. رنگ و اندازه را همان‌جا عوض کنید و وقتی مطمئن شدید، به سبد اضافه‌اش کنید.')}
     <div class="b-split" style="align-items:start">
@@ -351,9 +562,9 @@ function aris() {
       </div>
     </div>
 
-    <section class="sec" style="padding-bottom:24px">
+    <section class="sec b-steps-sec" style="padding-bottom:24px">
       <div class="sec__head"><h2 style="font-size:26px">آریس در سه قدم</h2></div>
-      <div class="grid grid--3">
+      <div class="grid grid--3 b-steps-grid">
         ${[['۱', 'عکس اتاق را بگیرید', 'از کف اتاق یک عکس بگیرید یا از گالری گوشی‌تان انتخاب کنید. مهمان هم می‌تواند آریس را امتحان کند.'],
            ['۲', 'فرش را انتخاب کنید', 'فرش، اندازه و رنگش را عوض کنید و چند فرش را روی یک عکس با هم مقایسه کنید.'],
            ['۳', 'با خیال راحت بخرید', 'تصویر چیدمان را برای خانواده بفرستید و فرش را با همان اندازه به سبد اضافه کنید.']]
@@ -362,7 +573,7 @@ function aris() {
       </div>
     </section>
 
-    <section class="sec sec--white" style="border-radius:var(--r-l);padding:44px 36px">
+    <section class="sec sec--white b-rail-sec b-aris-carpets" style="border-radius:var(--r-l);padding:44px 36px">
       <div class="sec__head"><div><h2 style="font-size:26px">فرش‌هایی که با آریس دیده می‌شوند</h2>
       <p class="sec__note">روی کارت هر فرش، نشان آریس را می‌بینید.</p></div>
       <a class="link" href="${url('category/')}">همه‌ی فرش‌ها</a></div>
@@ -407,7 +618,7 @@ function jahizieh() {
       ['سرویس روتختی', PRODUCTS[13], true]]],
   ];
   const total = rooms.flatMap(r => r[2]).reduce((s, [, p]) => s + p.price, 0);
-  const body = `${STYLE}<section class="page"><div class="wrap">
+  const body = `${STYLE}<section class="page b-page b-jahizieh"><div class="wrap">
     ${crumbs([['خانه', ''], ['چک‌لیست جهیزیه']])}
     ${pageHead('چک‌لیست جهیزیه، اتاق به اتاق', 'هر قلم را که خریدید تیک بزنید تا پیشرفت فهرستتان را ببینید. برای هر قلم یک کالای پیشنهادی گذاشته‌ایم؛ می‌توانید همان را به سبد اضافه کنید یا از میان فروشنده‌ها انتخاب دیگری داشته باشید.')}
     <div class="cart-layout">
@@ -454,6 +665,10 @@ function jahizieh() {
       </aside>
     </div>
     ${trustRow}
+  </div>
+  <div class="b-m m-actionbar">
+    <div class="m-actionbar__price"><small>جمع فهرست پیشنهادی</small><strong>${toman(total)}</strong></div>
+    <a class="btn btn--primary" href="${url('cart/')}">دیدن سبد و ادامه</a>
   </div></section>`;
   return shell({ title: 'چک‌لیست جهیزیه', body });
 }
@@ -490,7 +705,7 @@ function cartItem(p, n, sellerId) {
 function cart() {
   const points = Math.floor(cartTotal / 100000);
   const cashback = Math.min(Math.round(cartTotal * 0.02), 500000);
-  const body = `${STYLE}<section class="page"><div class="wrap">
+  const body = `${STYLE}<section class="page b-page b-cart"><div class="wrap">
     ${crumbs([['خانه', ''], ['سبد خرید']])}
     ${pageHead('سبد خرید شما', 'کالاهای چند فروشنده در یک سبد کنار هم‌اند و با یک تسویه خریده می‌شوند. هر فروشنده مرسوله‌ی خودش را جدا می‌فرستد و زمان تحویل هر مرسوله را پیش از پرداخت می‌بینید.')}
     <div class="cart-layout">
@@ -500,12 +715,12 @@ function cart() {
           <a href="${url('shop/')}">${s.name}</a> <span class="small muted" style="font-family:IRANSansX,Tahoma,sans-serif;font-weight:400">${s.city} · ${s.ship}</span></h2>
         ${items.map(([p, n]) => cartItem(p, n, sid)).join('')}`; }).join('')}
         <div class="alert alert--ok"><span>سبد شما به سقف ارسال رایگان رسیده است؛ ارسال این سفارش رایگان است. کالای حجیم پس‌کرایه ارسال می‌شود.</span></div>
-        <section class="sec" style="padding-bottom:0">
+        <section class="sec b-rail-sec b-cart-complement" style="padding-bottom:0">
           <div class="sec__head"><h2 style="font-size:24px">مکمل این خرید</h2></div>
           <div class="products arch-grid">${[PRODUCTS[7], PRODUCTS[11], PRODUCTS[8], PRODUCTS[2]].slice(0, 3).map(productCard).join('')}</div>
         </section>
       </div>
-      <aside class="card b-sticky" aria-label="خلاصه‌ی سبد">
+      <aside class="card b-sticky b-cart-summary" aria-label="خلاصه‌ی سبد">
         <h2 style="font-size:20px;margin-bottom:12px">خلاصه‌ی سبد</h2>
         <div class="price-line"><span>جمع قیمت کالاها</span><span>${toman(cartOld)}</span></div>
         <div class="price-line"><span>تخفیف کالاها</span><span class="free-ship">${toman(cartOld - cartTotal)}</span></div>
@@ -518,7 +733,7 @@ function cart() {
         <div class="price-line"><span>هزینه‌ی ارسال</span><span class="free-ship">رایگان</span></div>
         <div class="price-line total"><span>مبلغ قابل پرداخت</span><span>${toman(cartTotal)}</span></div>
         <p class="small muted">با این خرید ${fa(points)} امتیاز باشگاه می‌گیرید و ${toman(cashback)} بازگشت نقدی به کیف پولتان می‌نشیند.</p>
-        <a class="btn btn--primary btn--block mt" href="${url('checkout/')}">ادامه و تسویه</a>
+        <a class="btn btn--primary btn--block mt b-cart-cta" href="${url('checkout/')}">ادامه و تسویه</a>
         <a class="btn btn--line btn--block mt-s" href="${url('checkout/')}">خرید قسطی همین سبد</a>
         <hr class="divider">
         <ul class="small muted" style="display:grid;gap:8px">
@@ -528,14 +743,100 @@ function cart() {
         </ul>
       </aside>
     </div>
+  </div>
+  <div class="b-m m-actionbar">
+    <div class="m-actionbar__price"><small>مبلغ قابل پرداخت</small><strong>${toman(cartTotal)}</strong></div>
+    <a class="btn btn--primary" href="${url('checkout/')}">ادامه‌ی خرید</a>
   </div></section>`;
   return shell({ title: 'سبد خرید', body });
 }
 
 /* ---------- تسویه ---------- */
+/* رفتار موبایل تسویه: بخش‌های جمع‌شونده و انتخاب نشانی، شهر و بازه‌ی تحویل با باتم‌شیت.
+   فقط در عرض موبایل اجرا می‌شود تا فرم دسکتاپ دست‌نخورده بماند. */
+const CHECKOUT_JS = `<script>
+(function () {
+  if (window.innerWidth > 760) return;
+  /* بخش‌ها جمع‌شونده شوند: تیتر هر کارت دکمه‌ی باز و بسته شدن است */
+  document.querySelectorAll('.b-co-sec').forEach(function (card) {
+    var head = card.querySelector('h2');
+    if (!head) return;
+    var body = document.createElement('div');
+    body.className = 'b-co-body';
+    while (head.nextSibling) body.appendChild(head.nextSibling);
+    card.appendChild(body);
+    head.classList.add('b-co-head');
+    head.setAttribute('role', 'button');
+    head.setAttribute('tabindex', '0');
+    head.setAttribute('aria-expanded', 'true');
+    var toggle = function () {
+      var closed = card.classList.toggle('b-co-closed');
+      head.setAttribute('aria-expanded', String(!closed));
+    };
+    head.addEventListener('click', toggle);
+    head.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
+  function pickRow(rowSel, valSel, text) {
+    var v = document.querySelector(valSel);
+    if (v && text) v.textContent = text;
+  }
+  /* نشانی: گزینه‌های شیت، کارت نشانی متناظر را فعال می‌کنند */
+  document.querySelectorAll('[data-pick-addr]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var idx = Number(b.dataset.pickAddr);
+      document.querySelectorAll('.b-checkout .addr').forEach(function (a, i) {
+        a.classList.toggle('on', i === idx);
+      });
+      pickRow(null, '[data-addr-label]', b.dataset.addrLabel);
+      var sub = document.querySelector('[data-addr-sub]');
+      if (sub) sub.textContent = b.dataset.addrSub || '';
+      document.querySelectorAll('[data-pick-addr]').forEach(function (x) {
+        x.classList.toggle('on', x === b);
+      });
+      if (window.closeSheet) window.closeSheet();
+    });
+  });
+  var newAddrBtn = document.querySelector('[data-new-addr]');
+  if (newAddrBtn) newAddrBtn.addEventListener('click', function () {
+    var box = document.querySelector('.b-co-newaddr');
+    if (box) box.classList.add('open');
+    if (window.closeSheet) window.closeSheet();
+    var city = document.getElementById('co-addr');
+    if (city) setTimeout(function () { city.focus(); }, 350);
+  });
+  /* شهر */
+  document.querySelectorAll('[data-pick-city]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var sel = document.getElementById('co-city');
+      if (sel) sel.value = b.dataset.pickCity;
+      pickRow(null, '[data-city-label]', b.dataset.pickCity);
+      document.querySelectorAll('[data-pick-city]').forEach(function (x) {
+        x.classList.toggle('on', x === b);
+      });
+      if (window.closeSheet) window.closeSheet();
+    });
+  });
+  /* بازه‌ی تحویل: چیپ متناظر در فرم هم انتخاب می‌شود */
+  document.querySelectorAll('[data-pick-slot]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      pickRow(null, '[data-slot-label]', b.dataset.pickSlot);
+      document.querySelectorAll('[data-pick-slot]').forEach(function (x) {
+        x.classList.toggle('on', x === b);
+      });
+      document.querySelectorAll('.b-slot-chips .chip').forEach(function (c) {
+        c.classList.toggle('on', c.textContent.trim() === b.dataset.pickSlot);
+      });
+      if (window.closeSheet) window.closeSheet();
+    });
+  });
+})();
+</script>`;
+
 function checkout() {
   const points = Math.floor(cartTotal / 100000);
-  const body = `${STYLE}<section class="page"><div class="wrap">
+  const body = `${STYLE}<section class="page b-page b-checkout"><div class="wrap">
     ${crumbs([['خانه', ''], ['سبد خرید', 'cart/'], ['تسویه و پرداخت']])}
     ${pageHead('تسویه و پرداخت', 'نشانی، شیوه‌ی ارسال و روش پرداخت را همین‌جا کامل کنید. اگر مهمان هستید، ورودتان هم در همین صفحه انجام می‌شود و سبدتان به حسابتان منتقل می‌شود.')}
     <ol class="stepper" aria-label="گام‌های تسویه">
@@ -547,7 +848,7 @@ function checkout() {
     <form data-demo-form data-toast="سفارشتان ثبت شد و در حال رفتن به درگاه پرداخت هستید." data-goto="${url('payment-success/')}">
     <div class="cart-layout">
       <div>
-        <div class="card mb">
+        <div class="card mb b-co-sec">
           <h2 style="font-size:20px;margin-bottom:8px">۱. مشخصات و ورود</h2>
           <p class="muted mb">برای دیدن کالا و افزودن به سبد ورود لازم نیست. این‌جا با شماره‌ی موبایلتان وارد می‌شوید یا همان لحظه حسابتان ساخته می‌شود.</p>
           <div class="grid grid--2">
@@ -561,14 +862,26 @@ function checkout() {
           <p class="small muted mt-s">کد ملی فقط برای خرید قسطی یا فاکتور رسمی لازم است و در خرید نقدی معمولی خواسته نمی‌شود.</p>
         </div>
 
-        <div class="card mb">
+        <div class="card mb b-co-sec">
           <h2 style="font-size:20px;margin-bottom:16px">۲. نشانی تحویل</h2>
+          <button type="button" class="b-m b-pick-row" data-open-sheet="b-addr-sheet">
+            <span class="b-pick-row__ic">${icon('pin')}</span>
+            <span class="b-pick-row__tx"><strong data-addr-label>خانه</strong>
+            <small data-addr-sub>تهران، خیابان ولیعصر، کوچه‌ی نمونه، پلاک ۱۲، واحد ۳</small></span>
+            <span class="b-pick-row__go">تغییر نشانی</span>
+          </button>
           <label class="addr on"><span class="row row--between"><strong style="color:var(--navy)">خانه</strong>${badge('نشانی پیش‌فرض', 'ok')}</span>
             <span class="muted small" style="display:block;margin-top:6px">تهران، خیابان ولیعصر، کوچه‌ی نمونه، پلاک ۱۲، واحد ۳ · کد پستی ۱۴۱۵۸۴۳۲۱۰ · گیرنده: سارا محمدی</span></label>
           <label class="addr"><span class="row row--between"><strong style="color:var(--navy)">محل کار</strong></span>
             <span class="muted small" style="display:block;margin-top:6px">تهران، خیابان انقلاب، پلاک ۴۵، طبقه‌ی دوم · کد پستی ۱۳۱۴۶۷۵۸۹۰</span></label>
+          <button type="button" class="b-m b-pick-row" data-open-sheet="b-city-sheet">
+            <span class="b-pick-row__ic">${icon('home')}</span>
+            <span class="b-pick-row__tx"><strong>شهر تحویل</strong><small>فعلاً در تهران و اصفهان ارسال داریم.</small></span>
+            <span class="b-pick-row__go" data-city-label>تهران</span>
+          </button>
+          <div class="b-co-newaddr">
           <div class="grid grid--2 mt">
-            <div class="field"><label for="co-city">شهر</label>
+            <div class="field b-co-city-field"><label for="co-city">شهر</label>
               <select class="input" id="co-city"><option>تهران</option><option>اصفهان</option></select>
               <p class="hint">فعلاً در تهران و اصفهان ارسال داریم.</p></div>
             <div class="field"><label for="co-postal">کد پستی ۱۰ رقمی</label><input class="input" id="co-postal" inputmode="numeric" placeholder="کد پستی را بنویسید"></div>
@@ -576,9 +889,10 @@ function checkout() {
           <div class="field"><label for="co-addr">نشانی کامل</label><textarea class="input" id="co-addr" placeholder="محله، خیابان، کوچه، پلاک و واحد"></textarea></div>
           <div class="map-ph" role="img" aria-label="نقشه‌ی انتخاب نشانی"><span class="pin" aria-hidden="true"></span>
             <span style="margin-top:120px;background:#fff;padding:6px 16px;border-radius:20px">پین را روی نشانی‌تان بگذارید</span></div>
+          </div>
         </div>
 
-        <div class="card mb">
+        <div class="card mb b-co-sec">
           <h2 style="font-size:20px;margin-bottom:8px">۳. شیوه‌ی ارسال هر مرسوله</h2>
           <p class="muted mb">سفارش شما یک شماره دارد ولی هر فروشنده مرسوله‌ی خودش را جدا می‌فرستد. زمان تحویل هر مرسوله را این‌جا می‌بینید.</p>
           ${cartGroups.map(([sid, items], gi) => { const s = sellerById(sid); return `
@@ -593,12 +907,18 @@ function checkout() {
             <span class="small muted" style="display:block">تحویل زودتر، در اولین بازه‌ی آزاد. هزینه‌اش پیش از ثبت سفارش روشن است.</span></span>
             <strong class="num">${toman(250000)}</strong></label>`; }).join('')}
           <div class="field mt"><label>روز و بازه‌ی تحویل</label>
-            <div class="row" style="gap:8px">${['فردا ۹ تا ۱۲', 'فردا ۱۲ تا ۱۵', 'پس‌فردا ۹ تا ۱۲', 'پس‌فردا ۱۵ تا ۱۸'].map((t, i) =>
+            <button type="button" class="b-m b-pick-row" data-open-sheet="b-slot-sheet">
+              <span class="b-pick-row__ic">${icon('clock')}</span>
+              <span class="b-pick-row__tx"><strong data-slot-label>فردا ۹ تا ۱۲</strong>
+              <small>روز و بازه‌ی تحویل را انتخاب کنید.</small></span>
+              <span class="b-pick-row__go">تغییر بازه</span>
+            </button>
+            <div class="row b-slot-chips" style="gap:8px">${['فردا ۹ تا ۱۲', 'فردا ۱۲ تا ۱۵', 'پس‌فردا ۹ تا ۱۲', 'پس‌فردا ۱۵ تا ۱۸'].map((t, i) =>
               `<button type="button" class="chip${i === 0 ? ' on' : ''}" data-demo-toast="بازه‌ی تحویل ${t} انتخاب شد.">${t}</button>`).join('')}</div>
             <p class="hint">برای کالای حجیم، طبقه و آسانسور و نیاز به حمل تا داخل واحد هم همین‌جا مشخص می‌شود.</p></div>
         </div>
 
-        <div class="card">
+        <div class="card b-co-sec">
           <h2 style="font-size:20px;margin-bottom:16px">۴. روش پرداخت</h2>
           <label class="pay-opt on"><input type="radio" name="pay" checked>
             <span style="flex:1"><strong style="color:var(--navy)">پرداخت نقدی از درگاه بانکی</strong>
@@ -627,7 +947,7 @@ function checkout() {
         </div>
       </div>
 
-      <aside class="card b-sticky" aria-label="خلاصه‌ی سفارش">
+      <aside class="card b-sticky b-co-summary" aria-label="خلاصه‌ی سفارش">
         <h2 style="font-size:20px;margin-bottom:10px">خلاصه‌ی سفارش</h2>
         ${cartGroups.flatMap(([, items]) => items).map(([p, n]) => `
         <div class="b-mini"><img src="${img(p.img)}" alt="">
@@ -639,7 +959,7 @@ function checkout() {
         <div class="price-line"><span>هزینه‌ی ارسال</span><span class="free-ship">رایگان</span></div>
         <div class="price-line total"><span>مبلغ قابل پرداخت</span><span>${toman(cartTotal)}</span></div>
         <p class="small muted">با این خرید ${fa(points)} امتیاز باشگاه می‌گیرید. امتیاز پس از پایان مهلت ۷ روزه‌ی مرجوعی قطعی می‌شود.</p>
-        <button class="btn btn--primary btn--block mt" type="submit">ثبت سفارش و پرداخت</button>
+        <button class="btn btn--primary btn--block mt b-co-submit" type="submit">ثبت سفارش و پرداخت</button>
         <a class="btn btn--line btn--block mt-s" href="${url('cart/')}">بازگشت به سبد</a>
         <hr class="divider">
         <ul class="small muted" style="display:grid;gap:8px">
@@ -649,9 +969,35 @@ function checkout() {
         </ul>
       </aside>
     </div>
+    <div class="b-m m-actionbar">
+      <div class="m-actionbar__price"><small>مبلغ قابل پرداخت</small><strong>${toman(cartTotal)}</strong></div>
+      <button class="btn btn--primary" type="submit">ثبت سفارش</button>
+    </div>
     </form>
-  </div></section>`;
-  return shell({ title: 'تسویه و پرداخت', body });
+  </div>
+  ${sheet({ id: 'b-addr-sheet', title: 'انتخاب نشانی تحویل', body: `<div class="b-pick-opts">
+    <button type="button" class="b-pick-opt on" data-pick-addr="0" data-addr-label="خانه" data-addr-sub="تهران، خیابان ولیعصر، کوچه‌ی نمونه، پلاک ۱۲، واحد ۳">
+      <span class="b-pick-opt__tx"><strong>خانه ${badge('نشانی پیش‌فرض', 'ok')}</strong>
+      <small>تهران، خیابان ولیعصر، کوچه‌ی نمونه، پلاک ۱۲، واحد ۳ · کد پستی ۱۴۱۵۸۴۳۲۱۰</small></span>${icon('check')}</button>
+    <button type="button" class="b-pick-opt" data-pick-addr="1" data-addr-label="محل کار" data-addr-sub="تهران، خیابان انقلاب، پلاک ۴۵، طبقه‌ی دوم">
+      <span class="b-pick-opt__tx"><strong>محل کار</strong>
+      <small>تهران، خیابان انقلاب، پلاک ۴۵، طبقه‌ی دوم · کد پستی ۱۳۱۴۶۷۵۸۹۰</small></span>${icon('check')}</button>
+    <button type="button" class="b-pick-opt b-pick-opt--new" data-new-addr>
+      <span class="b-pick-opt__tx"><strong>افزودن نشانی تازه</strong>
+      <small>شهر، کد پستی و نشانی کامل را همین‌جا بنویسید.</small></span>${icon('plus')}</button>
+  </div>` })}
+  ${sheet({ id: 'b-city-sheet', title: 'شهر تحویل', body: `<div class="b-pick-opts">
+    ${['تهران', 'اصفهان'].map((c, i) => `<button type="button" class="b-pick-opt${i === 0 ? ' on' : ''}" data-pick-city="${c}">
+      <span class="b-pick-opt__tx"><strong>${c}</strong><small>ارسال در ${c} انجام می‌شود.</small></span>${icon('check')}</button>`).join('')}
+    <p class="small muted mt-s">فعلاً در تهران و اصفهان ارسال داریم و شروع کارمان با جهیزیه در همین دو شهر است.</p>
+  </div>` })}
+  ${sheet({ id: 'b-slot-sheet', title: 'روز و بازه‌ی تحویل', body: `<div class="b-pick-opts">
+    ${['فردا ۹ تا ۱۲', 'فردا ۱۲ تا ۱۵', 'پس‌فردا ۹ تا ۱۲', 'پس‌فردا ۱۵ تا ۱۸'].map((t, i) =>
+      `<button type="button" class="b-pick-opt${i === 0 ? ' on' : ''}" data-pick-slot="${t}">
+      <span class="b-pick-opt__tx"><strong>${t}</strong><small>تحویل در این بازه انجام می‌شود.</small></span>${icon('check')}</button>`).join('')}
+  </div>` })}
+  </section>`;
+  return shell({ title: 'تسویه و پرداخت', body, nav: false, mfooter: false, extraScripts: CHECKOUT_JS });
 }
 
 /* ---------- نتیجه‌ی پرداخت ---------- */
@@ -674,9 +1020,9 @@ function paymentResult(kind) {
     },
   }[kind];
   const order = ORDERS[1];
-  const body = `${STYLE}<section class="page"><div class="wrap">
+  const body = `${STYLE}<section class="page b-page b-payresult"><div class="wrap">
     <div class="b-result">
-      <div class="card" style="padding:44px 36px">
+      <div class="card b-result__card" style="padding:44px 36px">
         <div class="b-result__icon" style="background:${conf.bg};color:${conf.fg}">${icon(conf.iconName)}</div>
         <h1 style="font-size:29px">${conf.h1}</h1>
         <p class="muted mt" style="line-height:2;max-width:36em;margin-inline:auto">${conf.lead}</p>
@@ -729,9 +1075,16 @@ const authSide = (h, items) => `<div class="b-auth__side">
   <ul>${items.map(t => `<li class="row" style="flex-wrap:nowrap;align-items:flex-start">${icon('check')}<span>${t}</span></li>`).join('')}</ul>
 </div>`;
 
+const authBrand = () => `<div class="b-m b-auth-brand">
+  <a class="b-auth-brand__back" href="${url('')}" aria-label="بازگشت به صفحه‌ی اصلی">${icon('back')}</a>
+  <img src="${url('assets/logo/2sarsoud-logo.svg')}" alt="دوسر سود" width="86" height="33">
+  <span>بازار آنلاین کالای خانه و جهیزیه</span>
+</div>`;
+
 function login() {
-  const body = `${STYLE}<section class="page"><div class="wrap">
+  const body = `${STYLE}<section class="page b-page b-auth-page"><div class="wrap">
     ${crumbs([['خانه', ''], ['ورود و ثبت‌نام']])}
+    ${authBrand()}
     <div class="b-auth">
       ${authSide('خانه‌تان را یک‌جا بچینید.', [
         'سبد، علاقه‌مندی و فهرست جهیزیه‌تان در حسابتان می‌ماند.',
@@ -775,12 +1128,13 @@ function login() {
       </div>
     </div>
   </div></section>`;
-  return shell({ title: 'ورود و ثبت‌نام', body });
+  return shell({ title: 'ورود و ثبت‌نام', body, nav: false, mheader: false, mfooter: false });
 }
 
 function forgotPassword() {
-  const body = `${STYLE}<section class="page"><div class="wrap">
+  const body = `${STYLE}<section class="page b-page b-auth-page"><div class="wrap">
     ${crumbs([['خانه', ''], ['ورود و ثبت‌نام', 'login/'], ['بازیابی رمز عبور']])}
+    ${authBrand()}
     <div class="b-auth">
       ${authSide('رمز تازه، در چند قدم ساده.', [
         'کد بازیابی با پیامک به شماره‌ی خودتان می‌رسد.',
@@ -807,12 +1161,12 @@ function forgotPassword() {
       </div>
     </div>
   </div></section>`;
-  return shell({ title: 'بازیابی رمز عبور', body });
+  return shell({ title: 'بازیابی رمز عبور', body, nav: false, mheader: false, mfooter: false });
 }
 
 function trackOrder() {
   const order = ORDERS[1];
-  const body = `${STYLE}<section class="page"><div class="wrap">
+  const body = `${STYLE}<section class="page b-page b-track"><div class="wrap">
     ${crumbs([['خانه', ''], ['پیگیری سفارش']])}
     ${pageHead('پیگیری سفارش', 'بدون ورود هم می‌توانید سفارشتان را پیگیری کنید؛ شماره‌ی سفارش و شماره‌ی موبایلتان کافی است.')}
     <div class="b-split" style="align-items:start">
@@ -859,7 +1213,7 @@ function trackOrder() {
 
 /* ---------- کارت هدیه و اشتراک ارسال ---------- */
 function giftCard() {
-  const body = `${STYLE}<section class="page"><div class="wrap">
+  const body = `${STYLE}<section class="page b-page b-giftcard"><div class="wrap">
     ${crumbs([['خانه', ''], ['کارت هدیه']])}
     ${pageHead('کارت هدیه‌ی دوسر سود', 'برای عزیزانتان که خانه‌ی تازه می‌چینند، کارت هدیه بفرستید تا خودشان کالای موردنیازشان را انتخاب کنند. کارت با پیامک به دستشان می‌رسد و در تسویه خرج می‌شود.')}
     <div class="b-split" style="align-items:start">
@@ -870,7 +1224,7 @@ function giftCard() {
           <p class="mt" style="color:#DCE4EF;position:relative;z-index:1;line-height:1.95">«خانه‌ی تازه‌تان مبارک؛ هر چه برای چیدنش لازم دارید، این‌جا هست.»</p>
           <p class="small mt" style="color:#C9D6E8;margin-top:auto;position:relative;z-index:1">برای: سارا محمدی · از طرف: خانواده</p>
         </div>
-        <div class="grid grid--3 mt">
+        <div class="grid grid--3 mt b-gift-steps">
           ${[['۱', 'مبلغ و طرح را انتخاب کنید', 'مبلغ کارت و پیام هدیه‌تان را بنویسید.'],
              ['۲', 'کارت پیامک می‌شود', 'کارت هدیه با پیامک به شماره‌ی گیرنده می‌رسد.'],
              ['۳', 'در تسویه خرج می‌شود', 'گیرنده کارت را در تسویه وارد می‌کند و مانده‌ی چند کارت با هم جمع می‌شود.']]
@@ -928,14 +1282,14 @@ function deliverySubscription() {
     ['سه‌ماهه', '۷۴۹٬۰۰۰', 'تومان برای سه ماه', ['۴ ارسال رایگان در هر ماه', 'ارسال سریع با اولویت', 'بازه‌ی تحویل دلخواه', 'لغو هر وقت خواستید'], true],
     ['سالانه', '۲٬۴۹۰٬۰۰۰', 'تومان برای یک سال', ['۴ ارسال رایگان در هر ماه', 'ارسال سریع با اولویت', 'بازه‌ی تحویل دلخواه', 'پشتیبانی اولویت‌دار'], false],
   ];
-  const body = `${STYLE}<section class="page"><div class="wrap">
+  const body = `${STYLE}<section class="page b-page b-delivery"><div class="wrap">
     ${crumbs([['خانه', ''], ['اشتراک ارسال ویژه']])}
     <div class="b-hero">
       ${eyebrow('اشتراک ارسال ویژه', true)}
       <h1>ارسال رایگان، هر ماه</h1>
       <p>اگر برای خانه‌تان مرتب خرید می‌کنید، با اشتراک ارسال ویژه هزینه‌ی ارسال سفارش‌هایتان رایگان می‌شود و تحویل سریع‌تر و در بازه‌ی دلخواهتان انجام می‌شود.</p>
     </div>
-    <div class="grid grid--3">
+    <div class="grid grid--3 b-plan-grid">
       ${plans.map(([name, price, per, feats, hot]) => `
       <div class="card b-plan${hot ? ' b-plan--hot' : ''}">
         ${hot ? badge('پیشنهاد ما', 'orange') : badge('پلن ' + name)}
@@ -983,13 +1337,13 @@ const blogCats = ['همه‌ی مقاله‌ها', 'راهنمای خرید', '�
 
 function blog() {
   const [featured, ...rest] = POSTS;
-  const body = `${STYLE}<section class="page"><div class="wrap">
+  const body = `${STYLE}<section class="page b-page b-blog"><div class="wrap">
     ${crumbs([['خانه', ''], ['مجله‌ی دوسر سود']])}
     ${pageHead('مجله‌ی دوسر سود', 'راهنمای خرید جهیزیه، چیدمان خانه و خرید قسطی بدون فشار مالی؛ ساده و کاربردی، برای خانه‌ی تازه‌ی شما.')}
     ${chips(blogCats, 'blog/category/')}
-    <article class="card mb" style="padding:0;overflow:hidden"><div class="b-split" style="gap:0">
-      <div class="b-img" style="border-radius:0;height:100%"><a href="${url('blog/post/')}"><img src="${img(featured.img)}" alt="" style="aspect-ratio:auto;height:100%;min-height:320px;max-height:440px"></a></div>
-      <div style="padding:36px 40px">
+    <article class="card mb b-blog-feature" style="padding:0;overflow:hidden"><div class="b-split" style="gap:0">
+      <div class="b-img b-blog-feature__img" style="border-radius:0;height:100%"><a href="${url('blog/post/')}"><img src="${img(featured.img)}" alt="" style="aspect-ratio:auto;height:100%;min-height:320px;max-height:440px"></a></div>
+      <div class="b-blog-feature__tx" style="padding:36px 40px">
         ${badge('مقاله‌ی ویژه · ' + featured.cat, 'orange')}
         <h2 style="font-size:29px;line-height:1.55;margin:14px 0 10px"><a href="${url('blog/post/')}">${featured.title}</a></h2>
         <p class="muted" style="line-height:2">${featured.ex}</p>
@@ -997,9 +1351,9 @@ function blog() {
         <a class="btn btn--navy mt" href="${url('blog/post/')}">خواندن مقاله</a>
       </div>
     </div></article>
-    <div class="grid grid--3">${rest.concat(POSTS.slice(0, 1)).map(postCard).join('')}</div>
+    <div class="grid grid--3 b-post-grid">${rest.concat(POSTS.slice(0, 1)).map(postCard).join('')}</div>
     ${pager(1, 4)}
-    <div class="card mt"><div class="b-split">
+    <div class="card mt b-newsletter"><div class="b-split">
       <div>
         <h2 style="font-size:23px">مقاله‌های تازه را از دست ندهید</h2>
         <p class="muted mt-s" style="line-height:1.95">هر هفته راهنمای تازه‌ای برای چیدن خانه و خرید بهتر منتشر می‌کنیم. ایمیل‌تان را بگذارید تا خبرتان کنیم.</p>
@@ -1017,13 +1371,13 @@ function blogArchive(kind) {
   const isCat = kind === 'category';
   const list = isCat ? [POSTS[0], POSTS[3], POSTS[1], POSTS[5], POSTS[4], POSTS[2]]
                      : [POSTS[2], POSTS[0], POSTS[5], POSTS[3], POSTS[1], POSTS[4]];
-  const body = `${STYLE}<section class="page"><div class="wrap">
+  const body = `${STYLE}<section class="page b-page b-blog"><div class="wrap">
     ${crumbs([['خانه', ''], ['مجله‌ی دوسر سود', 'blog/'], [isCat ? 'راهنمای خرید' : 'برچسب جهیزیه']])}
     ${pageHead(isCat ? 'راهنمای خرید' : 'مقاله‌های جهیزیه',
       isCat ? 'راهنماهای ساده و قدم‌به‌قدم برای انتخاب کالای خانه؛ از ترتیب خرید جهیزیه تا انتخاب مبل و فرش.'
             : 'همه‌ی مقاله‌هایی که درباره‌ی جهیزیه و چیدن خانه‌ی تازه نوشته‌ایم، یک‌جا این‌جاست.')}
     ${chips(blogCats, 'blog/category/')}
-    <div class="grid grid--3">${list.map(postCard).join('')}</div>
+    <div class="grid grid--3 b-post-grid">${list.map(postCard).join('')}</div>
     ${pager(1, 3)}
     <div class="mt">
       <h2 style="font-size:19px;margin-bottom:14px">برچسب‌های پرخواننده</h2>
@@ -1036,9 +1390,9 @@ function blogArchive(kind) {
 
 function blogPost() {
   const p = POSTS[0];
-  const body = `${STYLE}<section class="page"><div class="wrap">
+  const body = `${STYLE}<section class="page b-page b-blogpost"><div class="wrap">
     ${crumbs([['خانه', ''], ['مجله‌ی دوسر سود', 'blog/'], ['راهنمای خرید', 'blog/category/'], [p.title]])}
-    <article style="max-width:860px;margin:0 auto">
+    <article class="b-article" style="max-width:860px;margin:0 auto">
       <div class="row" style="gap:8px">${badge(p.cat)}${badge('خواندن: ' + p.read)}</div>
       <h1 style="font-size:34px;line-height:1.55;margin:16px 0 12px">${p.title}</h1>
       <p class="lead" style="margin-top:0">${p.ex}</p>
@@ -1073,10 +1427,10 @@ function blogPost() {
         <button class="btn btn--line" type="button" data-open-modal="modal-share" style="margin-right:auto">${icon('send')} اشتراک‌گذاری مقاله</button>
       </div>
     </article>
-    <section class="sec" style="padding-bottom:0">
+    <section class="sec b-post-rail-sec" style="padding-bottom:0">
       <div class="sec__head"><h2 style="font-size:26px">مقاله‌های مرتبط</h2>
       <a class="link" href="${url('blog/')}">همه‌ی مقاله‌ها</a></div>
-      <div class="grid grid--3">${POSTS.slice(1, 4).map(postCard).join('')}</div>
+      <div class="grid grid--3 b-post-grid">${POSTS.slice(1, 4).map(postCard).join('')}</div>
     </section>
   </div></section>`;
   return shell({ title: p.title, body });
@@ -1084,7 +1438,7 @@ function blogPost() {
 
 /* ---------- کمپین و لندینگ‌ها ---------- */
 function campaign() {
-  const body = `${STYLE}<section class="b-land"><div class="wrap">
+  const body = `${STYLE}<section class="b-land b-page b-campaign"><div class="wrap">
     <div class="b-hero" style="margin-bottom:0;padding:52px 48px">
       ${eyebrow('جشنواره‌ی خانه‌ی تازه', true)}
       <h1 style="font-size:44px">جشنواره‌ی چیدن خانه</h1>
@@ -1099,10 +1453,13 @@ function campaign() {
       </div>
     </div>
   </div></section>
-  <section class="page" style="padding-top:8px"><div class="wrap">
+  <section class="page b-page b-campaign" style="padding-top:8px"><div class="wrap">
     ${chips(['همه‌ی کالاهای جشنواره', 'لوازم خانگی بزرگ', 'مبلمان', 'فرش', 'کالای خواب'], 'campaign/')}
-    <div class="products" data-archive-grid>${discounted.slice(0, 8).map(productCard).join('')}</div>
+    ${listBar(discounted.length, 'sheet')}
+    <div class="products b-grid" data-archive-grid>${discounted.slice(0, 8).map(productCard).join('')}</div>
+    <div data-archive-empty hidden class="mt">${emptyState('با این فیلترها کالایی پیدا نشد', 'یک یا دو فیلتر را بردارید تا کالاهای بیشتری ببینید.', 'دیدن همه‌ی کالاها', 'category/')}</div>
     ${pager(1, 3)}
+    ${loadMore}
     <div class="b-split mt" style="align-items:start">
       <div class="card">
         <h2 style="font-size:21px;margin-bottom:14px">شرایط جشنواره</h2>
@@ -1117,8 +1474,8 @@ function campaign() {
       <div class="b-img"><img src="${img('room-2.webp')}" alt="خانه‌ای روشن و تازه‌چیده‌شده" loading="lazy"></div>
     </div>
     ${trustRow}
-  </div></section>`;
-  return shell({ title: 'جشنواره‌ی خانه‌ی تازه', body });
+  </div>${sortSheet}${quickFilterSheet}</section>`;
+  return shell({ title: 'جشنواره‌ی خانه‌ی تازه', body, extraScripts: ARCHIVE_JS });
 }
 
 function landingJahizieh() {
@@ -1128,7 +1485,7 @@ function landingJahizieh() {
     ['اتاق خواب', 'cat-bedroom.webp', 'تخت، کمد، تشک و روتختی'],
     ['ورودی و جزئیات', 'entrance.webp', 'آینه، کنسول و جزئیات خانه'],
   ];
-  const body = `${STYLE}<section class="b-land"><div class="wrap">
+  const body = `${STYLE}<section class="b-land b-page b-landing"><div class="wrap">
     <div class="hero__in" style="display:grid">
       <div>
         ${eyebrow('جهیزیه‌ی خانه‌ی تازه')}
@@ -1150,25 +1507,25 @@ function landingJahizieh() {
       </div>
     </div>
   </div></section>
-  <section class="page" style="padding-top:8px"><div class="wrap">
+  <section class="page b-page b-landing" style="padding-top:8px"><div class="wrap">
     <div class="sec__head"><div><h2 style="font-size:28px">فهرست هر اتاق، آماده است</h2>
     <p class="sec__note">هر قلم را که خریدید تیک بزنید و پیشرفتتان را ببینید.</p></div>
     <a class="link" href="${url('jahizieh/')}">دیدن چک‌لیست کامل</a></div>
-    <div class="grid grid--4">${rooms.map(([t, i, d]) => `
+    <div class="grid grid--4 b-room-grid">${rooms.map(([t, i, d]) => `
       <a class="cat" href="${url('jahizieh/')}" style="align-items:flex-start;text-align:right;padding:14px">
         <img src="${img(i)}" alt="" loading="lazy" style="aspect-ratio:1.3/1">
         <span style="font-size:16px">${t}</span>
         <span style="font-weight:400;color:var(--muted);font-size:13px;line-height:1.8">${d}</span>
       </a>`).join('')}</div>
 
-    <section class="sec" style="padding-bottom:24px">
+    <section class="sec b-rail-sec" style="padding-bottom:24px">
       <div class="sec__head"><div><h2 style="font-size:28px">پرفروش‌های جهیزیه</h2>
       <p class="sec__note">قیمت و تعداد فروشنده‌ی هر کالا روی کارتش نوشته شده است.</p></div>
       <a class="link" href="${url('bestsellers/')}">همه‌ی پرفروش‌ها</a></div>
       ${productGrid(byReviews.slice(0, 4))}
     </section>
 
-    <section class="inst" style="border-radius:var(--r-l);padding:56px 44px">
+    <section class="inst b-inst-box" style="border-radius:var(--r-l);padding:56px 44px">
       <div class="inst__in">
         <div class="inst__text">
           ${eyebrow('خرید قسطی جهیزیه', true)}
@@ -1203,7 +1560,7 @@ function landingInstalments() {
     ['دیجی‌پی', 'خرید اقساطی با دیجی‌پی؛ شرایط و هزینه‌ها پیش از پرداخت کامل نشان داده می‌شود.'],
     ['تارا', 'خرید اقساطی با تارا؛ تعداد و مبلغ قسط‌ها طبق شرایط خود تارا محاسبه می‌شود.'],
   ];
-  const body = `${STYLE}<section class="b-land" style="background:var(--navy);color:#fff"><div class="wrap">
+  const body = `${STYLE}<section class="b-land b-page b-landing b-landing--navy" style="background:var(--navy);color:#fff"><div class="wrap">
     <div class="b-split">
       <div>
         ${eyebrow('خرید اقساطی', true)}
@@ -1231,17 +1588,17 @@ function landingInstalments() {
       </div>
     </div>
   </div></section>
-  <section class="page"><div class="wrap">
+  <section class="page b-page b-landing"><div class="wrap">
     <div class="sec__head"><div><h2 style="font-size:28px">چهار تأمین‌کننده، یک انتخاب روشن</h2>
     <p class="sec__note">در تسویه، شرایط کامل تأمین‌کننده‌ی انتخابی‌تان را پیش از پرداخت می‌بینید.</p></div></div>
-    <div class="grid grid--4">${providers.map(([t, d]) => `
+    <div class="grid grid--4 b-provider-grid">${providers.map(([t, d]) => `
       <div class="card"><span class="avatar avatar--steel" style="margin-bottom:14px">${t[0]}</span>
         <h3 style="font-size:17px;margin-bottom:8px">${t}</h3>
         <p class="muted small" style="line-height:1.95">${d}</p></div>`).join('')}</div>
 
-    <section class="sec" style="padding-bottom:24px">
+    <section class="sec b-steps-sec" style="padding-bottom:24px">
       <div class="sec__head"><h2 style="font-size:28px">خرید قسطی در چهار قدم</h2></div>
-      <div class="grid grid--4">
+      <div class="grid grid--4 b-steps-grid">
         ${[['۱', 'سبد را بچینید', 'کالاها را از هر فروشنده‌ای که خواستید در سبد بگذارید.'],
            ['۲', 'تأمین‌کننده را انتخاب کنید', 'در تسویه، پرداخت اقساطی و یکی از چهار تأمین‌کننده را برگزینید.'],
            ['۳', 'اعتبارسنجی انجام می‌شود', 'کد ملی و موبایل به نام خودتان لازم است و بررسی طبق روال تأمین‌کننده است.'],
@@ -1266,7 +1623,7 @@ function landingInstalments() {
 }
 
 function landingAris() {
-  const body = `${STYLE}<section class="b-land"><div class="wrap">
+  const body = `${STYLE}<section class="b-land b-page b-landing"><div class="wrap">
     <div class="b-split">
       <div>
         ${eyebrow('آریس')}
@@ -1291,15 +1648,15 @@ function landingAris() {
       </div>
     </div>
   </div></section>
-  <section class="page" style="padding-top:8px"><div class="wrap">
-    <div class="grid grid--3">
+  <section class="page b-page b-landing" style="padding-top:8px"><div class="wrap">
+    <div class="grid grid--3 b-steps-grid">
       ${[['۱', 'عکس اتاق را بگیرید', 'از کف اتاق عکس بگیرید یا از گالری انتخاب کنید. عکس فقط در حساب خودتان می‌ماند.'],
          ['۲', 'فرش را امتحان کنید', 'اندازه و رنگ و طرح را عوض کنید و چند فرش را روی یک عکس مقایسه کنید.'],
          ['۳', 'برای خانواده بفرستید', 'تصویر چیدمان را ذخیره و ارسال کنید و فرش را با همان اندازه به سبد ببرید.']]
         .map(([n, t, d]) => `<div class="card"><span class="avatar avatar--steel" style="margin-bottom:14px">${n}</span>
           <h3 style="font-size:17px;margin-bottom:8px">${t}</h3><p class="muted" style="line-height:1.95">${d}</p></div>`).join('')}
     </div>
-    <section class="sec" style="padding-bottom:24px">
+    <section class="sec b-rail-sec" style="padding-bottom:24px">
       <div class="sec__head"><div><h2 style="font-size:28px">فرش‌های منتخب آریس</h2>
       <p class="sec__note">این فرش‌ها را همین حالا روی عکس اتاقتان امتحان کنید.</p></div>
       <a class="link" href="${url('aris/')}">رفتن به آریس</a></div>
@@ -1318,7 +1675,356 @@ function landingAris() {
   return shell({ title: 'آریس؛ فرش را در اتاقتان ببینید', body });
 }
 
+/* ---------- خانه، دسته‌بندی و کالا (قالبشان در 00-reference.mjs است) ----------
+   آن فایل مال گروه خریدار نیست و دست نخورده می‌ماند؛ این‌جا روی خروجی همان قالب‌ها
+   نشانه‌گذاری فقط‌موبایل (کلاس b-m، در دسکتاپ پنهان) سوار می‌شود و بخش‌های دسکتاپ
+   در موبایل با CSS همین گروه پنهان یا فشرده می‌شوند. دسکتاپ هیچ تغییری نمی‌کند. */
+
+const HOME_JS = `<script>
+(function () {
+  var track = document.querySelector('[data-b-slider]');
+  if (!track) return;
+  var dots = [...document.querySelectorAll('[data-b-dot]')];
+  var slides = track.children.length;
+  function index() {
+    return Math.min(slides - 1, Math.max(0, Math.round(Math.abs(track.scrollLeft) / track.clientWidth)));
+  }
+  function paint() {
+    var i = index();
+    dots.forEach(function (d, j) { d.classList.toggle('on', i === j); });
+  }
+  track.addEventListener('scroll', function () { requestAnimationFrame(paint); }, { passive: true });
+  dots.forEach(function (d, j) {
+    d.addEventListener('click', function () {
+      track.scrollTo({ left: -j * track.clientWidth, behavior: 'smooth' });
+    });
+  });
+  paint();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var timer = setInterval(function () {
+    if (document.hidden || window.innerWidth > 760) return;
+    var next = (index() + 1) % slides;
+    track.scrollTo({ left: -next * track.clientWidth, behavior: 'smooth' });
+  }, 5200);
+  track.addEventListener('pointerdown', function () { clearInterval(timer); }, { once: true });
+})();
+</script>`;
+
+function mobileHome() {
+  const slides = [
+    ['hero.webp', 'چک‌لیست جهیزیه', 'جهیزیه‌تان را یک‌جا بچینید', 'اتاق به اتاق، از چند فروشنده و در یک سبد.', 'jahizieh/', 'شروع فهرست جهیزیه'],
+    ['room-living.webp', 'خرید اقساطی', 'سبد را بچینید، قسطی بخرید', 'با بانک تجارت، بانک مهر، دیجی‌پی و تارا.', 'landing-instalments/', 'شرایط خرید اقساطی'],
+    ['aris-room.webp', 'آریس', 'فرش را در اتاقتان ببینید', 'قبل از خرید، فرش را روی کف اتاق خودتان امتحان کنید.', 'aris/', 'امتحان آریس'],
+  ];
+  const shortcuts = [
+    ['check', 'چک‌لیست جهیزیه', 'jahizieh/'], ['eye', 'آریس', 'aris/'],
+    ['card', 'خرید اقساطی', 'landing-instalments/'], ['tag', 'پیشنهادهای شگفت‌انگیز', 'offers/'],
+    ['box', 'پیگیری سفارش', 'track-order/'],
+  ];
+  const railSec = (title, href, list, note = '') => `<section class="b-mhome__sec">
+    <div class="m-sec"><h2>${title}</h2><a href="${url(href)}">مشاهده‌ی همه</a></div>
+    <div class="m-rail b-mhome__rail">${list.map(productCard).join('')}</div>
+    ${note ? `<p class="b-mhome__note">${note}</p>` : ''}
+  </section>`;
+  const banners = [
+    ['room-kitchen.webp', 'جهیزیه، اتاق به اتاق', 'فهرست آماده‌ی آشپزخانه، پذیرایی و اتاق خواب را تیک بزنید.', 'jahizieh/', 'دیدن چک‌لیست'],
+    ['house.webp', 'خرید اقساطی با چهار تأمین‌کننده', 'شرایط هر تأمین‌کننده پیش از پرداخت روشن نشان داده می‌شود.', 'landing-instalments/', 'دیدن شرایط'],
+    ['aris-room.webp', 'آریس؛ فرش در اتاق شما', 'از کف اتاق عکس بگیرید و فرش را همان‌جا ببینید.', 'aris/', 'امتحان آریس'],
+  ];
+  return `<div class="b-m b-mhome">
+    <section class="b-slider" aria-label="پیشنهادهای اصلی">
+      <div class="b-slider__track" data-b-slider>
+        ${slides.map(([im, tag, t, d, href, cta], i) => `<a class="b-slide" href="${url(href)}">
+          <img src="${img(im)}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+          <span class="b-slide__tx"><span class="b-slide__tag">${tag}</span>
+          <strong>${t}</strong><small>${d}</small>
+          <span class="b-slide__cta">${cta}</span></span>
+        </a>`).join('')}
+      </div>
+      <div class="b-slider__dots">${slides.map((_, i) =>
+        `<button type="button" data-b-dot aria-label="اسلاید ${fa(i + 1)}" class="${i === 0 ? 'on' : ''}"></button>`).join('')}</div>
+    </section>
+
+    <nav class="b-shortcuts" aria-label="میان‌برها">
+      ${shortcuts.map(([ic, t, href]) => `<a class="m-shortcut" href="${url(href)}">
+        <span class="m-shortcut__ic">${icon(ic)}</span>${t}</a>`).join('')}
+    </nav>
+
+    <section class="b-amazing" aria-labelledby="b-amazing-h">
+      <div class="b-amazing__head">
+        <h2 id="b-amazing-h">${icon('tag')} پیشنهادهای شگفت‌انگیز</h2>
+        <div class="countdown b-amazing__cd" data-countdown="14" aria-label="زمان باقی‌مانده‌ی پیشنهادها"></div>
+        <a href="${url('offers/')}">همه</a>
+      </div>
+      <div class="m-rail b-mhome__rail">${discounted.slice(0, 8).map(productCard).join('')}</div>
+      <p class="b-amazing__note">قیمت‌ها و تخفیف‌ها در این نسخه نمونه‌اند.</p>
+    </section>
+
+    <section class="b-mhome__sec" aria-labelledby="b-cats-h">
+      <div class="m-sec"><h2 id="b-cats-h">دسته‌بندی‌ها</h2><a href="${url('category/')}">مشاهده‌ی همه</a></div>
+      <div class="b-cat-circles">
+        ${CATS.map(c => `<a class="m-shortcut b-cat-circle" href="${url('category/')}">
+          <span class="m-shortcut__ic"><img src="${img(c.img)}" alt="" loading="lazy"></span>${c.name}</a>`).join('')}
+      </div>
+    </section>
+
+    ${railSec('پرفروش‌های جهیزیه', 'bestsellers/', byReviews.slice(0, 8), 'قیمت‌ها و تعداد فروشنده‌ها در این نسخه نمونه‌اند.')}
+
+    <section class="b-mhome__sec" aria-label="خدمت‌های دوسر سود">
+      <div class="m-rail m-rail--wide b-banner-rail">
+        ${banners.map(([im, t, d, href, cta]) => `<a class="b-banner" href="${url(href)}">
+          <img src="${img(im)}" alt="" loading="lazy">
+          <span class="b-banner__tx"><strong>${t}</strong><small>${d}</small>
+          <span class="b-banner__cta">${cta}</span></span>
+        </a>`).join('')}
+      </div>
+    </section>
+
+    ${railSec('تازه‌ترین کالاها', 'new/', fresh.slice(0, 8))}
+
+    <section class="b-mhome__sec" aria-label="چرا با خیال راحت بخرید">
+      <ul class="b-trust-strip">
+        <li>${icon('refresh')}<strong>۷ روز مهلت بازگشت</strong><span>پاسخ فروشنده تا ۴۸ ساعت</span></li>
+        <li>${icon('truck')}<strong>ارسال رایگان بالای ۵ میلیون</strong><span>زیر آن پس‌کرایه است</span></li>
+        <li>${icon('phone')}<strong>پشتیبانی ۲۴ ساعته</strong><span>هر روز هفته کنارتان هستیم</span></li>
+        <li>${icon('star')}<strong>امتیاز و بازگشت نقدی</strong><span>۲٪ خرید، تا ۵۰۰ هزار تومان</span></li>
+      </ul>
+    </section>
+
+    <section class="b-mhome__sec" aria-labelledby="b-blog-h">
+      <div class="m-sec"><h2 id="b-blog-h">مجله‌ی دوسر سود</h2><a href="${url('blog/')}">مشاهده‌ی همه</a></div>
+      <div class="m-rail m-rail--wide b-post-rail">${POSTS.slice(0, 4).map(postCard).join('')}</div>
+    </section>
+
+    <section class="b-mhome__sec b-mhome__end" aria-label="درباره‌ی دوسر سود">
+      <a class="b-end-card b-end-card--story" href="${url('about/')}">
+        <strong>چرا اسمش «دوسر سود» است؟</strong>
+        <span>خانواده‌ای که خانه‌اش را می‌چیند و فروشنده‌ای که کالایش را می‌فروشد، هر دو سود می‌کنند.</span>
+        <span class="b-end-card__go">درباره‌ی دوسر سود</span>
+      </a>
+      <a class="b-end-card" href="${url('sell/')}">
+        <strong>فروشنده‌ی کالای خانه هستید؟</strong>
+        <span>کالایتان را به خانواده‌های تهران و اصفهان بفروشید.</span>
+        <span class="b-end-card__go">ثبت‌نام فروشنده</span>
+      </a>
+    </section>
+  </div>`;
+}
+
+function homePage(page) {
+  return refPages[''](page)
+    .replace('<body class="has-mnav has-mheader">', '<body class="has-mnav has-mheader b-home">')
+    .replace('<main id="main">', '<main id="main">' + mobileHome())
+    .replace('</body>', HOME_JS + '</body>');
+}
+
+const CAT_JS = `<script>
+(function () {
+  var tabs = [...document.querySelectorAll('[data-cat-tab]')];
+  var panels = [...document.querySelectorAll('[data-cat-panel]')];
+  if (!tabs.length) return;
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('on', on);
+        t.setAttribute('aria-selected', String(on));
+      });
+      panels.forEach(function (p) { p.hidden = p.dataset.catPanel !== tab.dataset.catTab; });
+    });
+  });
+})();
+</script>`;
+
+function mobileCategoryBrowser() {
+  const tileImg = (cat, i) => {
+    const list = PRODUCTS.filter(p => p.cat === cat.slug);
+    return list.length ? list[i % list.length].img : cat.img;
+  };
+  return `<div class="b-m b-mcat">
+    <div class="b-mcat__head"><h1>دسته‌بندی‌ها</h1><span>کالای خانه را دسته به دسته پیدا کنید.</span></div>
+    <div class="b-mcat__cols">
+      <div class="b-mcat__rail" role="tablist" aria-label="دسته‌های اصلی">
+        ${CATS.map((c, i) => `<button type="button" role="tab" class="b-mcat__tab${i === 0 ? ' on' : ''}"
+          data-cat-tab="${c.slug}" aria-selected="${i === 0}">
+          <img src="${img(c.img)}" alt="" loading="lazy"><span>${c.name}</span></button>`).join('')}
+      </div>
+      <div class="b-mcat__panels">
+        ${CATS.map((c, i) => `<div class="b-mcat__panel" data-cat-panel="${c.slug}" ${i ? 'hidden' : ''}>
+          <div class="b-mcat__panel-head"><h2>${c.name}</h2><a href="#b-cat-list">مشاهده‌ی همه</a></div>
+          <div class="b-mcat__subs">
+            ${c.subs.map((s, j) => `<a class="b-mcat__sub" href="#b-cat-list">
+              <img src="${img(tileImg(c, j))}" alt="" loading="lazy"><span>${s}</span></a>`).join('')}
+          </div>
+          <a class="b-mcat__all" href="#b-cat-list">همه‌ی کالاهای ${c.name}</a>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function categoryPage(page) {
+  return refPages['category/'](page)
+    .replace('<body class="has-mnav has-mheader">', '<body class="has-mnav has-mheader b-cat">')
+    .replace('<main id="main">', '<main id="main">' + mobileCategoryBrowser())
+    .replace('<section class="page">', '<section class="page b-page b-archive b-cat-archive" id="b-cat-list">')
+    .replace('<div class="row mb" style="gap:8px">', '<div class="row mb b-chips" style="gap:8px">')
+    .replace('<div class="archive">', listBar(128) + '<div class="archive">')
+    .replace(/(<aside class="filters"[\s\S]*?)(<\/aside>)/, '$1' + filterFoot(16) + '$2')
+    .replace('<div class="products" data-archive-grid>', '<div class="products b-grid" data-archive-grid>')
+    .replace(/(<nav class="pager"[\s\S]*?<\/nav>)/, '$1' + loadMore)
+    .replace('</main>', sortSheet + '</main>')
+    .replace('</body>', ARCHIVE_JS + CAT_JS + '</body>');
+}
+
+const PRODUCT_JS = `<script>
+(function () {
+  var track = document.querySelector('[data-b-gallery]');
+  if (track) {
+    var dots = [...document.querySelectorAll('[data-b-gdot]')];
+    var counter = document.querySelector('[data-b-gcount]');
+    var fa = function (n) { return Number(n).toLocaleString('fa-IR'); };
+    var paint = function () {
+      var i = Math.min(track.children.length - 1,
+        Math.max(0, Math.round(Math.abs(track.scrollLeft) / track.clientWidth)));
+      dots.forEach(function (d, j) { d.classList.toggle('on', i === j); });
+      if (counter) counter.textContent = fa(i + 1) + ' از ' + fa(track.children.length);
+    };
+    track.addEventListener('scroll', function () { requestAnimationFrame(paint); }, { passive: true });
+    paint();
+  }
+  document.querySelectorAll('input[name="b-seller"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      var price = document.querySelector('[data-b-bar-price]');
+      if (price) price.innerHTML = r.dataset.priceHtml;
+      var seller = document.querySelector('[data-b-bar-seller]');
+      if (seller) seller.textContent = 'از ' + r.dataset.sellerName;
+    });
+  });
+})();
+</script>`;
+
+function mobileProduct() {
+  const p = productById('p9');
+  const gallery = [p.img, 'aris-room.webp', 'room-sofa-wall.webp', 'room-living.webp'];
+  const reviews = [
+    ['مریم از تهران', 5, 'رنگ فرش دقیقاً همان چیزی بود که در آریس دیدم. بافتش هم خیلی خوب است و روی کف سر نمی‌خورد.', '۲ هفته پیش'],
+    ['علی از اصفهان', 4, 'ارسال پنج روز طول کشید ولی بسته‌بندی و خود فرش عالی بود. برای جهیزیه گرفتیم و راضی هستیم.', '۱ ماه پیش'],
+    ['زهرا از تهران', 5, 'با مبل طوسی ما خیلی خوب ست شد. قیمتش هم از مغازه‌های محل کمتر بود.', '۱ ماه پیش'],
+  ];
+  return `<div class="b-m b-mpdp">
+    <section class="b-gallery" aria-label="عکس‌های کالا">
+      <div class="b-gallery__track" data-b-gallery>
+        ${gallery.map((im, i) => `<div class="b-gallery__slide">
+          <img src="${img(im)}" alt="${i === 0 ? p.name : ''}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}></div>`).join('')}
+      </div>
+      <a class="b-gallery__btn b-gallery__back" href="${url('category/')}" aria-label="بازگشت به دسته‌بندی">${icon('back')}</a>
+      <div class="b-gallery__tools">
+        <button class="b-gallery__btn" type="button" data-fav aria-label="افزودن به علاقه‌مندی‌ها">${icon('heart')}</button>
+        <button class="b-gallery__btn" type="button" data-open-modal="modal-share" aria-label="اشتراک‌گذاری">${icon('send')}</button>
+      </div>
+      <span class="b-gallery__tag">قابل دیدن با آریس</span>
+      ${p.off ? `<span class="b-gallery__off">٪${fa(p.off)} تخفیف</span>` : ''}
+      <span class="b-gallery__count" data-b-gcount>۱ از ${fa(gallery.length)}</span>
+      <div class="b-gallery__dots">${gallery.map((_, i) =>
+        `<span data-b-gdot class="${i === 0 ? 'on' : ''}"></span>`).join('')}</div>
+    </section>
+
+    <section class="b-mpdp__card">
+      <p class="b-mpdp__crumb">برند: <a href="${url('brand/')}">${p.brand}</a> · دسته: <a href="${url('category/')}">فرش ماشینی</a></p>
+      <h1>${p.name}</h1>
+      <p class="b-mpdp__rate">${stars(p.rating)}<span>${fa(p.rating)} از ${fa(p.reviews)} نظر خریداران</span>
+        <span class="b-mpdp__stock">${badge('موجود در انبار فروشندگان', 'ok')}</span></p>
+      <div class="b-mpdp__price">
+        <span>بهترین قیمت از ${fa(p.offers.length)} فروشنده</span>
+        ${p.old ? `<s>${fa(p.old)}</s>` : ''}
+        <strong>${toman(p.price)}</strong>
+      </div>
+      <details class="b-mpdp__desc">
+        <summary>توضیحات کالا</summary>
+        <p>${p.desc}</p>
+      </details>
+      <a class="b-mpdp__aris" href="${url('aris/')}">${icon('eye')}
+        <span><strong>با آریس ببینید</strong><small>از کف اتاقتان عکس بگیرید و همین فرش را روی آن ببینید.</small></span>
+      </a>
+    </section>
+
+    <section class="b-mpdp__sec" aria-labelledby="b-offers-h">
+      <div class="m-sec"><h2 id="b-offers-h">پیشنهاد فروشنده‌ها</h2></div>
+      <div class="b-offers">
+        ${p.offers.map((o, i) => { const s = sellerById(o.seller); return `
+        <label class="b-offer">
+          <input type="radio" name="b-seller" value="${o.price}" ${i === 0 ? 'checked' : ''}
+            data-seller-name="${s.name}" data-price-html="${toman(o.price)}">
+          <span class="avatar">${s.initial}</span>
+          <span class="b-offer__tx">
+            <strong>${s.name} ${i === 0 ? badge('بهترین پیشنهاد', 'ok') : ''}</strong>
+            <small>${stars(s.rating)} ${fa(s.rating)} از ${fa(s.reviews)} نظر · ${s.city}</small>
+            <small>${o.ship} · ${o.warranty}</small>
+          </span>
+          <span class="b-offer__price"><strong>${toman(o.price)}</strong><small>قابل خرید اقساطی</small></span>
+        </label>`; }).join('')}
+      </div>
+      <p class="b-mpdp__note">قیمت هر فروشنده و شرایط ارسال و گارانتی او را شفاف می‌بینید.
+        <a class="link" href="${url('pricing/')}">شیوه‌ی قیمت‌گذاری ما</a> · قیمت‌ها در این نسخه نمونه‌اند.</p>
+    </section>
+
+    <section class="b-mpdp__sec" aria-label="شرایط خرید این کالا">
+      <div class="m-rows">
+        <div class="m-row m-row--plain"><span class="m-row__ic">${icon('truck')}</span>
+          <span class="m-row__tx"><strong>ارسال رایگان</strong><small>چون مبلغ سفارش بالای ۵ میلیون تومان است.</small></span></div>
+        <div class="m-row m-row--plain"><span class="m-row__ic">${icon('refresh')}</span>
+          <span class="m-row__tx"><strong>۷ روز مهلت بازگشت</strong><small>پاسخ فروشنده تا ۴۸ ساعت و بررسی تا ۷۲ ساعت.</small></span></div>
+        <div class="m-row m-row--plain"><span class="m-row__ic">${icon('card')}</span>
+          <span class="m-row__tx"><strong>قابل خرید اقساطی</strong><small>با بانک تجارت، بانک مهر، دیجی‌پی و تارا.</small></span></div>
+        <div class="m-row m-row--plain"><span class="m-row__ic">${icon('star')}</span>
+          <span class="m-row__tx"><strong>${fa(215)} امتیاز باشگاه</strong><small>با خرید این کالا می‌گیرید.</small></span></div>
+      </div>
+    </section>
+
+    <section class="b-mpdp__sec" aria-label="جزئیات کالا">
+      ${acc([
+        ['مشخصات کالا', `<table class="spec-table"><tbody>
+          ${p.specs.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}
+          <tr><th>برند</th><td>${p.brand}</td></tr>
+          <tr><th>کشور سازنده</th><td>ایران</td></tr></tbody></table>`],
+        [`نظر خریداران (${fa(p.reviews)})`, reviews.map(([n, r, t, d]) => `<div class="review">
+          <div class="review__head"><span class="avatar" style="width:42px;height:42px;font-size:16px">${n[0]}</span>
+            <div><strong style="color:var(--navy)">${n}</strong><div class="small muted">${d} · خرید تأییدشده</div></div>
+            <span style="margin-right:auto">${stars(r)}</span></div>
+          <p class="muted" style="line-height:1.95">${t}</p></div>`).join('')
+          + '<button class="btn btn--line mt" type="button" data-demo-toast>نوشتن نظر</button>'],
+        ['پرسش و پاسخ', `<div class="review"><p><strong style="color:var(--navy)">پرسش:</strong> این فرش برای اتاق ۱۲ متری مناسب است؟</p>
+          <p class="muted mt-s"><strong style="color:var(--navy)">پاسخ فروشنده:</strong> بله، اندازه‌ی ۲ در ۳ برای اتاق ۱۲ متری اندازه‌ی خوبی است. با آریس هم می‌توانید روی کف اتاقتان ببینیدش.</p></div>
+          <form data-demo-form data-toast="پرسشتان ثبت شد و پاسخش برایتان پیامک می‌شود." class="mt">
+            <div class="field"><label for="b-qa-q">پرسشتان درباره‌ی این کالا</label>
+            <textarea class="input" id="b-qa-q" placeholder="مثلاً: رنگ زمینه‌اش دقیقاً سرمه‌ای است یا آبی؟"></textarea></div>
+            <button class="btn btn--navy" type="submit">ثبت پرسش</button>
+          </form>`],
+      ])}
+    </section>
+
+    <div class="m-actionbar">
+      <div class="m-actionbar__price"><small data-b-bar-seller>از ${sellerById(p.offers[0].seller).name}</small>
+        <strong data-b-bar-price>${toman(p.price)}</strong></div>
+      <button class="btn btn--primary" type="button" data-add-cart>افزودن به سبد</button>
+    </div>
+  </div>`;
+}
+
+function productPage(page) {
+  return refPages['product/'](page)
+    .replace('<body class="has-mnav has-mheader">', '<body class="has-mheader b-product">')
+    .replace(/<nav class="mnav" data-mnav[\s\S]*?<\/nav>/, '')
+    .replace('<main id="main">', '<main id="main">' + mobileProduct())
+    .replace('<section class="page">', '<section class="page b-page b-product-page">')
+    .replace('</body>', PRODUCT_JS + '</body>');
+}
+
 export default {
+  '': homePage,
+  'category/': categoryPage,
+  'product/': productPage,
   'brand/': brand,
   'brands/': brands,
   'shops/': shops,
