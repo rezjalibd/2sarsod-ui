@@ -2,12 +2,17 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F213A">
 <title>جزئیات سفارش فروشنده | دوسر سود</title>
 <meta name="description" content="دوسر سود: بازار آنلاین کالای خانه و جهیزیه، از چند فروشنده، با امکان خرید اقساطی.">
 <link rel="icon" href="../../assets/logo/2sarsoud-logo.svg">
-<link rel="stylesheet" href="../../assets/css/main.css?v=3">
-<link rel="stylesheet" href="../../assets/css/panel.css?v=3">
+<link rel="stylesheet" href="../../assets/css/main.css?v=4">
+<link rel="stylesheet" href="../../assets/css/panel.css?v=4">
+<link rel="stylesheet" href="../../assets/css/mobile-buyer.css?v=4">
+<link rel="stylesheet" href="../../assets/css/mobile-account.css?v=4">
+<link rel="stylesheet" href="../../assets/css/mobile-seller.css?v=4">
+<link rel="stylesheet" href="../../assets/css/mobile-admin.css?v=4">
 </head><body>
 <div class="panel">
   <aside class="panel__side" id="panel-side">
@@ -46,17 +51,22 @@
   .stat{padding:16px}.stat strong{font-size:20px}
   .toolbar>select.input{flex:1 1 150px}
 }
-</style>
-  <div class="row row--between mb" style="align-items:flex-start">
+</style><div class="seller-page seller-subpage">
+  <div class="m-subhead">
+  <a class="m-subhead__back" href="../../seller/orders/" aria-label="بازگشت"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  <h1>سفارش DS-۱۰۵۲۱</h1>
+  <span class="m-subhead__action"><a class="icon-btn" href="../../seller/shipping-label/" aria-label="چاپ برچسب ارسال"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg></a></span>
+</div>
+  <div class="row row--between mb seller-intro" style="align-items:flex-start">
   <p class="muted" style="max-width:46em;line-height:1.95">سفارش <strong class="num">DS-۱۰۵۲۱</strong> در ۲۱ آذر ۱۴۰۵ ثبت و پرداخت شده است. مهلت تأیید این سفارش تا امروز ساعت ۱۸ است و زمان آماده‌سازی تعهدشده ۱ تا ۳ روز کاری است.</p>
-  <div class="row"><span class="badge badge--orange">تازه</span><a class="btn btn--line" href="../../seller/invoice-print/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> چاپ فاکتور</a>
+  <div class="row seller-intro__actions"><span class="badge badge--orange">تازه</span><a class="btn btn--line" href="../../seller/invoice-print/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> چاپ فاکتور</a>
      <a class="btn btn--line" href="../../seller/shipping-label/"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v7H7z"/></svg> برچسب ارسال</a></div></div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:20px;align-items:start">
     <div style="display:grid;gap:20px">
-      <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+      <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">قلم‌های سفارش</h2></div></div>
-  <div class="tbl-wrap"><table class="tbl">
+  <div class="tbl-wrap seller-tbl-wrap seller-deskonly"><table class="tbl">
   <thead><tr><th>کالا</th><th>تعداد</th><th>قیمت واحد</th><th>جمع</th></tr></thead>
   <tbody><tr><td><div class="row" style="flex-wrap:nowrap;min-width:220px">
   <img class="thumb" src="../../assets/img/cat-dishes.webp" alt="">
@@ -66,9 +76,25 @@
   <img class="thumb" src="../../assets/img/bedding.webp" alt="">
   <div><strong style="color:var(--navy);display:block;line-height:1.7">سرویس روتختی دونفره خانه‌ی سبز، سفید</strong>
   <span class="small muted">گارانتی: ضمانت سلامت کالا</span></div></div></td>
-          <td>۲</td><td>۳٬۴۰۰٬۰۰۰ تومان</td><td class="num">۶٬۸۰۰٬۰۰۰ تومان</td></tr></tbody></table></div></section>
-      <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+          <td>۲</td><td>۳٬۴۰۰٬۰۰۰ تومان</td><td class="num">۶٬۸۰۰٬۰۰۰ تومان</td></tr></tbody></table></div><div class="seller-monly"><div class="seller-cards"><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/cat-dishes.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سرویس غذاخوری چینی ۶ نفره، سفید</strong><span>گارانتی: ضمانت سلامت کالا</span></div>
+    
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>تعداد</dt><dd>۱ عدد</dd></div><div><dt>قیمت واحد</dt><dd>۶٬۹۰۰٬۰۰۰ تومان</dd></div><div><dt>جمع</dt><dd>۶٬۹۰۰٬۰۰۰ تومان</dd></div></dl>
+  
+</article><article class="seller-lcard">
+  <div class="seller-lcard__top">
+    <img class="seller-lcard__img" src="../../assets/img/bedding.webp" alt="">
+    <div class="seller-lcard__tx"><strong>سرویس روتختی دونفره خانه‌ی سبز، سفید</strong><span>گارانتی: ضمانت سلامت کالا</span></div>
+    
+  </div>
+  <dl class="seller-lcard__meta"><div><dt>تعداد</dt><dd>۲ عدد</dd></div><div><dt>قیمت واحد</dt><dd>۳٬۴۰۰٬۰۰۰ تومان</dd></div><div><dt>جمع</dt><dd>۶٬۸۰۰٬۰۰۰ تومان</dd></div></dl>
+  
+</article></div></div></section>
+      <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">آماده‌سازی و ارسال این سفارش</h2></div></div>
   
         <div data-checklist>
@@ -81,25 +107,25 @@
             <li><button type="button" class="ck" aria-pressed="false">تحویل به پیک و ثبت کد رهگیری</button></li>
           </ul>
         </div>
-        <form data-demo-form data-toast="کد رهگیری ثبت شد و وضعیت سفارش برای خریدار به‌روز شد." class="mt">
+        <form id="seller-order-form" data-demo-form data-toast="کد رهگیری ثبت شد و وضعیت سفارش برای خریدار به‌روز شد." class="mt">
           <div class="grid grid--2">
-            <div class="field"><label>روش ارسال</label><select class="input"><option selected>پیک دوسر سود، تهران</option><option>پست پیشتاز</option><option>باربری برای کالای حجیم</option><option>تحویل حضوری با تأیید خریدار</option></select></div>
-            <div class="field"><label>کد رهگیری مرسوله</label><input class="input" value="" placeholder="کد رهگیری را این‌جا بنویسید" ></div>
+            <div class="field seller-field"><label>روش ارسال</label><select class="input"><option selected>پیک دوسر سود، تهران</option><option>پست پیشتاز</option><option>باربری برای کالای حجیم</option><option>تحویل حضوری با تأیید خریدار</option></select></div>
+            <div class="field seller-field"><label>کد رهگیری مرسوله</label><input class="input" value="" placeholder="کد رهگیری را این‌جا بنویسید" ></div>
           </div>
-          <div class="row">
-            <button class="btn btn--primary" type="submit">تأیید سفارش و شروع آماده‌سازی</button>
+          <div class="row seller-form-actions">
+            <button class="btn btn--primary seller-deskonly-btn" type="submit">تأیید سفارش و شروع آماده‌سازی</button>
             <button class="btn btn--line" type="button" data-open-modal="modal-cancel">لغو سفارش با دلیل</button>
           </div>
           <p class="small muted mt-s">سفارش بدون کد رهگیری معتبر، ارسال‌شده حساب نمی‌شود. اگر با پیک یا روش حضوری می‌فرستید، روش تحویل و زمان آن را ثبت کنید و تأیید تحویل از خریدار گرفته می‌شود.</p>
         </form></section>
-      <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+      <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">تاریخچه‌ی وضعیت سفارش</h2></div></div>
   <ol class="timeline"><li class="done"><strong>پرداخت خریدار انجام شد</strong><span>۲۱ آذر ۱۴۰۵ ساعت ۹:۴۰ · پرداخت قسطی با بانک تجارت</span></li><li class="now"><strong>در انتظار تأیید شما</strong><span>مهلت تأیید تا امروز ساعت ۱۸</span></li><li class=""><strong>آماده‌سازی و بسته‌بندی</strong><span>پس از تأیید شما</span></li><li class=""><strong>ارسال و ثبت کد رهگیری</strong><span>وضعیت مرسوله برای خریدار به‌روز می‌شود</span></li><li class=""><strong>تحویل به خریدار</strong><span>پس از تحویل، مهلت ۷ روزه‌ی مرجوعی شروع می‌شود</span></li></ol></section>
     </div>
     <div style="display:grid;gap:20px">
-      <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+      <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">گیرنده و نشانی ارسال</h2></div></div>
   <dl class="kv" style="grid-template-columns:120px 1fr">
         <dt>گیرنده</dt><dd>سارا محمدی</dd>
@@ -109,8 +135,8 @@
         <dt>تماس گیرنده</dt><dd>۰۹۱۲ ۳۴۵ ۶۷۸۹</dd>
         <dt>یادداشت خریدار</dt><dd>لطفاً پیش از ارسال تماس بگیرید.</dd></dl>
         <p class="small muted mt-s">شماره‌ی تماس خریدار فقط برای هماهنگی ارسال همین سفارش در دسترس است.</p></section>
-      <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+      <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">ریز مالی این سفارش</h2></div></div>
   
         <div class="price-line"><span>مبلغ کالاها</span><span>۱۳٬۷۰۰٬۰۰۰ تومان</span></div>
@@ -125,14 +151,17 @@
   <div class="modal__box"><button class="icon-btn modal__close" type="button" data-close aria-label="بستن"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h2 style="font-size:20px;margin-bottom:16px">لغو این سفارش</h2>
     <form data-demo-form data-toast="سفارش لغو شد و به خریدار خبر داده شد.">
-      <div class="field"><label>دلیل لغو</label><select class="input"><option selected>موجودی کالا تمام شده است</option><option>کالا آسیب دیده است</option><option>دلیل دیگر</option></select></div>
-      <div class="field"><label>توضیح برای خریدار</label><textarea class="input" rows="3" placeholder="با زبان روشن و مهربان برای خریدار بنویسید چه اتفاقی افتاده است."></textarea></div>
+      <div class="field seller-field"><label>دلیل لغو</label><select class="input"><option selected>موجودی کالا تمام شده است</option><option>کالا آسیب دیده است</option><option>دلیل دیگر</option></select></div>
+      <div class="field seller-field"><label>توضیح برای خریدار</label><textarea class="input" rows="3" placeholder="با زبان روشن و مهربان برای خریدار بنویسید چه اتفاقی افتاده است."></textarea></div>
       <p class="small muted" style="line-height:1.9">پول خریدار برگردانده می‌شود و لغو در شاخص فروشگاهتان ثبت می‌شود. لغو زودهنگام، اثر سبک‌تری از لغو دیرهنگام دارد.</p>
       <button class="btn btn--navy btn--block mt-s" type="submit">ثبت لغو سفارش</button>
-    </form></div></div></main>
+    </form></div></div>
+  <div class="m-actionbar seller-actionbar">
+  <div class="m-actionbar__price"><small>مبلغ سفارش</small><strong>۱۳٬۷۰۰٬۰۰۰ تومان</strong></div><button class="btn btn--primary" type="submit" form="seller-order-form">تأیید سفارش</button></div></div></main>
   </div>
 </div>
 <div class="scrim" data-scrim></div>
+
 <div class="toasts" data-toasts aria-live="polite"></div>
 <script src="../../assets/js/data.js"></script>
 <script src="../../assets/js/main.js"></script>

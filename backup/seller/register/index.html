@@ -2,14 +2,19 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F213A">
 <title>ثبت‌نام فروشنده | دوسر سود</title>
 <meta name="description" content="دوسر سود: بازار آنلاین کالای خانه و جهیزیه، از چند فروشنده، با امکان خرید اقساطی.">
 <link rel="icon" href="../../assets/logo/2sarsoud-logo.svg">
-<link rel="stylesheet" href="../../assets/css/main.css?v=3">
+<link rel="stylesheet" href="../../assets/css/main.css?v=4">
 <link rel="stylesheet" href="../../assets/css/panel.css">
+<link rel="stylesheet" href="../../assets/css/mobile-buyer.css?v=4">
+<link rel="stylesheet" href="../../assets/css/mobile-account.css?v=4">
+<link rel="stylesheet" href="../../assets/css/mobile-seller.css?v=4">
+<link rel="stylesheet" href="../../assets/css/mobile-admin.css?v=4">
 </head><body>
-<main id="main"><style>
+<main id="main"><div class="seller-bare"><style>
 .grid>*,[style*="auto-fit"]>*{min-width:0}
 .card{min-width:0}.tbl-wrap{max-width:100%}
 .field label.check{display:flex}.check .box{display:block}
@@ -26,12 +31,12 @@
   .stat{padding:16px}.stat strong{font-size:20px}
   .toolbar>select.input{flex:1 1 150px}
 }
-</style><header style="background:#fff;border-bottom:1px solid var(--line)">
-  <div class="wrap row row--between" style="min-height:72px">
+</style><header class="seller-baretop" style="background:#fff;border-bottom:1px solid var(--line)">
+  <div class="wrap row row--between seller-baretop__in" style="min-height:72px">
     <a class="brand" href="../../"><img src="../../assets/logo/2sarsoud-logo.svg" alt="" width="92" height="35">
     <span class="brand__name">دوسر سود</span></a>
-    <span class="muted small">ثبت‌نام فروشنده</span>
-    <a class="btn btn--line" href="../../sell/">راهنمای فروشنده شدن</a>
+    <span class="muted small seller-baretop__step">ثبت‌نام فروشنده</span>
+    <a class="btn btn--line seller-baretop__guide" href="../../sell/">راهنمای فروشنده شدن</a>
   </div></header>
   <section class="page"><div class="wrap">
     <div class="page__head"><h1>به جمع فروشندگان دوسر سود خوش آمدید</h1>
@@ -48,55 +53,55 @@
     <form data-demo-form data-toast="اطلاعات فروشگاهتان ذخیره شد." data-goto="../../seller/verification/">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:20px;align-items:start">
       <div style="display:grid;gap:20px">
-        <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+        <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">۱. اطلاعات فروشگاه</h2></div></div>
   
           <div class="grid grid--2">
-            <div class="field"><label>نام فروشگاه</label><input class="input" value="فروشگاه خانه‌ی سبز" placeholder="" ><p class="hint">این نام آزاد است و نشانی فروشگاهتان با همین نام ساخته می‌شود.</p></div>
-            <div class="field"><label>نوع حساب</label><div class="row" style="padding-top:8px"><label class="check radio"><input type="radio" name="kind" checked><span class="box"></span>شخص حقیقی</label><label class="check radio"><input type="radio" name="kind"><span class="box"></span>شرکت حقوقی</label></div></div>
-            <div class="field"><label>نوع همکاری</label><select class="input"><option selected>فروشنده‌ی منطقه‌ای</option><option>برند</option><option>تولیدکننده</option><option>تأمین‌کننده</option></select></div>
-            <div class="field"><label>شهر محل فعالیت</label><select class="input"><option selected>تهران</option><option>اصفهان</option></select></div>
+            <div class="field seller-field"><label>نام فروشگاه</label><input class="input" value="فروشگاه خانه‌ی سبز" placeholder="" ><p class="hint">این نام آزاد است و نشانی فروشگاهتان با همین نام ساخته می‌شود.</p></div>
+            <div class="field seller-field"><label>نوع حساب</label><div class="row" style="padding-top:8px"><label class="check radio"><input type="radio" name="kind" checked><span class="box"></span>شخص حقیقی</label><label class="check radio"><input type="radio" name="kind"><span class="box"></span>شرکت حقوقی</label></div></div>
+            <div class="field seller-field"><label>نوع همکاری</label><select class="input"><option selected>فروشنده‌ی منطقه‌ای</option><option>برند</option><option>تولیدکننده</option><option>تأمین‌کننده</option></select></div>
+            <div class="field seller-field"><label>شهر محل فعالیت</label><select class="input"><option selected>تهران</option><option>اصفهان</option></select></div>
           </div>
-          <div class="field"><label>دسته‌های کالایی که می‌فروشید</label><div class="row" style="gap:6px 22px"><label class="check"><input type="checkbox" checked><span class="box"></span>لوازم خانگی بزرگ</label><label class="check"><input type="checkbox"><span class="box"></span>مبلمان</label><label class="check"><input type="checkbox" checked><span class="box"></span>فرش و گلیم</label><label class="check"><input type="checkbox" checked><span class="box"></span>آشپزخانه و ظروف</label><label class="check"><input type="checkbox" checked><span class="box"></span>کالای خواب</label><label class="check"><input type="checkbox"><span class="box"></span>روشنایی</label><label class="check"><input type="checkbox"><span class="box"></span>صوتی و تصویری</label><label class="check"><input type="checkbox"><span class="box"></span>لوازم برقی کوچک</label></div><p class="hint">برای دسته‌هایی که مجوز ویژه می‌خواهند، در مرحله‌ی مدارک از شما مجوز همان دسته را می‌خواهیم.</p></div>
+          <div class="field seller-field"><label>دسته‌های کالایی که می‌فروشید</label><div class="row" style="gap:6px 22px"><label class="check"><input type="checkbox" checked><span class="box"></span>لوازم خانگی بزرگ</label><label class="check"><input type="checkbox"><span class="box"></span>مبلمان</label><label class="check"><input type="checkbox" checked><span class="box"></span>فرش و گلیم</label><label class="check"><input type="checkbox" checked><span class="box"></span>آشپزخانه و ظروف</label><label class="check"><input type="checkbox" checked><span class="box"></span>کالای خواب</label><label class="check"><input type="checkbox"><span class="box"></span>روشنایی</label><label class="check"><input type="checkbox"><span class="box"></span>صوتی و تصویری</label><label class="check"><input type="checkbox"><span class="box"></span>لوازم برقی کوچک</label></div><p class="hint">برای دسته‌هایی که مجوز ویژه می‌خواهند، در مرحله‌ی مدارک از شما مجوز همان دسته را می‌خواهیم.</p></div>
           <div class="grid grid--2">
-            <div class="field"><label>تعداد تقریبی کالاها</label><select class="input"><option selected>۵۰ تا ۲۰۰ کالا</option><option>کمتر از ۵۰ کالا</option><option>۲۰۰ تا ۱۰۰۰ کالا</option><option>بیشتر از ۱۰۰۰ کالا</option></select></div>
-            <div class="field"><label>روش فروش تا امروز</label><select class="input"><option selected>فروشگاه حضوری و سایت شخصی</option><option>فقط فروشگاه حضوری</option><option>بازارگاه دیگر</option><option>تازه شروع می‌کنم</option></select></div>
+            <div class="field seller-field"><label>تعداد تقریبی کالاها</label><select class="input"><option selected>۵۰ تا ۲۰۰ کالا</option><option>کمتر از ۵۰ کالا</option><option>۲۰۰ تا ۱۰۰۰ کالا</option><option>بیشتر از ۱۰۰۰ کالا</option></select></div>
+            <div class="field seller-field"><label>روش فروش تا امروز</label><select class="input"><option selected>فروشگاه حضوری و سایت شخصی</option><option>فقط فروشگاه حضوری</option><option>بازارگاه دیگر</option><option>تازه شروع می‌کنم</option></select></div>
           </div>
-          <div class="field"><label>نشانی محل فعالیت و انبار</label><input class="input" value="تهران، خیابان ولیعصر، بالاتر از میدان ونک، پلاک ۱۲۴" placeholder="" ></div>
+          <div class="field seller-field"><label>نشانی محل فعالیت و انبار</label><input class="input" value="تهران، خیابان ولیعصر، بالاتر از میدان ونک، پلاک ۱۲۴" placeholder="" ></div>
           <div class="grid grid--2">
-            <div class="field"><label>کد پستی ۱۰ رقمی</label><input class="input" value="۱۹۶۹۸۵۴۳۲۱" placeholder="" inputmode="numeric"></div>
-            <div class="field"><label>کد معرف (اگر دارید)</label><input class="input" value="" placeholder="مثلاً کد نماینده‌ی شهرتان" ></div>
+            <div class="field seller-field"><label>کد پستی ۱۰ رقمی</label><input class="input" value="۱۹۶۹۸۵۴۳۲۱" placeholder="" inputmode="numeric"></div>
+            <div class="field seller-field"><label>کد معرف (اگر دارید)</label><input class="input" value="" placeholder="مثلاً کد نماینده‌ی شهرتان" ></div>
           </div></section>
-        <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+        <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">۲. صاحب کسب‌وکار</h2></div></div>
   
           <div class="grid grid--2">
-            <div class="field"><label>نام و نام خانوادگی مسئول فروشگاه</label><input class="input" value="رضا احمدی" placeholder="" ></div>
-            <div class="field"><label>کد ملی</label><input class="input" value="۰۰۱۲۳۴۵۶۷۸" placeholder="" inputmode="numeric"><p class="hint">برای هر کد ملی یک پنل ساخته می‌شود.</p></div>
-            <div class="field"><label>شماره‌ی موبایل به نام خودتان</label><input class="input" value="۰۹۱۲ ۳۴۵ ۶۷۸۹" placeholder="" inputmode="tel"><p class="hint">کد ورود و خبرهای مهم به همین شماره پیامک می‌شود.</p></div>
-            <div class="field"><label>ایمیل</label><input class="input" value="shop@example.ir" placeholder="" dir="ltr" style="text-align:left"></div>
+            <div class="field seller-field"><label>نام و نام خانوادگی مسئول فروشگاه</label><input class="input" value="رضا احمدی" placeholder="" ></div>
+            <div class="field seller-field"><label>کد ملی</label><input class="input" value="۰۰۱۲۳۴۵۶۷۸" placeholder="" inputmode="numeric"><p class="hint">برای هر کد ملی یک پنل ساخته می‌شود.</p></div>
+            <div class="field seller-field"><label>شماره‌ی موبایل به نام خودتان</label><input class="input" value="۰۹۱۲ ۳۴۵ ۶۷۸۹" placeholder="" inputmode="tel"><p class="hint">کد ورود و خبرهای مهم به همین شماره پیامک می‌شود.</p></div>
+            <div class="field seller-field"><label>ایمیل</label><input class="input" value="shop@example.ir" placeholder="" dir="ltr" style="text-align:left"></div>
           </div>
           <div class="alert alert--info"><span>شماره‌ی موبایل باید به نام خودتان باشد و با کد ملی‌تان هم‌خوانی داشته باشد تا احراز هویتتان سریع و راحت انجام شود.</span></div></section>
-        <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+        <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">۳. حساب بانکی برای تسویه</h2></div></div>
   
           <div class="grid grid--2">
-            <div class="field"><label>شماره‌ی شبا</label><input class="input" value="IR۱۲ ۰۵۴۰ ۲۱۰۰ ۰۰۱۲ ۳۴۵۶ ۷۸۹۰ ۱" placeholder="" dir="ltr" style="text-align:left"><p class="hint">پول فروش فقط به حسابی واریز می‌شود که به نام خودتان یا شرکتتان است.</p></div>
-            <div class="field"><label>نام صاحب حساب</label><input class="input" value="رضا احمدی" placeholder="" ></div>
-            <div class="field"><label>بانک</label><select class="input"><option selected>بانک تجارت</option><option>بانک مهر</option><option>بانک ملی</option><option>بانک ملت</option><option>بانک دیگر</option></select></div>
-            <div class="field"><label>وضعیت مالیات بر ارزش افزوده</label><select class="input"><option selected>مشمول هستم و گواهی دارم</option><option>مشمول نیستم</option></select></div>
+            <div class="field seller-field"><label>شماره‌ی شبا</label><input class="input" value="IR۱۲ ۰۵۴۰ ۲۱۰۰ ۰۰۱۲ ۳۴۵۶ ۷۸۹۰ ۱" placeholder="" dir="ltr" style="text-align:left"><p class="hint">پول فروش فقط به حسابی واریز می‌شود که به نام خودتان یا شرکتتان است.</p></div>
+            <div class="field seller-field"><label>نام صاحب حساب</label><input class="input" value="رضا احمدی" placeholder="" ></div>
+            <div class="field seller-field"><label>بانک</label><select class="input"><option selected>بانک تجارت</option><option>بانک مهر</option><option>بانک ملی</option><option>بانک ملت</option><option>بانک دیگر</option></select></div>
+            <div class="field seller-field"><label>وضعیت مالیات بر ارزش افزوده</label><select class="input"><option selected>مشمول هستم و گواهی دارم</option><option>مشمول نیستم</option></select></div>
           </div>
           <div class="row row--between mt">
             <span class="small muted">با ادامه، <a class="link" href="../../terms-seller/">قوانین فروشندگان</a> را می‌پذیرید.</span>
-            <button class="btn btn--primary" type="submit">ذخیره و ادامه به بارگذاری مدارک</button>
+            <button class="btn btn--primary seller-deskonly-btn" type="submit">ذخیره و ادامه به بارگذاری مدارک</button>
           </div></section>
       </div>
       <div style="display:grid;gap:20px">
-        <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+        <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">همکاری با دوسر سود چطور است؟</h2></div></div>
   
           <dl class="kv" style="grid-template-columns:130px 1fr">
@@ -107,14 +112,17 @@
             <dt>پشتیبانی</dt><dd>شبانه‌روزی، همه‌ی روزهای هفته</dd>
           </dl>
           <p class="small muted mt-s" style="line-height:1.9">در خرید قسطی، اعتبار خریدار با تأمین‌کننده‌ی اعتبار است و شما درگیر قسط‌های او نیستید. سفارش قسطی در پنلتان مانند سفارش نقدی دیده می‌شود.</p></section>
-        <section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+        <section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">مرحله‌های بعدی</h2></div></div>
   <ol class="timeline"><li class="done"><strong>ثبت اطلاعات فروشگاه</strong><span>همین صفحه</span></li><li class=""><strong>بارگذاری مدارک و احراز هویت</strong><span>کارت ملی، مدرک محل فعالیت و مجوز دسته‌ها</span></li><li class=""><strong>بررسی مدارک</strong><span>وضعیت بررسی را در پنل می‌بینید و با پیامک خبرتان می‌کنیم</span></li><li class=""><strong>خواندن و پذیرش قرارداد همکاری</strong><span>پیش از فعال شدن فروش</span></li><li class=""><strong>فعال شدن فروشگاه</strong><span>از آن لحظه کالا منتشر می‌کنید و سفارش می‌گیرید</span></li></ol></section>
         <div class="alert alert--ok"><span>تا پیش از تأیید مدارک هم می‌توانید وارد پنل شوید، آموزش ببینید و پیش‌نویس کالاهایتان را آماده کنید.</span></div>
       </div>
-    </div></form>
-  </div></section></main>
+    </div>
+    <div class="m-actionbar seller-actionbar">
+  <div class="m-actionbar__price"><small>مرحله‌ی ثبت‌نام</small><strong>اطلاعات فروشگاه</strong></div><button class="btn btn--primary" type="submit">ذخیره و ادامه به مدارک</button></div>
+    </form>
+  </div></section></div></main>
 <div class="toasts" data-toasts aria-live="polite"></div>
 <script src="../../assets/js/data.js"></script>
 <script src="../../assets/js/main.js"></script>
