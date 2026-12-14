@@ -19,6 +19,21 @@ for (const p of paths) {
   await tab.setViewport(vp);
   await tab.goto(pathToFileURL(file).href, { waitUntil: 'networkidle0', timeout: 60000 });
   await tab.evaluate(() => document.fonts.ready);
+  // اسکرول تا انتها تا عکس‌های lazy زیر صفحه هم بارگذاری شوند، بعد برگشت به بالا
+  await tab.evaluate(async () => {
+    const step = Math.max(400, innerHeight - 100);
+    for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+      scrollTo(0, y); await new Promise(r => setTimeout(r, 90));
+    }
+    scrollTo(0, document.documentElement.scrollHeight);
+    await new Promise(r => setTimeout(r, 250));
+    scrollTo(0, 0);
+  });
+  // عکس‌های پنهان (نسخه‌ی دیگر صفحه) ممکن است هیچ‌وقت بارگذاری نشوند؛ سقف انتظار می‌گذاریم
+  await tab.evaluate(() => Promise.race([
+    Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))),
+    new Promise(r => setTimeout(r, 2500)),
+  ]));
   await new Promise(r => setTimeout(r, 400));
   const name = (p === 'home' ? 'home' : p.replaceAll('/', '-')) + '-' + kind + '.png';
   await tab.screenshot({ path: join(ROOT, outdir, name), fullPage: true });

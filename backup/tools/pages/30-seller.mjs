@@ -80,10 +80,11 @@ const orderItemsText = o => o.items.map(([id, q]) => sp(id).name.split('،')[0] 
 /* ===== کمک‌سازهای مشترک همین فایل =====
    کلاس‌های seller-* فقط برای محدود کردن استایل موبایل همین گروه‌اند و در دسکتاپ اثری ندارند.
    نشانه‌گذاری فقط‌موبایل با seller-monly در دسکتاپ پنهان است (mobile-seller.css). */
+const sampleNote = `<p class="small muted mt" style="line-height:1.9">این نسخه برای بررسی طراحی است و داده‌های آن نمونه‌اند.</p>`;
 const P = (active, title, body, opts = {}) => panelShell({ kind: 'seller', active, title, nav: opts.nav !== false,
-  body: FIX + `<div class="seller-page${opts.cls ? ' ' + opts.cls : ''}">${body}</div>` });
+  body: FIX + `<div class="seller-page${opts.cls ? ' ' + opts.cls : ''}">${body}${sampleNote}</div>` });
 const B = (title, body, cls = 'seller-bare') => bareShell({ title, extraCss: panelCss(),
-  body: `<div class="${cls}">${body}</div>` });
+  body: `<div class="${cls}">${body}${cls === 'seller-print' ? '' : sampleNote}</div>` });
 const intro = (sub, actions = '') => `<div class="row row--between mb seller-intro" style="align-items:flex-start">
   <p class="muted" style="max-width:46em;line-height:1.95">${sub}</p>
   ${actions ? `<div class="row seller-intro__actions">${actions}</div>` : ''}</div>`;
@@ -1224,7 +1225,7 @@ function finance() {
     `<a class="btn btn--primary" href="${url('seller/settlement/')}">درخواست تسویه</a>`)}
   <div class="grid grid--4 mb">
     ${statCard('جمع فروش ۳۰ روز', '۸۴۲ میلیون تومان', fa(47) + ' سفارش')}
-    ${statCard('کمیسیون ۳۰ روز', '۷۴٫۶ میلیون تومان', 'میانگین ' + pct(9) + ' فروش')}
+    ${statCard('کمیسیون ۳۰ روز', '۸۸٫۳ میلیون تومان', 'میانگین ٪۱۰٫۵ فروش')}
     ${statCard('موجودی قابل برداشت', toman(128450000), 'آماده‌ی درخواست تسویه')}
     ${statCard('پول در دوره‌ی نگهداری', toman(96300000), 'پس از تحویل و پایان مهلت مرجوعی آزاد می‌شود')}
   </div>

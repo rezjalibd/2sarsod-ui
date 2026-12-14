@@ -25,7 +25,8 @@ const CSS = `<style>
 .a-sec{margin-top:28px}
 .a-sec__head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .a-sec__head h2{font-size:18px}
-.a-sec__head .link{font-size:13px;white-space:nowrap}
+.a-sec__head .link{font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;margin-block:-9px}
+.a-sec>.link,.a-scroll button.link{display:inline-flex;align-items:center;min-height:44px}
 .a-rail{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 10px;scroll-snap-type:x proximity}
 .a-rail::-webkit-scrollbar{display:none}
 .a-rail>*{scroll-snap-align:start}
@@ -42,6 +43,7 @@ const CSS = `<style>
 .apc__off{position:absolute;top:8px;left:8px;background:var(--orange);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px}
 .apc__tag{position:absolute;top:8px;right:8px;background:#fff;color:var(--steel);font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;border:1px solid #D5DFEC}
 .apc h3{font-family:IRANSansX,Tahoma,sans-serif;font-size:13px;font-weight:700;color:var(--text);line-height:1.7;margin:10px 2px 4px;min-height:calc(2*1.7em);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.apc h3 a{display:block;min-height:44px}
 .apc h3 a:hover{color:var(--steel)}
 .apc__rate{font-size:11.5px;color:var(--muted);margin:0 2px;display:flex;gap:4px;align-items:center}
 .apc__old{font-size:12px;color:var(--muted);text-decoration:line-through;margin:6px 2px 0;min-height:1.5em}
@@ -119,7 +121,7 @@ const CSS = `<style>
 .a-sticky__price strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:18px;color:var(--navy);line-height:1.4}
 .a-sticky__price small{font-family:IRANSansX,Tahoma,sans-serif;font-weight:400;font-size:11px;color:var(--muted)}
 .a-sticky .btn{flex:1;min-height:52px}
-.a-qty button{width:35px;height:39px}
+.a-qty button{width:44px;height:44px}
 .a-qty output{min-width:30px}
 
 /* اسپلش و آنبوردینگ */
@@ -139,7 +141,7 @@ const CSS = `<style>
 .a-splash .btn{position:relative;z-index:1;min-width:190px}
 .a-splash small{color:#8FA3BE;font-size:12px;margin-top:18px;position:relative;z-index:1}
 .a-ob{flex:1;display:flex;flex-direction:column;background:#fff;min-height:0}
-.a-ob__skip{align-self:flex-start;margin:16px 18px 0;font-weight:700;font-size:13.5px;color:var(--steel);padding:6px 4px}
+.a-ob__skip{align-self:flex-start;margin:10px 12px 0;font-weight:700;font-size:13.5px;color:var(--steel);padding:12px 10px;min-height:44px;display:inline-flex;align-items:center}
 .a-ob__slides{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
 .a-ob__slides::-webkit-scrollbar{display:none}
 .a-ob__slide{flex:none;width:100%;scroll-snap-align:start;padding:14px 26px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow-y:auto;scrollbar-width:none}
@@ -171,7 +173,7 @@ const CSS = `<style>
 
 /* جست‌وجوی اپ */
 .a-chips{display:flex;gap:8px;flex-wrap:wrap}
-.a-chips .chip{font-size:13px;min-height:38px;padding:6px 13px}
+.a-chips .chip{font-size:13px;min-height:44px;padding:6px 13px}
 .a-trend{display:grid;gap:2px}
 .a-trend a{display:flex;align-items:center;gap:13px;padding:11px 6px;border-bottom:1px solid var(--line);font-size:14px;color:var(--text)}
 .a-trend a:last-child{border-bottom:0}
@@ -537,6 +539,7 @@ function appCategories() {
     </nav>
     <div style="flex:1;min-width:0">${panels}</div>
   </div>
+  ${appNote}
   <script>
   (function(){
     var btns=document.querySelectorAll('[data-cat-btn]'),panels=document.querySelectorAll('[data-cat-panel]');
@@ -745,8 +748,8 @@ function appProduct() {
 }
 
 /* ================= سبد خرید اپ ================= */
-const CART = [productById('p11'), productById('p14'), productById('p20')];
-const CART_TOTAL = CART.reduce((s, p) => s + p.price, 0);
+const CART = [[productById('p11'), 1], [productById('p14'), 2], [productById('p20'), 1]];
+const CART_TOTAL = CART.reduce((s, [p, q]) => s + p.price * q, 0);
 
 function appCart() {
   const groups = [
@@ -763,14 +766,14 @@ function appCart() {
       <strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);font-size:14.5px">${name}</strong>
       <span class="small muted">ارسال از ${city}</span>
     </div>
-    ${items.map(p => `<div class="a-cartitem">
+    ${items.map(([p, q]) => `<div class="a-cartitem">
       <img src="${img(p.img)}" alt="${p.name}">
       <div style="flex:1;min-width:0">
         <h3>${p.name}</h3>
         <p class="small muted" style="line-height:1.85">${p.offers[0].warranty} · ${p.offers[0].ship}</p>
         <div class="row row--between mt-s">
-          <span class="qty a-qty"><button type="button" data-qty="-1" aria-label="کم کردن تعداد">−</button><output>۱</output><button type="button" data-qty="1" aria-label="زیاد کردن تعداد">+</button></span>
-          <strong class="num">${toman(p.price)}</strong>
+          <span class="qty a-qty"><button type="button" data-qty="-1" aria-label="کم کردن تعداد">−</button><output>${fa(q)}</output><button type="button" data-qty="1" aria-label="زیاد کردن تعداد">+</button></span>
+          <strong class="num">${toman(p.price * q)}</strong>
         </div>
         <div class="row mt-s" style="gap:16px">
           <button class="link" type="button" data-demo-toast="کالا برای خرید بعدی ذخیره شد." style="background:none;border:0;border-bottom:1.5px solid currentColor;cursor:pointer;font-size:13px">ذخیره برای بعد</button>
@@ -864,7 +867,7 @@ function appCheckout() {
       <div class="a-card">
         <div class="row row--between">
           <div><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);font-size:14.5px">استفاده از کیف پول</strong>
-            <span class="small muted" style="display:block">موجودی شما: ${toman(850000)}</span></div>
+            <span class="small muted" style="display:block">موجودی شما: ${toman(680000)}</span></div>
           <label class="switch"><input type="checkbox" checked aria-label="استفاده از کیف پول"><span class="tr"></span></label>
         </div>
         <p class="small muted mt-s" style="line-height:1.9">با روشن بودن این گزینه، موجودی کیف پول از مبلغ قابل پرداخت کم می‌شود.</p>
@@ -875,22 +878,22 @@ function appCheckout() {
       <div class="a-sec__head"><h2 style="font-size:16px">خلاصه‌ی سفارش</h2>
         <a class="link" href="${url('app/cart/')}">ویرایش سبد</a></div>
       <div class="a-card">
-        ${CART.map(p => `<div class="row" style="margin-bottom:12px;flex-wrap:nowrap">
+        ${CART.map(([p, q]) => `<div class="row" style="margin-bottom:12px;flex-wrap:nowrap">
           <img src="${img(p.img)}" alt="" style="width:52px;height:46px;border-radius:9px;object-fit:cover;background:var(--canvas);flex:none">
-          <span style="flex:1;min-width:0;font-size:13px;line-height:1.7">${p.name}</span>
-          <strong class="num" style="font-size:13.5px;white-space:nowrap">${fa(p.price)}</strong></div>`).join('')}
+          <span style="flex:1;min-width:0;font-size:13px;line-height:1.7">${p.name}${q > 1 ? ' × ' + fa(q) : ''}</span>
+          <strong class="num" style="font-size:13.5px;white-space:nowrap">${fa(p.price * q)}</strong></div>`).join('')}
         <hr class="divider" style="margin:14px 0">
         <div class="price-line"><span>جمع کالاها</span><span>${toman(CART_TOTAL)}</span></div>
         <div class="price-line"><span>هزینه‌ی ارسال</span><span class="free-ship">رایگان</span></div>
-        <div class="price-line"><span>پرداخت از کیف پول</span><span>− ${toman(850000)}</span></div>
-        <div class="price-line total"><span>مبلغ قابل پرداخت</span><span>${toman(CART_TOTAL - 850000)}</span></div>
+        <div class="price-line"><span>پرداخت از کیف پول</span><span>− ${toman(680000)}</span></div>
+        <div class="price-line total"><span>مبلغ قابل پرداخت</span><span>${toman(CART_TOTAL - 680000)}</span></div>
         <p class="small muted mt-s" style="line-height:1.9">با این خرید ${fa(Math.floor(CART_TOTAL / 100000))} امتیاز باشگاه می‌گیرید. پرداخت شما به معنای پذیرش قوانین خرید است.</p>
       </div>
     </section>
     ${appNote}
   </div>`;
   const bar = `<div class="a-sticky">
-    <div class="a-sticky__price"><span>مبلغ قابل پرداخت</span><strong>${fa(CART_TOTAL - 850000)} <small>تومان</small></strong></div>
+    <div class="a-sticky__price"><span>مبلغ قابل پرداخت</span><strong>${fa(CART_TOTAL - 680000)} <small>تومان</small></strong></div>
     <button class="btn btn--primary" type="button" data-demo-toast="در اپ واقعی، این‌جا به درگاه پرداخت یا روال تأمین‌کننده‌ی قسط می‌روید.">پرداخت و ثبت سفارش</button>
   </div>`;
   return appShell({ title: 'تسویه‌ی اپ', active: 'app/cart/', body: screen(content, bar) });
@@ -910,8 +913,8 @@ function appAccount() {
       </div>
       <div class="a-profile__stats">
         <div><b>${fa(ORDERS.length)}</b><small>سفارش</small></div>
-        <div><b>${fa(340)}</b><small>امتیاز باشگاه</small></div>
-        <div><b>${fa(850000)}</b><small>تومان در کیف پول</small></div>
+        <div><b>${fa(185)}</b><small>امتیاز باشگاه</small></div>
+        <div><b>${fa(680000)}</b><small>تومان در کیف پول</small></div>
       </div>
     </div>
 
@@ -928,9 +931,9 @@ function appAccount() {
           <strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);font-size:14.5px">سفارش <span dir="ltr">DS-10491</span></strong>
           ${badge('در حال ارسال', 'warn')}
         </div>
-        <p class="small muted mt-s" style="line-height:1.9">ثبت‌شده در ۱۱ آذر ۱۴۰۵ · ${toman(12700000)} · تحویل به تهران</p>
+        <p class="small muted mt-s" style="line-height:1.9">ثبت‌شده در ۱۱ آذر ۱۴۰۵ · ${toman(14500000)} · تحویل به تهران</p>
         <div class="row mt-s">
-          <a class="btn btn--navy" href="${url('app/notifications/')}" style="min-height:42px">پیگیری سفارش</a>
+          <a class="btn btn--navy" href="${url('app/notifications/')}" style="min-height:44px">پیگیری سفارش</a>
           <button class="btn btn--line" type="button" data-demo-toast="فاکتور این سفارش برایتان آماده شد.">دریافت فاکتور</button>
         </div>
       </div>
@@ -942,12 +945,12 @@ function appAccount() {
           <strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy)">${icon('star')} باشگاه مشتریان</strong>
           ${badge('نقره‌ای', 'navy')}
         </div>
-        <p class="small muted mt-s" style="line-height:1.95">شما ${fa(340)} امتیاز دارید. هر ۱۰۰ هزار تومان خرید، یک امتیاز تازه برایتان می‌آورد. تا سطح طلایی ${fa(160)} امتیاز دیگر مانده است.</p>
-        <div class="a-clubbar" aria-hidden="true"><i style="width:68%"></i></div>
+        <p class="small muted mt-s" style="line-height:1.95">شما ${fa(185)} امتیاز قابل استفاده دارید و امتیاز تجمعی‌تان ${fa(250)} است. هر ۱۰۰ هزار تومان خرید، یک امتیاز تازه برایتان می‌آورد. تا سطح طلایی ${fa(250)} امتیاز دیگر مانده است.</p>
+        <div class="a-clubbar" aria-hidden="true"><i style="width:50%"></i></div>
         <div class="row row--between mt-s"><span class="small muted">نقره‌ای از ${fa(200)} امتیاز</span><span class="small muted">طلایی از ${fa(500)} امتیاز</span></div>
       </div>
       <div class="a-list mt-s">
-        ${listRow('wallet', 'کیف پول', `موجودی شما ${toman(850000)} است`, 'app/account/')}
+        ${listRow('wallet', 'کیف پول', `موجودی شما ${toman(680000)} است`, 'app/account/')}
         ${listRow('gift', 'کارت هدیه‌های من', 'کارت هدیه را این‌جا فعال و استفاده کنید', 'app/account/')}
       </div>
     </section>
@@ -955,7 +958,7 @@ function appAccount() {
     <section class="a-sec" aria-label="خریدهای شما">
       <div class="a-sec__head"><h2>خریدهای شما</h2></div>
       <div class="a-list">
-        ${listRow('heart', 'علاقه‌مندی‌ها', 'کالاهایی که برای بعد نگه داشته‌اید', 'app/search/', '۴')}
+        ${listRow('heart', 'علاقه‌مندی‌ها', 'کالاهایی که برای بعد نگه داشته‌اید', 'app/search/', '۶')}
         ${listRow('scale', 'مقایسه‌ی کالاها', 'تا چهار کالای یک دسته را کنار هم ببینید', 'app/search/')}
         ${listRow('pin', 'نشانی‌ها', 'نشانی پیش‌فرض: خانه، تهران', 'app/checkout/')}
         ${listRow('msg', 'نظرها و پرسش‌های من', 'نظر و پرسش‌هایی که ثبت کرده‌اید', 'app/product/')}
@@ -1380,8 +1383,8 @@ function components() {
         ${shopCard(SELLERS[0])}
         <div style="display:grid;gap:16px;align-content:start">
           ${brandCard(BRANDS[0])}
-          ${statCard('امتیاز باشگاه شما', fa(340), 'سطح نقره‌ای · تا طلایی ۱۶۰ امتیاز')}
-          ${statCard('موجودی کیف پول', toman(850000), 'قابل استفاده در تسویه')}
+          ${statCard('امتیاز باشگاه شما', fa(185), 'سطح نقره‌ای · تا طلایی ۲۵۰ امتیاز')}
+          ${statCard('موجودی کیف پول', toman(680000), 'قابل استفاده در تسویه')}
         </div>
       </div>
       <div class="grid grid--3 mt">
