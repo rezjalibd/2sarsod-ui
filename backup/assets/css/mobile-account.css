@@ -1,0 +1,305 @@
+/* استایل موبایل گروه حساب و محتوا؛ قرارداد: tools/MOBILE-CONTRACT.md
+   همه‌ی قاعده‌ها با کلاس یکتای همین گروه محدود شده‌اند تا به گروه‌های دیگر نشت نکنند:
+   حساب با .account و محتوای متنی با main:has(>.content-hero) و خطاها با .err.
+   دسکتاپ دست‌نخورده است؛ تنها قاعده‌ی دسکتاپ پنهان کردن داشبورد موبایل است. */
+@media (min-width:761px){
+  .ac-m{display:none}
+}
+
+@media (max-width:760px){
+  /* ============ قاب حساب ============ */
+  section.page:has(.account){padding-top:0;padding-bottom:36px}
+  .wrap:has(>.account)>.crumbs{display:none}
+  .account{gap:0}
+  .account>.side{display:none}
+  .account .m-subhead{margin:0 -18px 14px;padding-inline:8px}
+  .account .ac-hide-m{display:none}
+  .account .btn{min-height:48px}
+  .account .btn--line{min-height:44px}
+  .account .card{padding:16px;border-radius:16px}
+  .account .grid{gap:12px}
+  .account .alert{padding:14px;font-size:13.5px;border-radius:14px}
+  .account .empty{padding:36px 18px;border-radius:16px}
+  .account .empty .btn{width:100%;min-height:52px}
+  .account .st{font-size:17px;margin:24px 0 12px}
+  .account .st .link{display:inline-flex;align-items:center;min-height:44px}
+  .account .stat{padding:14px;border-radius:14px}
+  .account .stat strong{font-size:19px}
+  .account .stat span,.account .stat small{font-size:12px}
+
+  /* سربرگ صفحه‌ی دسکتاپ زیر سربرگ برگشت‌دار: تیتر تکراری حذف، توضیح و اقدام می‌ماند */
+  .account .ph{display:block;margin-bottom:14px}
+  .account .ph h1{display:none}
+  .account .ph p{font-size:13.5px;line-height:1.9;margin-top:0}
+  .account .ph>.btn,.account .ph>a.btn{margin-top:10px;min-height:44px}
+
+  /* ============ داشبورد موبایل ============ */
+  .ac-m{margin-top:14px}
+  .account .ac-dash-hero,.account .ac-dash-stats,.account .ac-dash-cards,
+  .account .ac-dash-short,.account .ac-dash-short-title{display:none}
+  .ac-profile{display:block;background:var(--navy);color:#fff;border-radius:18px;
+    padding:18px;position:relative;overflow:hidden}
+  .ac-profile::after{content:"";position:absolute;left:-38px;top:-38px;width:118px;height:118px;
+    border:16px solid var(--orange);border-radius:50%;opacity:.9}
+  .ac-profile__top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+  .ac-profile .avatar{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35)}
+  .ac-profile__tx{flex:1;min-width:0}
+  .ac-profile__tx strong{display:block;font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:18px;line-height:1.6}
+  .ac-profile__tx small{display:block;color:#C9D6E8;font-size:13px;text-align:right}
+  .ac-profile__stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1;
+    margin-top:16px;padding-top:14px;border-top:1px solid var(--line-d)}
+  .ac-profile__stats small{display:block;color:#AFC0D6;font-size:11.5px;line-height:1.7}
+  .ac-profile__stats strong{display:block;font-family:Peyda,IRANSansX,Tahoma,sans-serif;
+    font-size:14.5px;line-height:1.7;overflow-wrap:anywhere;word-spacing:.14em}
+  .ac-status{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 10px 8px;margin-top:12px}
+  .ac-status__head{display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+  .ac-status__head h2{font-size:16px}
+  .ac-status__head a{display:inline-flex;align-items:center;min-height:44px;
+    color:var(--steel);font-weight:700;font-size:13px}
+  .ac-status__grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .ac-status__grid a{display:flex;flex-direction:column;align-items:center;gap:6px;
+    min-height:76px;padding:8px 2px;font-size:12px;color:var(--text);text-align:center;line-height:1.6}
+  .ac-status__ic{position:relative;width:46px;height:46px;border-radius:14px;background:var(--tint);
+    color:var(--navy);display:grid;place-items:center}
+  .ac-status__ic .ic{width:22px;height:22px}
+  .ac-status__n{position:absolute;top:-6px;left:-6px;min-width:20px;height:20px;padding:0 5px;
+    border-radius:10px;background:var(--orange);color:#fff;font-size:11px;font-weight:700;
+    display:grid;place-items:center}
+  .ac-label{font-size:14px;margin:20px 2px 10px;color:var(--muted)}
+  .ac-m .m-row{min-height:60px}
+  .ac-m .ac-row--out .m-row__tx strong{color:var(--err)}
+  .ac-m .ac-row--out .m-row__ic{background:var(--err-bg);color:var(--err)}
+  /* اخیراً دیده‌اید: ریل افقی با peek */
+  .account .ac-recent{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;
+    scrollbar-width:none;margin-inline:-18px;padding:2px 18px 8px;-webkit-overflow-scrolling:touch}
+  .account .ac-recent::-webkit-scrollbar{display:none}
+  .account .ac-recent>.pc{flex:0 0 min(168px,46vw);scroll-snap-align:start}
+
+  /* ============ کارت‌ها و ردیف‌های حساب ============ */
+  .account .hero-card{padding:20px;border-radius:18px}
+  .account .hero-card h2{font-size:21px;line-height:1.6}
+  .account .hero-card p{font-size:13.5px;line-height:1.95}
+  .account .hero-card .row{gap:8px}
+  .account .hero-card .btn{flex:1;min-height:48px;padding:0 14px}
+  .account .ocard{padding:14px;border-radius:16px;margin-bottom:12px}
+  .account .ocard__head{padding-bottom:10px;margin-bottom:8px;gap:8px}
+  .account .ocard__head .small{display:block;margin-top:2px}
+  .account .irow{gap:12px;padding:9px 0}
+  .account .irow img{width:56px;height:52px;border-radius:10px}
+  .account .irow strong{font-size:13.5px}
+  .account .ocard>.row{flex-wrap:wrap;gap:10px}
+  .account .ocard>.row>.row{flex:1 1 100%;gap:8px}
+  .account .ocard>.row>.row .btn{flex:1;min-height:44px;padding:0 10px}
+  .account .kv{padding:8px 0;font-size:13.5px;gap:12px}
+  .account .kv b{max-width:62%;line-height:1.85}
+  .account .tabs{position:sticky;top:56px;z-index:28;overflow-x:auto;scrollbar-width:none;
+    margin-inline:-18px;padding:6px 18px;border-radius:0;background:var(--canvas)}
+  .account .tabs::-webkit-scrollbar{display:none}
+  .account .tab{flex:1 1 auto;min-height:44px;padding:0 8px;font-size:13px;white-space:nowrap}
+  .account .timeline li{padding-bottom:16px}
+  .account .timeline strong{font-size:14px}
+  .account .timeline span{font-size:12.5px;line-height:1.85}
+  .account .addr-card{padding:16px;border-radius:16px;height:auto}
+  .account .addr-card .row.mt-s{gap:8px}
+  .account .addr-card .row.mt-s .btn{flex:1;min-height:44px;padding:0 8px}
+  .account .favgrid{gap:10px}
+  .account .ac-fav-actions{position:relative;z-index:2;margin-top:10px}
+  .account .ac-fav-actions .btn--navy{font-size:13px;padding:0 8px}
+  .account .ac-fav-actions .btn--line{width:44px;padding:0;flex:none}
+  .account .notif{padding:14px 14px 14px 58px;border-radius:16px;gap:11px;position:relative}
+  .account .notif>span.small{position:absolute;left:14px;top:16px;font-size:11.5px;white-space:nowrap}
+  .account .notif .ic{width:40px;height:40px;border-radius:11px}
+  .account .notif .link{display:inline-flex;align-items:center;min-height:44px}
+  .account .notif .link::after{content:"";position:absolute;inset:0}
+  .account .mission{padding:12px 0;gap:11px}
+  .account .mission .ic{width:40px;height:40px}
+  .account .mission .badge{flex:none}
+  .account .gift{padding:20px;border-radius:18px}
+  .account .gift::after{width:104px;height:104px;border-width:15px;left:-42px;bottom:-42px;opacity:.65}
+  .account .gift p,.account .gift .amt{position:relative;z-index:1}
+  .account .gift .amt{font-size:25px}
+  .account .ac-ticket{padding:14px!important}
+  .account .ac-ticket a{display:inline-flex;align-items:center;min-height:44px}
+  .account .thread{padding:12px;border-radius:14px}
+  .account .bubble{max-width:92%;font-size:13.5px}
+  .account .switch-row{min-height:58px;padding:10px 0;gap:12px}
+  .account .switch::before{content:"";position:absolute;inset:-9px}
+  .account .device{flex-wrap:wrap;padding:14px 0;gap:11px}
+  .account .device .btn{flex:1 1 100%;min-height:44px}
+  .account .pager{margin-top:20px}
+
+  /* جدول حساب: قاب اسکرول افقی، ستون اول چسبان، سربرگ لمسی */
+  .account .tbl-wrap{border-radius:14px;-webkit-overflow-scrolling:touch}
+  .account .tbl{min-width:560px;font-size:13px}
+  .account .tbl th,.account .tbl td{padding:12px 14px}
+  .account .tbl th:first-child,.account .tbl td:first-child{position:sticky;right:0;z-index:1;
+    background:#fff;box-shadow:-8px 0 10px -8px rgba(15,33,58,.35)}
+  .account .tbl thead th:first-child{background:var(--canvas)}
+  .account .cmp{min-width:640px}
+  .account .cmp th,.account .cmp td{min-width:132px}
+  .account .cmp th:first-child,.account .cmp td:first-child{min-width:92px}
+  .account .cmp img{height:96px}
+  .account .cmp .btn{min-height:44px;width:100%;padding:0 10px}
+  .account .cmp .link{display:inline-flex;align-items:center;min-height:44px}
+  /* تراکنش کیف پول و تاریخچه‌ی امتیاز: ردیف کارت‌مانند به جای جدول پهن */
+  .account .ac-tx-table{display:block;min-width:0}
+  .account .ac-tx-table thead{display:none}
+  .account .ac-tx-table tbody{display:block}
+  .account .ac-tx-table tr{display:grid;grid-template-columns:1fr auto;gap:2px 14px;
+    padding:12px 14px;border-bottom:1px solid var(--line)}
+  .account .ac-tx-table tr:last-child{border-bottom:0}
+  .account .ac-tx-table td{border:0;padding:1px 0;position:static;box-shadow:none;background:none}
+  .account .ac-tx-table td:first-child{grid-column:1;grid-row:2;color:var(--muted);font-size:12px}
+  .account .ac-tx-table td:nth-child(2){grid-column:1/-1;grid-row:1;font-weight:700;color:var(--navy);line-height:1.8}
+  .account .ac-wallet-table td:nth-child(3){grid-column:2;grid-row:2;font-weight:700;white-space:nowrap}
+  .account .ac-wallet-table td:nth-child(4){grid-column:1/-1;grid-row:3;color:var(--muted);font-size:12.5px}
+  .account .ac-wallet-table td:nth-child(4)::before{content:"مانده پس از تراکنش: "}
+  .account .ac-club-table td:nth-child(3){grid-column:1;grid-row:3;font-weight:700}
+  .account .ac-club-table td:nth-child(3)::before{content:"امتیاز: ";color:var(--muted);font-weight:400;font-size:12px}
+  .account .ac-club-table td:nth-child(4){grid-column:2;grid-row:3;font-weight:700;white-space:nowrap}
+  .account .ac-club-table td:nth-child(4)::before{content:"کش‌بک: ";color:var(--muted);font-weight:400;font-size:12px}
+  .account .ac-club-table td:nth-child(5){grid-column:2;grid-row:2}
+
+  /* ============ فرم‌های حساب ============ */
+  .account .field{margin-bottom:14px}
+  .account .field label{font-size:13.5px}
+  .account .input{min-height:52px;font-size:16px;border-radius:12px}
+  .account textarea.input{min-height:104px}
+  .account .check{min-height:44px;align-items:center;padding:4px 0}
+  .account .map-ph{height:190px;border-radius:14px;place-items:end center;padding-bottom:16px}
+  .account .card>.row:not(.mb) .btn,.account .card .row.mt-s .btn{flex:1 1 40%}
+  .account .field label.check{display:flex}
+  .account .input-wrap .btn{min-height:44px!important}
+  .account .irow .num{white-space:nowrap;font-size:14px}
+  .account .kv b,.account .price-line{word-spacing:.12em}
+  body:has(.account .m-actionbar) .chat-fab{bottom:calc(var(--mnav-h) + 92px + var(--safe-b))}
+  body:has(.account .m-actionbar) .toasts{bottom:calc(var(--mnav-h) + 90px + var(--safe-b))}
+  .account form .btn[type="submit"]{min-height:52px}
+  .account .chip{min-height:44px}
+  .account .icon-btn{min-width:44px;min-height:44px}
+
+  /* ============ صفحه‌های محتوایی ============ */
+  main:has(>.content-hero)>.page{padding-top:18px;padding-bottom:36px}
+  main>.content-hero{padding:26px 0 24px}
+  main>.content-hero::after{width:120px;height:120px;border-width:16px;left:-44px;top:-44px;opacity:.75}
+  main>.content-hero .eyebrow{margin-bottom:10px;font-size:13px}
+  main>.content-hero h1{font-size:24px;line-height:1.55;word-spacing:.14em}
+  main:has(>.content-hero) h2,main:has(>.content-hero) h3,
+  main:has(>.content-hero) .acc__btn,main:has(>.content-hero) .stat strong,
+  main:has(>.content-hero) .rel a{word-spacing:.14em}
+  main>.content-hero p{font-size:14px;line-height:1.95;margin-top:10px}
+  main:has(>.content-hero) .crumbs{display:none}
+  main:has(>.content-hero) .card{padding:16px;border-radius:16px}
+  main:has(>.content-hero) .card h2{font-size:19px!important;line-height:1.6}
+  main:has(>.content-hero) .grid{gap:12px}
+  main:has(>.content-hero) .btn{min-height:48px}
+  main:has(>.content-hero) .btn--line{min-height:44px}
+  main:has(>.content-hero) .sec{padding:30px 0}
+  main:has(>.content-hero) .sec__head{margin-bottom:16px;gap:10px}
+  main:has(>.content-hero) .sec__head h2{font-size:20px!important;line-height:1.6}
+  main:has(>.content-hero) .sec__head .link{display:inline-flex;align-items:center;min-height:44px}
+  main:has(>.content-hero) img{max-width:100%}
+  /* متن خوانا */
+  main:has(>.content-hero) .prose{font-size:15px;line-height:2.05;overflow-wrap:break-word}
+  main:has(>.content-hero) .prose h2{font-size:19px;margin:28px 0 10px;line-height:1.6}
+  main:has(>.content-hero) .prose h2:first-child{margin-top:0}
+  main:has(>.content-hero) .prose h3{font-size:16.5px;margin:22px 0 8px}
+  main:has(>.content-hero) .prose p{margin-bottom:12px}
+  main:has(>.content-hero) .prose ul,main:has(>.content-hero) .prose ol{padding-right:20px}
+  main:has(>.content-hero) .prose img{width:100%;border-radius:14px}
+  main:has(>.content-hero) .prose table{font-size:13.5px}
+  main:has(>.content-hero) .prose th,main:has(>.content-hero) .prose td{padding:10px 12px;overflow-wrap:anywhere}
+  main:has(>.content-hero) .prose th{width:38%}
+  main:has(>.content-hero) .prose .link{display:inline-block;padding-block:10px;line-height:1.5}
+  /* ستون کناری: عکس تمام‌عرض، فهرست صفحه حذف، مرتبط و پشتیبانی ردیفی */
+  main:has(>.content-hero) .c-grid{gap:20px}
+  main:has(>.content-hero) .c-aside{gap:14px}
+  main:has(>.content-hero) .c-aside>img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px}
+  main:has(>.content-hero) .c-toc-card{display:none}
+  main:has(>.content-hero) .rel a{min-height:52px;padding:10px 14px;border-radius:12px}
+  main:has(>.content-hero) .c-support .link{display:inline-block;padding-block:11px;line-height:1.5}
+  /* عددهای کلیدی، قدم‌ها، ویژگی‌ها */
+  main:has(>.content-hero) .fact-row{margin-bottom:22px}
+  main:has(>.content-hero) .stat{padding:14px;border-radius:14px}
+  main:has(>.content-hero) .stat strong{font-size:18px;overflow-wrap:anywhere}
+  main:has(>.content-hero) .stat span,main:has(>.content-hero) .stat small{font-size:12px}
+  main:has(>.content-hero) .step-card{padding:18px;border-radius:16px}
+  main:has(>.content-hero) .step-card .link{display:inline-flex;align-items:center;min-height:44px;margin-top:6px}
+  main:has(>.content-hero) .feat{padding:16px;border-radius:16px;gap:12px}
+  main:has(>.content-hero) .feat .ic{width:44px;height:44px;border-radius:12px}
+  main:has(>.content-hero) .providers__list li{min-height:48px;display:flex;align-items:center;justify-content:center}
+  /* آکاردئون پرسش‌ها لمسی */
+  main:has(>.content-hero) .acc__btn{min-height:56px;padding:14px 16px;font-size:14.5px;line-height:1.75}
+  main:has(>.content-hero) .acc__body{padding:0 16px 16px;font-size:14px;line-height:2}
+  /* جدول محتوا داخل قاب اسکرول افقی با ستون اول چسبان */
+  main:has(>.content-hero) .tbl-wrap{border-radius:14px;-webkit-overflow-scrolling:touch}
+  main:has(>.content-hero) .tbl{min-width:560px;font-size:13px}
+  main:has(>.content-hero) .tbl th,main:has(>.content-hero) .tbl td{padding:12px 14px}
+  main:has(>.content-hero) .tbl th:first-child,main:has(>.content-hero) .tbl td:first-child{
+    position:sticky;right:0;z-index:1;background:#fff;box-shadow:-8px 0 10px -8px rgba(15,33,58,.35)}
+  main:has(>.content-hero) .tbl thead th:first-child{background:var(--canvas)}
+  /* نوار اقدام پایانی محتوا */
+  main:has(>.content-hero) .cta-band{padding:24px 20px;border-radius:18px;margin-top:36px}
+  main:has(>.content-hero) .cta-band::after{width:104px;height:104px;border-width:15px;left:-42px;top:-42px;opacity:.55}
+  main:has(>.content-hero) .cta-band>div{position:relative;z-index:1}
+  main:has(>.content-hero) .cta-band h2{font-size:20px;line-height:1.6}
+  main:has(>.content-hero) .cta-band p{font-size:13.5px;line-height:1.95}
+  main:has(>.content-hero) .cta-band .row{width:100%;gap:10px}
+  main:has(>.content-hero) .cta-band .btn{flex:1 1 100%;min-height:52px}
+  /* فرم‌های محتوا */
+  main:has(>.content-hero) .field{margin-bottom:14px}
+  main:has(>.content-hero) .field label{font-size:13.5px}
+  main:has(>.content-hero) .input{min-height:52px;font-size:16px;border-radius:12px}
+  main:has(>.content-hero) textarea.input{min-height:104px}
+  main:has(>.content-hero) form .btn[type="submit"]{min-height:52px}
+  main:has(>.content-hero) .map-ph{height:200px;border-radius:14px}
+  main:has(>.content-hero) .ck{min-height:44px}
+  main:has(>.content-hero) .checklist__more{display:flex;align-items:center;min-height:44px}
+  /* شغل‌ها، نقشه‌ی سایت، نمادها، دانلود اپ */
+  main:has(>.content-hero) .row.mb:has(>.chip){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+    margin-inline:-18px;padding:2px 18px 6px;-webkit-overflow-scrolling:touch}
+  main:has(>.content-hero) .row.mb:has(>.chip)::-webkit-scrollbar{display:none}
+  main:has(>.content-hero) .chip{flex:none;min-height:44px}
+  main:has(>.content-hero) .job{padding:16px;border-radius:16px;gap:12px}
+  main:has(>.content-hero) .job>div{min-width:0!important;flex:1 1 100%}
+  main:has(>.content-hero) .job .btn{flex:1 1 100%;min-height:48px}
+  main:has(>.content-hero) .smap{gap:12px}
+  main:has(>.content-hero) .smap a{display:flex;align-items:center;min-height:44px;
+    padding:4px 2px;border-bottom:1px solid var(--line)}
+  main:has(>.content-hero) .smap a:last-child{border-bottom:0}
+  main:has(>.content-hero) .seal-card{padding:20px 16px}
+  main:has(>.content-hero) .seal-art{width:96px;height:96px;margin-bottom:14px}
+  main:has(>.content-hero) .row:has(>.store-btn){display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  main:has(>.content-hero) .store-btn{min-height:60px;padding:10px 14px;gap:9px}
+  main:has(>.content-hero) .store-btn strong{font-size:14.5px;word-spacing:.12em}
+  main:has(>.content-hero) .phone{margin-inline:auto}
+  main:has(>.content-hero) .post-card{border-radius:16px}
+  main:has(>.content-hero) .post-card__body{padding:14px 16px 16px}
+  main:has(>.content-hero) .post-card__meta .link{display:inline-flex;align-items:center;min-height:44px}
+  /* حالت‌های داخل محتوا */
+  main:has(>.content-hero) .empty{padding:36px 18px;border-radius:16px}
+  main:has(>.content-hero) .empty .btn{width:100%;min-height:52px}
+  main:has(>.content-hero) .empty .row{flex-direction:column;gap:10px}
+  main:has(>.content-hero) .empty .row .btn{flex:1 1 100%}
+  main:has(>.content-hero) .pu-card{padding:14px;gap:14px!important}
+  main:has(>.content-hero) .pu-img{width:100%!important;height:180px!important}
+  main:has(>.content-hero) .pu-form{min-width:0!important;max-width:none!important;flex:1 1 100%!important}
+  main:has(>.content-hero) .skel-card{padding:10px;border-radius:14px}
+  main:has(>.content-hero) .alert{padding:14px;font-size:13.5px;border-radius:14px}
+
+  /* ============ خطاها و حالت‌های تمام‌صفحه ============ */
+  main>.err{min-height:100dvh;padding:32px 18px calc(32px + env(safe-area-inset-bottom,0px))}
+  main>.err .logo{width:92px}
+  main>.err .err__art{width:176px;height:142px}
+  main>.err .err__art .hx{width:98px;height:86px;font-size:25px;top:22px}
+  main>.err .err__art .rg{width:72px;height:72px;border-width:12px;top:34px}
+  main>.err .err__art .ln{right:92px;left:68px;top:68px}
+  main>.err h1{font-size:24px;line-height:1.6;margin:12px 0 10px;word-spacing:.14em}
+  main>.err p{font-size:14px;line-height:2}
+  main>.err .row{flex-direction:column;gap:10px;margin-top:24px}
+  main>.err .row .btn{width:100%;min-height:52px}
+  main>.err form .btn{min-height:52px}
+  main>.err .field label{text-align:right}
+  main>.err .input{min-height:52px;font-size:16px}
+  main>.err .link{display:inline-block;padding-block:11px;line-height:1.5}
+}

@@ -861,3 +861,224 @@ li>svg,.alert svg,.btn svg,.chip svg,.badge svg{width:18px;height:18px;vertical-
   .acc__body{padding:0 16px 17px;font-size:14px}
   .acc__btn .chev{width:31px;height:31px}
 }
+
+/* ===== قاب اپ موبایل (مرحله‌ی ۱) =====
+   دسکتاپ: کلاس‌های تازه‌ی موبایل دیده نمی‌شوند و هیچ قانون دسکتاپی عوض نشده است.
+   قرارداد کامل برای مرحله‌ی بعد: tools/MOBILE-CONTRACT.md */
+.mheader,.mnav,.pnav,.mfooter,.msearch,.m-sheet,.m-subhead,.m-actionbar{display:none}
+.toast__act{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:700;font-size:13.5px;cursor:pointer;min-height:40px;flex:none}
+.toast__act:hover{background:rgba(255,255,255,.24)}
+@keyframes cart-bump{35%{transform:scale(1.35)}}
+[data-cart-count].bump{animation:cart-bump .35s var(--ease)}
+
+@media (max-width:760px){
+  :root{--mnav-h:60px;--mheader-h:60px;--safe-b:env(safe-area-inset-bottom,0px)}
+  body.has-mnav,body.has-pnav{padding-bottom:calc(var(--mnav-h) + var(--safe-b))}
+  body.has-mnav:has(.m-actionbar){padding-bottom:calc(var(--mnav-h) + 76px + var(--safe-b))}
+  body:not(.has-mnav):has(.m-actionbar){padding-bottom:calc(76px + var(--safe-b))}
+  button,a{-webkit-tap-highlight-color:transparent}
+
+  /* هدر سه‌ردیفه و فوتر کامل دسکتاپ در موبایل پنهان‌اند */
+  .topbar,.header,.footer{display:none}
+
+  /* هدر فشرده‌ی یک‌ردیفه */
+  .mheader{display:flex;align-items:center;gap:10px;height:var(--mheader-h);padding:8px 14px;
+    background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+  .mheader__brand{display:flex;align-items:center;flex:none;min-height:44px}
+  .mheader__brand img{width:54px;height:auto}
+  .mheader__search{flex:1;min-width:0;display:flex;align-items:center;gap:9px;height:44px;padding:0 16px;
+    background:var(--canvas);border:1.5px solid transparent;border-radius:24px;cursor:pointer;
+    color:var(--muted);font-size:14px;text-align:right}
+  .mheader__search:active{border-color:var(--steel);background:#fff}
+  .mheader__search .ic{width:19px;height:19px;flex:none}
+  .mheader__search span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mheader__bell{position:relative;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--navy)}
+  .mheader__bell .ic{width:23px;height:23px}
+  .mheader__n{position:absolute;top:3px;left:3px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;
+    background:var(--orange);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+
+  /* ناوبری پایین پنج‌تایی (خریدار و پنل) */
+  .mnav,.pnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;right:0;left:0;bottom:0;z-index:50;
+    background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 28px -18px rgba(15,33,58,.35);
+    padding-bottom:var(--safe-b);transition:transform .28s var(--ease)}
+  .mnav a,.mnav button,.pnav a,.pnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:var(--mnav-h);padding:7px 2px 6px;background:none;border:0;cursor:pointer;
+    font-size:11.5px;line-height:1.5;color:var(--muted);position:relative}
+  .mnav .ic,.pnav .ic{width:23px;height:23px}
+  .mnav a.on,.mnav button.on,.pnav a.on,.pnav button.on{color:var(--navy);font-weight:700}
+  .mnav a.on::before,.mnav button.on::before,.pnav a.on::before,.pnav button.on::before{content:"";position:absolute;top:-1px;
+    width:26px;height:3px;border-radius:0 0 3px 3px;background:var(--orange)}
+  .mnav__ic{position:relative;display:grid;place-items:center}
+  .mnav__n{position:absolute;top:-6px;left:-11px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;
+    background:var(--orange);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+  body.m-search-open .mnav,body.sheet-open .mnav,body.sheet-open .pnav{transform:translateY(110%)}
+
+  /* فوتر جمع‌وجور موبایل */
+  .mfooter{display:block;background:var(--navy);color:#C9D6E8;padding:22px 18px 26px;font-size:13.5px}
+  .mfooter__support{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);
+    border:1px solid var(--line-d);border-radius:14px;padding:12px 14px;min-height:64px;color:#fff}
+  .mfooter__support-ic{width:44px;height:44px;border-radius:12px;background:var(--orange);display:grid;place-items:center;flex:none}
+  .mfooter__support-ic .ic{width:22px;height:22px}
+  .mfooter__support strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:15px;display:block;line-height:1.6}
+  .mfooter__support small{color:#AFC0D6;font-size:12px;display:block;line-height:1.7}
+  .mfooter__phone{margin-right:auto;font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-weight:700;font-size:15px;white-space:nowrap}
+  .mfooter__links{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;margin:16px 0 6px}
+  .mfooter__links a{display:flex;align-items:center;min-height:44px;color:#DCE4EF;border-bottom:1px solid rgba(255,255,255,.08)}
+  .mfooter__seals{display:flex;gap:10px;margin-top:16px}
+  .mfooter__seal{flex:1;border:1.5px dashed rgba(255,255,255,.35);border-radius:12px;padding:10px;
+    text-align:center;font-size:11.5px;color:#AFC0D6;line-height:1.8;min-height:56px;display:grid;place-items:center}
+  .mfooter__legal{margin-top:16px;font-size:12px;line-height:1.9;color:#AFC0D6}
+
+  /* جست‌وجوی تمام‌صفحه */
+  .msearch{display:flex;flex-direction:column;position:fixed;inset:0;z-index:70;background:var(--canvas);
+    opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .24s var(--ease),transform .24s var(--ease),visibility .24s}
+  .msearch.on{opacity:1;visibility:visible;transform:none}
+  .msearch__bar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line)}
+  .msearch__back{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--navy);flex:none;border-radius:12px}
+  .msearch__back .ic{width:22px;height:22px}
+  .msearch__field{flex:1;min-width:0;display:flex;align-items:center;gap:9px;height:46px;padding:0 8px 0 6px;
+    background:var(--canvas);border:1.5px solid var(--steel);border-radius:24px}
+  .msearch__field>.ic{width:19px;height:19px;color:var(--muted);flex:none;margin-right:8px}
+  .msearch__field input{flex:1;min-width:0;border:0;background:transparent;outline:0;font-size:16px}
+  .msearch__field input::-webkit-search-cancel-button{display:none}
+  .msearch__clear{width:40px;height:40px;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--muted);flex:none}
+  .msearch__clear[hidden]{display:none}
+  .msearch__body{flex:1;overflow-y:auto;padding:18px 18px calc(28px + var(--safe-b))}
+  .msearch__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 12px}
+  .msearch__head:first-child{margin-top:0}
+  .msearch__head h2{font-size:16px}
+  .msearch__head button{background:none;border:0;color:var(--steel);font-weight:700;font-size:13px;cursor:pointer;min-height:44px;padding:0 4px}
+  .msearch__chips{display:flex;flex-wrap:wrap;gap:8px}
+  .msearch__hint{margin-top:20px;font-size:13px;color:var(--muted);line-height:1.9}
+  .msearch__item{display:flex;align-items:center;gap:13px;width:100%;text-align:right;background:#fff;
+    border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:9px;cursor:pointer;min-height:68px}
+  .msearch__item img{width:48px;height:48px;border-radius:10px;object-fit:cover;background:var(--canvas);flex:none}
+  .msearch__item-tx{flex:1;min-width:0}
+  .msearch__item-tx strong{display:block;font-size:13.5px;line-height:1.75;color:var(--text);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .msearch__item-tx small{font-size:12px;color:var(--muted)}
+  .msearch__item-price{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-weight:700;color:var(--navy);font-size:14px;white-space:nowrap}
+  .msearch__item-price small{font-family:IRANSansX,Tahoma,sans-serif;font-weight:400;font-size:11px;color:var(--muted);margin-right:5px}
+  .msearch__all{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;
+    background:var(--navy);color:#fff;font-weight:700;font-size:14px;margin-top:4px;cursor:pointer;border:0;width:100%}
+  .msearch__empty{text-align:center;padding:44px 12px 8px}
+  .msearch__empty h2{font-size:18px;margin-bottom:8px}
+  .msearch__empty p{color:var(--muted);font-size:14px;line-height:1.95;margin-bottom:20px}
+
+  /* ابزارهای مشترک موبایل */
+  .m-rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;
+    margin-inline:-18px;padding:2px 18px 10px;-webkit-overflow-scrolling:touch}
+  .m-rail::-webkit-scrollbar{display:none}
+  .m-rail>*{flex:0 0 min(168px,46vw);scroll-snap-align:start}
+  .m-rail--wide>*{flex-basis:min(300px,78vw)}
+  .m-rail--chips>*{flex:0 0 auto}
+  .m-sec{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+  .m-sec h2,.m-sec h3{font-size:19px;line-height:1.5}
+  .m-sec>a{display:inline-flex;align-items:center;gap:2px;min-height:44px;color:var(--steel);font-weight:700;font-size:13.5px;white-space:nowrap}
+  .m-chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);
+    border-radius:24px;background:#fff;font-size:13.5px;color:var(--text);cursor:pointer;white-space:nowrap}
+  .m-chip .ic{width:16px;height:16px;color:var(--muted)}
+  .m-chip.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+  .m-chip.on .ic{color:#fff}
+  .m-shortcut{display:flex;flex-direction:column;align-items:center;gap:7px;width:74px;flex:none;
+    font-size:12px;line-height:1.6;color:var(--text);text-align:center;min-height:44px}
+  .m-shortcut__ic{width:56px;height:56px;border-radius:50%;background:var(--tint);color:var(--navy);
+    display:grid;place-items:center;overflow:hidden;flex:none}
+  .m-shortcut__ic .ic{width:25px;height:25px}
+  .m-shortcut__ic img{width:100%;height:100%;object-fit:cover}
+  .m-rows{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .m-row{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 16px;background:#fff;
+    font-size:14.5px;color:var(--text);width:100%;text-align:right;border:0;cursor:pointer}
+  .m-rows .m-row+.m-row{border-top:1px solid var(--line)}
+  .m-row::after{content:"";margin-right:auto;width:8px;height:8px;flex:none;
+    border-left:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg)}
+  .m-row--plain::after{content:none}
+  .m-row__ic{width:40px;height:40px;border-radius:12px;background:var(--tint);color:var(--navy);display:grid;place-items:center;flex:none}
+  .m-row__ic .ic{width:20px;height:20px}
+  .m-row__tx{flex:1;min-width:0}
+  .m-row__tx strong{display:block;font-weight:700;color:var(--navy);line-height:1.7}
+  .m-row__tx small{display:block;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .m-row__n{background:var(--orange);color:#fff;font-size:11.5px;font-weight:700;min-width:21px;height:21px;
+    padding:0 6px;border-radius:11px;display:grid;place-items:center;flex:none}
+  .m-row.on{background:var(--tint)}
+  .m-row.on .m-row__tx strong{color:var(--navy)}
+  .m-actionbar{display:flex;align-items:center;gap:14px;position:fixed;right:0;left:0;bottom:0;z-index:49;
+    background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 30px -20px rgba(15,33,58,.4);
+    padding:10px 16px calc(10px + var(--safe-b))}
+  body.has-mnav .m-actionbar{bottom:calc(var(--mnav-h) + var(--safe-b));padding-bottom:10px}
+  .m-actionbar__price{flex:none;line-height:1.6}
+  .m-actionbar__price small{display:block;font-size:11.5px;color:var(--muted)}
+  .m-actionbar__price strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:17px;color:var(--navy);white-space:nowrap}
+  .m-actionbar__price strong small{display:inline;font-family:IRANSansX,Tahoma,sans-serif;font-size:11.5px}
+  .m-actionbar .btn{flex:1;min-height:52px}
+  .m-sheet{display:flex;flex-direction:column;position:fixed;right:0;left:0;bottom:0;z-index:66;background:#fff;
+    border-radius:22px 22px 0 0;max-height:88dvh;transform:translateY(105%);visibility:hidden;
+    transition:transform .3s var(--ease),visibility .3s;box-shadow:var(--shadow-l)}
+  .m-sheet.on{transform:none;visibility:visible}
+  .m-sheet__handle{padding:10px 0 4px;display:grid;place-items:center;cursor:grab;touch-action:none;flex:none}
+  .m-sheet__handle::before{content:"";width:44px;height:5px;border-radius:3px;background:#C9D0D9}
+  .m-sheet__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 18px 12px;flex:none}
+  .m-sheet__head h2{font-size:17px}
+  .m-sheet__head .icon-btn{width:44px;height:44px}
+  .m-sheet__body{overflow-y:auto;padding:2px 18px calc(20px + var(--safe-b));-webkit-overflow-scrolling:touch}
+  .m-sheet__foot{border-top:1px solid var(--line);padding:12px 18px calc(12px + var(--safe-b));flex:none}
+  .p-sheet__group{font-size:12.5px;font-weight:700;color:var(--muted);padding:16px 16px 8px;background:var(--canvas)}
+  .m-skel{display:block;border-radius:12px;min-height:16px;
+    background:linear-gradient(100deg,#ECEEF1 40%,#F6F7F9 50%,#ECEEF1 60%);background-size:200% 100%;animation:sk 1.4s infinite}
+  .m-skel--text{height:14px;border-radius:7px}
+  .m-skel--title{height:20px;width:55%;border-radius:8px}
+  .m-skel--card{aspect-ratio:1}
+  .m-skel--row{height:58px;border-radius:14px}
+  .m-subhead{display:flex;align-items:center;gap:6px;min-height:56px;padding:6px 10px;background:#fff;
+    border-bottom:1px solid var(--line);position:sticky;top:0;z-index:29}
+  body.has-mheader .m-subhead{top:var(--mheader-h)}
+  .m-subhead__back{width:44px;height:44px;display:grid;place-items:center;color:var(--navy);flex:none;border-radius:12px}
+  .m-subhead__back .ic{width:22px;height:22px}
+  .m-subhead h1{flex:1;min-width:0;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .m-subhead__action{display:flex;align-items:center;gap:6px;flex:none}
+  .m-subhead__action .icon-btn{width:44px;height:44px}
+
+  /* کارت کالای فشرده روی همان نشانه‌گذاری productCard؛ کل کارت مقصد ضربه است */
+  .pc{position:relative;padding:10px;border-radius:14px}
+  .pc__img{aspect-ratio:1;border-radius:10px}
+  .pc h3{font-size:13px;line-height:1.75;margin:10px 2px 2px;min-height:calc(2 * 1.75em);
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .pc h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+  .pc__rate{font-size:11.5px;margin:2px 2px 0;white-space:nowrap;overflow:hidden}
+  .pc__rate .stars{font-size:11px;letter-spacing:0}
+  .pc__sellers{font-size:11.5px;margin:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pc__old{font-size:12px;margin:8px 2px -4px}
+  .pc__price{font-size:16.5px;margin:6px 2px 0}
+  .pc__btn,.pc__fav{display:none}
+  .pc .tag{top:7px;right:7px;font-size:10.5px;padding:2px 8px}
+  .pc__off{top:7px;left:7px;font-size:11px;padding:2px 8px}
+  .pc__img:has(.pc__off) .tag{display:none}
+
+  /* شناورها بالای ناوبری پایین */
+  .chat-fab{width:50px;height:50px;padding:0;border-radius:50%;justify-content:center;font-size:0;
+    left:16px;bottom:calc(var(--mnav-h) + 16px + var(--safe-b))}
+  body:not(.has-mnav) .chat-fab{bottom:calc(16px + var(--safe-b))}
+  .chat-box{left:12px;right:12px;width:auto;bottom:calc(var(--mnav-h) + 78px + var(--safe-b))}
+  body:not(.has-mnav) .chat-box{bottom:calc(78px + var(--safe-b))}
+  .to-top{display:none}
+  .cookie{right:12px;left:12px;bottom:calc(var(--mnav-h) + 12px + var(--safe-b));padding:14px 16px}
+  body:not(.has-mnav) .cookie{bottom:calc(12px + var(--safe-b))}
+  .toasts{right:14px;left:14px;bottom:calc(var(--mnav-h) + 14px + var(--safe-b))}
+  body:not(.has-mnav):not(.has-pnav) .toasts{bottom:calc(14px + var(--safe-b))}
+  .toast{max-width:none;justify-content:space-between}
+
+  /* پوشش‌ها در موبایل: مودال از پایین، سبد تمام‌پهنا، فیلتر باتم‌شیت */
+  .modal{padding:0;align-items:end}
+  .modal__box{width:100%;border-radius:22px 22px 0 0;max-height:90dvh;padding:24px 20px calc(24px + var(--safe-b))}
+  .modal__close{width:44px;height:44px}
+  .drawer{width:min(420px,100vw)}
+  .drawer__foot{padding-bottom:calc(18px + var(--safe-b))}
+  .mdrawer{width:min(348px,92vw)}
+  .filters{padding-bottom:calc(14px + var(--safe-b))}
+  .icon-btn{min-width:44px;min-height:44px}
+  .chip{min-height:44px}
+  .pager a,.pager span{min-width:44px;height:44px}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){
+  .m-skel{animation:none}
+}
