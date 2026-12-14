@@ -4,6 +4,8 @@ import { CATS, SELLERS, PRODUCTS, fa, toman, sellerById } from './data.mjs';
 let R = ''; // پیشوند مسیر نسبی تا ریشه‌ی پروژه، برای هر صفحه تنظیم می‌شود
 export const setRoot = r => { R = r; };
 export const root = () => R;
+// شماره‌ی نسخه‌ی دارایی‌ها: هر بار CSS یا JS عوض شد این را بالا ببر تا کش مرورگرها نسخه‌ی تازه بگیرند
+export const ASSET_V = '5';
 export const url = p => R + p.replace(/^\//, '');
 export const img = name => R + 'assets/img/' + name;
 
@@ -72,7 +74,7 @@ export function head(title, desc='', extraCss='') {
   // فایل‌های استایل گروهی موبایل در همه‌ی صفحه‌ها (پنل‌ها هم) لینک می‌شوند و آخر از همه می‌آیند
   // تا مالک هر گروه بتواند روی قاب مشترک سوار شود. محتوایشان فقط داخل مدیای موبایل است.
   const groupCss = ['mobile-buyer','mobile-account','mobile-seller','mobile-admin']
-    .map(n => `\n<link rel="stylesheet" href="${R}assets/css/${n}.css?v=4">`).join('');
+    .map(n => `\n<link rel="stylesheet" href="${R}assets/css/${n}.css?v=${ASSET_V}">`).join('');
   return `<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -82,7 +84,7 @@ export function head(title, desc='', extraCss='') {
 <title>${title} | دوسر سود</title>
 <meta name="description" content="${desc || 'دوسر سود: بازار آنلاین کالای خانه و جهیزیه، از چند فروشنده، با امکان خرید اقساطی.'}">
 <link rel="icon" href="${R}assets/logo/2sarsoud-logo.svg">
-<link rel="stylesheet" href="${R}assets/css/main.css?v=4">${extraCss.replaceAll('?v=3', '?v=4')}${groupCss}
+<link rel="stylesheet" href="${R}assets/css/main.css?v=${ASSET_V}">${extraCss.replaceAll('?v=3', `?v=${ASSET_V}`).replaceAll('?v=4', `?v=${ASSET_V}`)}${groupCss}
 </head>`;
 }
 
@@ -407,8 +409,8 @@ export function overlays() {
 }
 
 export function scripts(extra='') {
-  return `<script src="${R}assets/js/data.js"></script>
-<script src="${R}assets/js/main.js"></script>${extra}
+  return `<script src="${R}assets/js/data.js?v=${ASSET_V}"></script>
+<script src="${R}assets/js/main.js?v=${ASSET_V}"></script>${extra}
 </body>
 </html>`;
 }
@@ -620,7 +622,7 @@ export function panelShell({ title, kind, active, body, desc='', nav = true }) {
     </div>
   </div>
 </div>` : '';
-  const html = head(title, desc, `\n<link rel="stylesheet" href="${R}assets/css/panel.css?v=4">`) + `<body${nav ? ' class="has-pnav"' : ''}>
+  const html = head(title, desc, `\n<link rel="stylesheet" href="${R}assets/css/panel.css?v=${ASSET_V}">`) + `<body${nav ? ' class="has-pnav"' : ''}>
 <div class="panel">
   ${side}
   <div class="panel__main">
