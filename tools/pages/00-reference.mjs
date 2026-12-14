@@ -201,7 +201,7 @@ function category() {
       ${CATS[0].subs.map((s,i)=>`<a class="chip${i===0?' on':''}" href="${url('category/')}">${s}</a>`).join('')}
     </div>
     <div class="archive">
-      ${filters('appliances')}
+      ${filters('')}
       <div>
         ${sortBar(128)}
         <div class="products" data-archive-grid>${list.map(productCard).join('')}</div>

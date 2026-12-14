@@ -4,6 +4,8 @@ import { CATS, SELLERS, PRODUCTS, fa, toman, sellerById } from './data.mjs';
 let R = ''; // پیشوند مسیر نسبی تا ریشه‌ی پروژه، برای هر صفحه تنظیم می‌شود
 export const setRoot = r => { R = r; };
 export const root = () => R;
+// شماره‌ی نسخه‌ی دارایی‌ها: هر بار CSS یا JS عوض شد این را بالا ببر تا کش مرورگرها نسخه‌ی تازه بگیرند
+export const ASSET_V = '7';
 export const url = p => R + p.replace(/^\//, '');
 export const img = name => R + 'assets/img/' + name;
 
@@ -55,6 +57,8 @@ const ICONS = {
   send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
   book:'<path d="M5 4h13a1 1 0 011 1v15H6a1 1 0 01-1-1z"/><path d="M5 16a1 1 0 011-1h13"/>',
   briefcase:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 016 0v2M3 13h18"/>',
+  back:'<path d="M9 5l7 7-7 7"/>',
+  more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
 };
 export const icon = (name, cls='') =>
   `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||''}</svg>`;
@@ -67,15 +71,20 @@ export const motif = light => `<span class="motif" aria-hidden="true"><i class="
 export const eyebrow = (t, light=false) => `<p class="eyebrow${light?' eyebrow--light':''}">${motif()}${t}</p>`;
 
 export function head(title, desc='', extraCss='') {
+  // فایل‌های استایل گروهی موبایل در همه‌ی صفحه‌ها (پنل‌ها هم) لینک می‌شوند و آخر از همه می‌آیند
+  // تا مالک هر گروه بتواند روی قاب مشترک سوار شود. محتوایشان فقط داخل مدیای موبایل است.
+  const groupCss = ['mobile-buyer','mobile-account','mobile-seller','mobile-admin']
+    .map(n => `\n<link rel="stylesheet" href="${R}assets/css/${n}.css?v=${ASSET_V}">`).join('');
   return `<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F213A">
 <title>${title} | دوسر سود</title>
 <meta name="description" content="${desc || 'دوسر سود: بازار آنلاین کالای خانه و جهیزیه، از چند فروشنده، با امکان خرید اقساطی.'}">
 <link rel="icon" href="${R}assets/logo/2sarsoud-logo.svg">
-<link rel="stylesheet" href="${R}assets/css/main.css?v=3">${extraCss}
+<link rel="stylesheet" href="${R}assets/css/main.css?v=${ASSET_V}">${extraCss.replaceAll('?v=3', `?v=${ASSET_V}`).replaceAll('?v=4', `?v=${ASSET_V}`)}${groupCss}
 </head>`;
 }
 
@@ -85,7 +94,7 @@ const NAV = [
   ['offers/','پیشنهادهای شگفت‌انگیز','nav__quick'],['instalments/','خرید اقساطی','nav__quick'],['aris/','آریس','nav__quick'],
 ];
 
-export function header(active='') {
+export function header(active='', { mheader = true } = {}) {
   const megaCats = CATS.map((c,i)=>`<a href="${url('category/')}" data-mega="${c.slug}" class="${i===0?'on':''}"><img src="${img(c.img)}" alt="" loading="lazy">${c.name}<span class="mega__chev" aria-hidden="true">‹</span></a>`).join('');
   const megaPanels = CATS.map((c,i)=>`
     <div class="mega__panel" data-mega-panel="${c.slug}" ${i?'hidden':''}>
@@ -131,7 +140,7 @@ export function header(active='') {
       <a class="btn btn--line login-btn" href="${url('login/')}">ورود | ثبت‌نام</a>
       <a class="icon-btn login-ic" href="${url('login/')}" aria-label="ورود یا ثبت‌نام">${icon('user')}</a>
       <button class="cart" type="button" data-open-cart aria-label="سبد خرید">
-        ${icon('cart')}<span class="cart__n" data-cart-count>۲</span>
+        ${icon('cart')}<span class="cart__n" data-cart-count>۳</span>
       </button>
     </div>
   </div>
@@ -152,6 +161,17 @@ export function header(active='') {
     </div>
   </div></div>
 </header>
+${mheader ? `<header class="mheader">
+  <a class="mheader__brand" href="${R || './'}" aria-label="دوسر سود، صفحه‌ی اصلی">
+    <img src="${R}assets/logo/2sarsoud-logo.svg" alt="" width="54" height="21">
+  </a>
+  <button class="mheader__search" type="button" data-open-search aria-haspopup="dialog">
+    ${icon('search')}<span>جستجو در دوسر سود</span>
+  </button>
+  <a class="mheader__bell" href="${url('account/notifications/')}" aria-label="اعلان‌ها، ۳ اعلان تازه">
+    ${icon('bell')}<span class="mheader__n" aria-hidden="true">۳</span>
+  </a>
+</header>` : ''}
 <aside class="mdrawer" id="mobile-menu" aria-label="منوی دسته‌بندی‌ها" aria-hidden="true">
   <div class="mdrawer__head">
     <img src="${R}assets/logo/2sarsoud-logo.svg" alt="">
@@ -179,7 +199,20 @@ export function header(active='') {
 </aside>`;
 }
 
-export function footer() {
+/* ناوبری پایین پنج‌تایی سایت خریدار و حساب؛ فقط موبایل دیده می‌شود.
+   مقصد جاری با JS بر اساس مسیر صفحه فعال می‌شود (data-mnav). */
+export function bottomNav() {
+  return `
+<nav class="mnav" data-mnav aria-label="ناوبری اصلی">
+  <a href="${R || './'}" data-mnav-item="home">${icon('home')}<span>خانه</span></a>
+  <a href="${url('category/')}" data-mnav-item="category">${icon('grid')}<span>دسته‌بندی</span></a>
+  <button type="button" data-mnav-item="search" data-open-search aria-haspopup="dialog">${icon('search')}<span>جست‌وجو</span></button>
+  <a href="${url('cart/')}" data-mnav-item="cart"><span class="mnav__ic">${icon('cart')}<span class="mnav__n" data-cart-count>۳</span></span><span>سبد</span></a>
+  <a href="${url('account/')}" data-mnav-item="account">${icon('user')}<span>حساب من</span></a>
+</nav>`;
+}
+
+export function footer({ mfooter = true } = {}) {
   return `
 <footer class="footer">
   <div class="wrap footer__top">
@@ -226,33 +259,94 @@ export function footer() {
     <p dir="ltr" class="lat">2sarsod.com</p>
   </div>
 </footer>
+${mfooter ? `<div class="mfooter">
+  <a class="mfooter__support" href="tel:+982182804980">
+    <span class="mfooter__support-ic">${icon('phone')}</span>
+    <span><strong>پشتیبانی ۲۴ ساعته</strong><small>هر ساعت از شبانه‌روز پاسخ‌گوی شما هستیم</small></span>
+    <span class="mfooter__phone" dir="ltr">۰۲۱-۸۲۸۰۴۹۸۰</span>
+  </a>
+  <nav class="mfooter__links" aria-label="پیوندهای مهم">
+    <a href="${url('shipping/')}">ارسال و تحویل</a>
+    <a href="${url('returns/')}">شرایط بازگشت کالا</a>
+    <a href="${url('instalments/')}">خرید اقساطی</a>
+    <a href="${url('faq/')}">پرسش‌های پرتکرار</a>
+    <a href="${url('terms-buyer/')}">قوانین خرید</a>
+    <a href="${url('privacy/')}">حریم خصوصی</a>
+    <a href="${url('about/')}">درباره‌ی ما</a>
+    <a href="${url('contact/')}">تماس با ما</a>
+    <a href="${url('sell/')}">فروشنده شوید</a>
+    <a href="${url('track-order/')}">پیگیری سفارش</a>
+  </nav>
+  <div class="mfooter__seals">
+    <div class="mfooter__seal">جای نماد اعتماد الکترونیکی</div>
+    <div class="mfooter__seal">جای نشان اتحادیه‌ی کسب‌وکارهای مجازی</div>
+  </div>
+  <p class="mfooter__legal">همه‌ی حقوق برای شرکت «کسب و کار ارزش آفرینی رشد و نوآوری» محفوظ است. این نسخه برای بررسی طراحی است و داده‌های آن نمونه‌اند.</p>
+</div>` : ''}
 ${overlays()}`;
 }
 
 export function overlays() {
-  const cartItems = [PRODUCTS[0], PRODUCTS[10]];
+  const cartItems = [[PRODUCTS[10], 1], [PRODUCTS[13], 2], [PRODUCTS[19], 1]];
+  const popular = ['جهیزیه', 'یخچال', 'مبل راحتی', 'فرش', 'ماشین لباسشویی', 'خرید اقساطی'];
   return `
+<div class="msearch" id="msearch" role="dialog" aria-modal="true" aria-label="جست‌وجو" aria-hidden="true">
+  <div class="msearch__bar">
+    <button class="msearch__back" type="button" data-close-search aria-label="بازگشت">${icon('back')}</button>
+    <label class="msearch__field">
+      ${icon('search')}
+      <input id="msearch-input" type="search" placeholder="جستجو در دوسر سود" aria-label="جست‌وجو" autocomplete="off" enterkeyhint="search">
+      <button class="msearch__clear" type="button" data-msearch-clear aria-label="پاک کردن" hidden>${icon('x')}</button>
+    </label>
+  </div>
+  <div class="msearch__body">
+    <div data-msearch-home>
+      <div data-msearch-recent-wrap hidden>
+        <div class="msearch__head"><h2>جست‌وجوهای اخیر شما</h2>
+          <button type="button" data-msearch-clear-recent>پاک کردن همه</button></div>
+        <div class="msearch__chips" data-msearch-recent></div>
+      </div>
+      <div class="msearch__head"><h2>پرتکرارها</h2></div>
+      <div class="msearch__chips">
+        ${popular.map(t => `<button class="m-chip" type="button" data-search-term="${t}">${icon('chart')}${t}</button>`).join('')}
+      </div>
+      <p class="msearch__hint">نام کالا یا برند را بنویسید؛ پیشنهادها همان لحظه زیر دستتان می‌آیند.</p>
+    </div>
+    <div data-msearch-results hidden>
+      <div class="msearch__head"><h2>پیشنهادها</h2></div>
+      <div data-msearch-list></div>
+    </div>
+    <div class="msearch__empty" data-msearch-empty hidden>
+      <div class="empty__art" aria-hidden="true"><span class="hx"></span><span class="rg"></span></div>
+      <h2>نتیجه‌ای پیدا نشد</h2>
+      <p data-msearch-empty-text>برای این جست‌وجو کالایی پیدا نشد. واژه‌ی دیگری را امتحان کنید.</p>
+      <div class="msearch__chips" style="justify-content:center">
+        ${popular.slice(0, 4).map(t => `<button class="m-chip" type="button" data-search-term="${t}">${t}</button>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>
 <div class="scrim" data-scrim></div>
 <aside class="drawer" id="cart-drawer" aria-label="سبد خرید" aria-hidden="true">
   <div class="drawer__head"><strong>سبد خرید شما</strong>
     <button class="icon-btn" type="button" data-close aria-label="بستن">${icon('x')}</button></div>
   <div class="drawer__body">
-    ${cartItems.map(p=>`
+    ${cartItems.map(([p, q])=>`
     <div class="row" style="align-items:flex-start;margin-bottom:18px">
       <img src="${img(p.img)}" alt="" width="76" height="68" style="border-radius:10px;object-fit:cover;background:var(--canvas)">
       <div style="flex:1;min-width:0">
         <strong style="font-size:14px;color:var(--navy);display:block;line-height:1.7">${p.name}</strong>
         <span class="small muted">${sellerById(p.offers[0].seller).name}</span>
         <div class="row row--between mt-s">
-          <span class="qty"><button type="button" data-qty="-1" aria-label="کم کردن">−</button><output>۱</output><button type="button" data-qty="1" aria-label="زیاد کردن">+</button></span>
-          <strong class="num">${toman(p.price)}</strong>
+          <span class="qty"><button type="button" data-qty="-1" aria-label="کم کردن">−</button><output>${fa(q)}</output><button type="button" data-qty="1" aria-label="زیاد کردن">+</button></span>
+          <strong class="num">${toman(p.price * q)}</strong>
         </div>
       </div>
     </div>`).join('')}
     <div class="alert alert--ok" style="margin-top:6px"><span>سبد شما به سقف ارسال رایگان رسیده است؛ ارسال این سفارش رایگان است.</span></div>
   </div>
   <div class="drawer__foot">
-    <div class="price-line"><span>جمع کالاها</span><span>${toman(98900000)}</span></div>
+    <div class="price-line"><span>جمع کالاها</span><span>${toman(17900000)}</span></div>
     <div class="price-line"><span>هزینه‌ی ارسال</span><span class="free-ship">رایگان</span></div>
     <a class="btn btn--primary btn--block mt-s" href="${url('checkout/')}">ادامه و تسویه</a>
     <a class="btn btn--line btn--block mt-s" href="${url('cart/')}">دیدن سبد خرید</a>
@@ -315,14 +409,17 @@ export function overlays() {
 }
 
 export function scripts(extra='') {
-  return `<script src="${R}assets/js/data.js"></script>
-<script src="${R}assets/js/main.js"></script>${extra}
+  return `<script src="${R}assets/js/data.js?v=${ASSET_V}"></script>
+<script src="${R}assets/js/main.js?v=${ASSET_V}"></script>${extra}
 </body>
 </html>`;
 }
 
-export function shell({ title, desc='', body, extraCss='', extraScripts='' }) {
-  return head(title, desc, extraCss) + `<body>\n${header()}\n<main id="main">${body}</main>\n${footer()}\n${scripts(extraScripts)}`;
+/* گزینه‌های قاب موبایل: nav ناوبری پایین پنج‌تایی، mheader هدر فشرده، mfooter فوتر جمع‌وجور.
+   هر سه پیش‌فرض روشن‌اند؛ تسویه و ورود با nav:false می‌آیند. جزئیات در tools/MOBILE-CONTRACT.md */
+export function shell({ title, desc='', body, extraCss='', extraScripts='', nav = true, mheader = true, mfooter = true }) {
+  const cls = [nav ? 'has-mnav' : '', mheader ? 'has-mheader' : ''].filter(Boolean).join(' ');
+  return head(title, desc, extraCss) + `<body${cls ? ` class="${cls}"` : ''}>\n${header('', { mheader })}\n<main id="main">${body}</main>\n${footer({ mfooter })}${nav ? bottomNav() : ''}\n${scripts(extraScripts)}`;
 }
 export function bareShell({ title, desc='', body, extraCss='', extraScripts='' }) {
   return head(title, desc, extraCss) + `<body>\n<main id="main">${body}</main>\n<div class="toasts" data-toasts aria-live="polite"></div>\n${scripts(extraScripts)}`;
@@ -421,14 +518,14 @@ const ACCOUNT_NAV = [
   ['account/tickets/','تیکت و پشتیبانی','ticket'],['account/notifications/','اعلان‌ها','bell','۳'],
   ['account/profile/','پروفایل و تنظیمات','user'],['account/security/','امنیت و رمز عبور','shield'],
 ];
-export function accountShell({ title, active, body, desc='' }) {
+export function accountShell({ title, active, body, desc='', nav = true, mheader = true, mfooter = true }) {
   const side = `<aside class="side" aria-label="حساب کاربری">
     <div class="side__user"><span class="avatar">س</span>
       <div><strong>سارا محمدی</strong><span dir="ltr">0912 ••• 4831</span></div></div>
     ${ACCOUNT_NAV.map(([p,t,ic,n])=>`<a href="${url(p)}" class="${p===active?'on':''}">${icon(ic)}${t}${n?`<span class="n">${n}</span>`:''}</a>`).join('')}
     <a href="${url('login/')}">${icon('out')}خروج از حساب</a>
   </aside>`;
-  return shell({ title, desc, body: `<section class="page"><div class="wrap">
+  return shell({ title, desc, nav, mheader, mfooter, body: `<section class="page"><div class="wrap">
     ${crumbs([['خانه',''],['حساب کاربری','account/'],[title]])}
     <div class="account">${side}<div>${body}</div></div>
   </div></section>` });
@@ -479,8 +576,20 @@ const ADMIN_NAV = [
 ];
 ICONS.shop = '<path d="M4 10l1.5-5h13L20 10"/><path d="M4 10a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0 2.7 2.7 0 005.3 0"/><path d="M5.5 13.5V20h13v-6.5M9.5 20v-4h5v4"/>';
 
-export function panelShell({ title, kind, active, body, desc='' }) {
-  const nav = kind === 'seller' ? SELLER_NAV : ADMIN_NAV;
+/* مقصدهای ناوبری پایین پنل؛ بقیه‌ی مقصدها در باتم‌شیت «بیشتر» می‌آیند */
+const PANEL_MNAV = {
+  seller: [
+    ['seller/', 'داشبورد', 'home'], ['seller/orders/', 'سفارش‌ها', 'cart', '۵'],
+    ['seller/products/', 'کالاها', 'box'], ['seller/messages/', 'پیام‌ها', 'msg', '۴'],
+  ],
+  admin: [
+    ['admin/', 'داشبورد', 'home'], ['admin/orders/', 'سفارش‌ها', 'cart'],
+    ['admin/products/', 'کالاها', 'box', '۱۲'], ['admin/support/', 'پیام‌ها', 'msg', '۹'],
+  ],
+};
+
+export function panelShell({ title, kind, active, body, desc='', nav = true }) {
+  const navItems = kind === 'seller' ? SELLER_NAV : ADMIN_NAV;
   const brandSub = kind === 'seller' ? 'پنل فروشنده' : 'پنل مدیریت';
   const user = kind === 'seller'
     ? ['فروشگاه خانه‌ی سبز','مدیر فروشگاه','خ']
@@ -491,12 +600,29 @@ export function panelShell({ title, kind, active, body, desc='' }) {
       <div><strong>دوسر سود</strong><span>${brandSub}</span></div>
     </div>
     <nav aria-label="${brandSub}">
-    ${nav.map(it => it.length === 2
+    ${navItems.map(it => it.length === 2
       ? `<p class="panel__group">${it[1]}</p>`
       : `<a href="${url(it[0])}" class="${it[0]===active?'on':''}">${icon(it[2])}${it[1]}${it[3]?`<span class="n">${it[3]}</span>`:''}</a>`).join('')}
     </nav>
   </aside>`;
-  const html = head(title, desc, `\n<link rel="stylesheet" href="${R}assets/css/panel.css?v=3">`) + `<body>
+  const pnav = nav ? `
+<nav class="pnav" data-pnav aria-label="ناوبری ${brandSub}">
+  ${PANEL_MNAV[kind].map(([p, t, ic, n]) => `<a href="${url(p)}" data-pnav-item="${p}"><span class="mnav__ic">${icon(ic)}${n ? `<span class="mnav__n">${n}</span>` : ''}</span><span>${t}</span></a>`).join('')}
+  <button type="button" data-pnav-more data-open-sheet="panel-more" aria-haspopup="dialog">${icon('more')}<span>بیشتر</span></button>
+</nav>
+<div class="m-sheet" id="panel-more" role="dialog" aria-modal="true" aria-label="همه‌ی بخش‌های ${brandSub}" aria-hidden="true">
+  <div class="m-sheet__handle" data-sheet-drag aria-hidden="true"></div>
+  <div class="m-sheet__head"><h2>${brandSub}</h2>
+    <button class="icon-btn" type="button" data-close-sheet aria-label="بستن">${icon('x')}</button></div>
+  <div class="m-sheet__body">
+    <div class="m-rows">
+    ${navItems.map(it => it.length === 2
+      ? `<p class="p-sheet__group">${it[1]}</p>`
+      : `<a class="m-row${it[0] === active ? ' on' : ''}" href="${url(it[0])}"><span class="m-row__ic">${icon(it[2])}</span><span class="m-row__tx"><strong>${it[1]}</strong></span>${it[3] ? `<span class="m-row__n">${it[3]}</span>` : ''}</a>`).join('')}
+    </div>
+  </div>
+</div>` : '';
+  const html = head(title, desc, `\n<link rel="stylesheet" href="${R}assets/css/panel.css?v=${ASSET_V}">`) + `<body${nav ? ' class="has-pnav"' : ''}>
 <div class="panel">
   ${side}
   <div class="panel__main">
@@ -513,6 +639,7 @@ export function panelShell({ title, kind, active, body, desc='' }) {
   </div>
 </div>
 <div class="scrim" data-scrim></div>
+${pnav}
 <div class="toasts" data-toasts aria-live="polite"></div>
 ${scripts()}`;
   return html;
@@ -551,3 +678,21 @@ export const emptyState = (title, text, cta, href) => `<div class="empty">
 
 export const statCard = (label, value, sub='') => `<div class="stat"><span>${label}</span><strong>${value}</strong>${sub?`<small>${sub}</small>`:''}</div>`;
 export const badge = (t, kind='') => `<span class="badge${kind?' badge--'+kind:''}">${t}</span>`;
+
+/* باتم‌شیت عمومی موبایل. باز کردن: دکمه با data-open-sheet="شناسه" یا window.openSheet('شناسه').
+   بستن: data-close-sheet، کشیدن دستگیره به پایین، پرده‌ی تیره یا Escape. در دسکتاپ دیده نمی‌شود. */
+export const sheet = ({ id, title, body, foot = '' }) => `<div class="m-sheet" id="${id}" role="dialog" aria-modal="true" aria-label="${title}" aria-hidden="true">
+  <div class="m-sheet__handle" data-sheet-drag aria-hidden="true"></div>
+  <div class="m-sheet__head"><h2>${title}</h2>
+    <button class="icon-btn" type="button" data-close-sheet aria-label="بستن">${icon('x')}</button></div>
+  <div class="m-sheet__body">${body}</div>
+  ${foot ? `<div class="m-sheet__foot">${foot}</div>` : ''}
+</div>`;
+
+/* سربرگ برگشت‌دار فشرده‌ی زیرصفحه‌ها در موبایل؛ در دسکتاپ دیده نمی‌شود.
+   back مسیر نسبی از ریشه است؛ action نشانه‌گذاری اختیاری سمت چپ (مثل دکمه‌ی اشتراک). */
+export const subhead = (title, back = '', action = '') => `<div class="m-subhead">
+  <a class="m-subhead__back" href="${url(back)}" aria-label="بازگشت">${icon('back')}</a>
+  <h1>${title}</h1>
+  <span class="m-subhead__action">${action}</span>
+</div>`;
