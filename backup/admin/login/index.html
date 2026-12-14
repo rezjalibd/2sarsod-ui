@@ -2,33 +2,38 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F213A">
 <title>ورود مدیر | دوسر سود</title>
 <meta name="description" content="دوسر سود: بازار آنلاین کالای خانه و جهیزیه، از چند فروشنده، با امکان خرید اقساطی.">
 <link rel="icon" href="../../assets/logo/2sarsoud-logo.svg">
-<link rel="stylesheet" href="../../assets/css/main.css?v=3">
+<link rel="stylesheet" href="../../assets/css/main.css?v=4">
+<link rel="stylesheet" href="../../assets/css/mobile-buyer.css?v=4">
+<link rel="stylesheet" href="../../assets/css/mobile-account.css?v=4">
+<link rel="stylesheet" href="../../assets/css/mobile-seller.css?v=4">
+<link rel="stylesheet" href="../../assets/css/mobile-admin.css?v=4">
 </head><body>
 <main id="main"><style>.otp{gap:8px}.otp input{width:min(54px,12.5vw);height:min(60px,15vw)}</style>
-  <section style="min-height:100dvh;display:grid;grid-template-columns:minmax(0,460px);justify-content:center;align-content:center;padding:32px 18px;
+  <section class="adm-login" style="min-height:100dvh;display:grid;grid-template-columns:minmax(0,460px);justify-content:center;align-content:center;padding:32px 18px;
       background:linear-gradient(150deg,var(--navy) 0%,var(--steel) 78%)">
     <div style="width:min(460px,100%)">
       <div style="text-align:center;margin-bottom:26px">
         <img src="../../assets/logo/2sarsoud-logo-white.svg" alt="دوسر سود" width="132" style="margin:0 auto 12px">
         <p style="color:#C9D6E8;font-size:14px">پنل مدیریت دوسر سود</p>
       </div>
-      <div class="card" style="padding:32px">
+      <div class="card adm-login__card" style="padding:32px">
         <h1 style="font-size:22px;margin-bottom:8px">ورود همکاران دوسر سود</h1>
         <p class="muted" style="margin-bottom:24px;line-height:1.95">با حساب داخلی خودتان وارد شوید. بعد از رمز عبور، کد احراز هویت دومرحله‌ای از شما پرسیده می‌شود.</p>
         <form data-demo-form data-toast="در نسخه‌ی بررسی طراحی، ورود مدیر نمونه است." data-goto="../../admin/">
-          <div class="field"><label>نام کاربری یا ایمیل سازمانی</label><input class="input" placeholder="مثلاً: ops@2sarsod.com" value="" dir="ltr" style="text-align:left" autocomplete="username">
+          <div class="field adm-field"><label>نام کاربری یا ایمیل سازمانی</label><input class="input" placeholder="مثلاً: ops@2sarsod.com" value="" dir="ltr" style="text-align:left" autocomplete="username">
   </div>
-          <div class="field"><label>رمز عبور</label><input class="input" placeholder="رمز عبور شما" value="" type="password" autocomplete="current-password">
+          <div class="field adm-field"><label>رمز عبور</label><input class="input" placeholder="رمز عبور شما" value="" type="password" autocomplete="current-password">
   </div>
-          <div class="field"><label>کد احراز هویت دومرحله‌ای</label><div class="otp" dir="ltr">
+          <div class="field adm-field"><label>کد احراز هویت دومرحله‌ای</label><div class="otp" dir="ltr">
             <input inputmode="numeric" maxlength="1" aria-label="رقم کد"><input inputmode="numeric" maxlength="1" aria-label="رقم کد"><input inputmode="numeric" maxlength="1" aria-label="رقم کد"><input inputmode="numeric" maxlength="1" aria-label="رقم کد"><input inputmode="numeric" maxlength="1" aria-label="رقم کد"><input inputmode="numeric" maxlength="1" aria-label="رقم کد"></div>
   <p class="hint">کد شش‌رقمی برنامه‌ی احراز هویت را وارد کنید.</p></div>
-          <div class="row row--between mb">
-            <label class="check"><input type="checkbox" ><span class="box"></span>مرا در این دستگاه به یاد بسپار</label>
+          <div class="row row--between mb adm-login__row">
+            <label class="check adm-check"><input type="checkbox" ><span class="box"></span>مرا در این دستگاه به یاد بسپار</label>
             <a class="link" href="#" data-demo-toast="بازیابی رمز از مسیر مدیر ارشد سامانه انجام می‌شود.">رمز را فراموش کرده‌ام</a>
           </div>
           <button class="btn btn--primary btn--block" type="submit">ورود به پنل مدیریت</button>
