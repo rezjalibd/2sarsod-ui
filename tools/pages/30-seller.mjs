@@ -1,12 +1,12 @@
 // پنل فروشنده‌ی دوسر سود: ثبت‌نام و احراز، داشبورد، کالا، سفارش، مالی و رشد
 // فروشنده‌ی نمونه: فروشگاه خانه‌ی سبز، تهران. همه‌ی عددها داده‌ی نمونه‌ی همین فروشگاه‌اند.
-import { panelShell, bareShell, url, img, icon, badge, statCard, stars, root } from '../lib.mjs';
+import { panelShell, bareShell, subhead, sheet, url, img, icon, badge, statCard, stars, root, ASSET_V } from '../lib.mjs';
 import { CATS, PRODUCTS, SELLERS, fa, toman, productById, catBySlug } from '../data.mjs';
 
 const SHOP = SELLERS[0];
 const pct = n => '٪' + fa(n);
 const faCode = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
-const panelCss = () => `\n<link rel="stylesheet" href="${root()}assets/css/panel.css">`;
+const panelCss = () => `\n<link rel="stylesheet" href="${root()}assets/css/panel.css?v=${ASSET_V}">`;
 const COLS = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:20px;align-items:start';
 const COLS3 = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px;align-items:start';
 
@@ -77,27 +77,79 @@ const ORDERS_S = [
 const orderTotal = o => o.items.reduce((s, [id, q]) => s + sp(id).price * q, 0);
 const orderItemsText = o => o.items.map(([id, q]) => sp(id).name.split('،')[0] + (q > 1 ? ' × ' + fa(q) : '')).join('، ');
 
-/* ===== کمک‌سازهای مشترک همین فایل ===== */
-const P = (active, title, body) => panelShell({ kind: 'seller', active, title, body: FIX + body });
-const intro = (sub, actions = '') => `<div class="row row--between mb" style="align-items:flex-start">
+/* ===== کمک‌سازهای مشترک همین فایل =====
+   کلاس‌های seller-* فقط برای محدود کردن استایل موبایل همین گروه‌اند و در دسکتاپ اثری ندارند.
+   نشانه‌گذاری فقط‌موبایل با seller-monly در دسکتاپ پنهان است (mobile-seller.css). */
+const sampleNote = `<p class="small muted mt" style="line-height:1.9">این نسخه برای بررسی طراحی است و داده‌های آن نمونه‌اند.</p>`;
+const P = (active, title, body, opts = {}) => panelShell({ kind: 'seller', active, title, nav: opts.nav !== false,
+  body: FIX + `<div class="seller-page${opts.cls ? ' ' + opts.cls : ''}">${body}${sampleNote}</div>` });
+const B = (title, body, cls = 'seller-bare') => bareShell({ title, extraCss: panelCss(),
+  body: `<div class="${cls}">${body}${cls === 'seller-print' ? '' : sampleNote}</div>` });
+const intro = (sub, actions = '') => `<div class="row row--between mb seller-intro" style="align-items:flex-start">
   <p class="muted" style="max-width:46em;line-height:1.95">${sub}</p>
-  ${actions ? `<div class="row">${actions}</div>` : ''}</div>`;
-const card = (title, body, action = '', sub = '') => `<section class="card">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+  ${actions ? `<div class="row seller-intro__actions">${actions}</div>` : ''}</div>`;
+const card = (title, body, action = '', sub = '') => `<section class="card seller-card">
+  <div class="row row--between seller-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">${title}</h2>${sub ? `<p class="small muted mt-s">${sub}</p>` : ''}</div>${action}</div>
   ${body}</section>`;
-const tbl = (heads, rows) => `<div class="tbl-wrap"><table class="tbl">
+const tbl = (heads, rows, cls = '') => `<div class="tbl-wrap seller-tbl-wrap${cls ? ' ' + cls : ''}"><table class="tbl">
   <thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead>
   <tbody>${rows.join('')}</tbody></table></div>`;
+const mOnly = (html, cls = '') => `<div class="seller-monly${cls ? ' ' + cls : ''}">${html}</div>`;
+/* کارت فهرستی موبایل: جای جدول پهن در فهرست‌های اصلی، با همان داده‌ی نمونه‌ی جدول */
+const mListCard = ({ title, sub = '', badgeHtml = '', meta = [], actions = '', imgSrc = '' }) => `<article class="seller-lcard">
+  <div class="seller-lcard__top">
+    ${imgSrc ? `<img class="seller-lcard__img" src="${imgSrc}" alt="">` : ''}
+    <div class="seller-lcard__tx"><strong>${title}</strong>${sub ? `<span>${sub}</span>` : ''}</div>
+    ${badgeHtml}
+  </div>
+  ${meta.length ? `<dl class="seller-lcard__meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+  ${actions ? `<div class="seller-lcard__actions">${actions}</div>` : ''}
+</article>`;
+const orderCardM = o => mListCard({
+  title: `سفارش ${faCode(o.id)}`,
+  sub: `${o.buyer}، ${o.city} · ${o.date}`,
+  badgeHtml: stBadge(o.status),
+  imgSrc: img(sp(o.items[0][0]).img),
+  meta: [['قلم‌ها', orderItemsText(o)], ['مبلغ سفارش', toman(orderTotal(o))],
+    ['پرداخت', o.pay], ['مهلت', o.due]],
+  actions: `${o.status === 'تازه'
+      ? `<button class="btn btn--primary" type="button" data-demo-toast="سفارش ${faCode(o.id)} تأیید شد و آماده‌سازی آن شروع شد.">تأیید سفارش</button>`
+      : o.status === 'آماده‌ی ارسال'
+        ? `<a class="btn btn--primary" href="${url('seller/shipping-label/')}">${icon('print')} چاپ برچسب</a>`
+        : `<a class="btn btn--line" href="${url('seller/invoice-print/')}">${icon('print')} فاکتور</a>`}
+    <a class="btn btn--line" href="${url('seller/order/')}">جزئیات سفارش</a>`,
+});
+const productCardM = p => mListCard({
+  title: p.name,
+  sub: `${catBySlug(p.cat).name} · شناسه‌ی داخلی: ${p.sku}`,
+  badgeHtml: stBadge(p.status),
+  imgSrc: img(p.img),
+  meta: [['قیمت شما', toman(p.price)],
+    ['موجودی', p.stock === 0 ? badge('ناموجود', 'err') : p.stock <= 4 ? badge(fa(p.stock) + ' عدد، کم', 'warn') : fa(p.stock) + ' عدد'],
+    ['فروش ۳۰ روز', fa(p.sales) + ' عدد'], ['بازدید ۳۰ روز', fa(p.views)]],
+  actions: `<a class="btn btn--primary" href="${url('seller/product-edit/')}">${icon('edit')} ویرایش کالا</a>
+    <a class="btn btn--line" href="${url('seller/pricing-stock/')}">قیمت و موجودی</a>
+    <a class="btn btn--line" href="${url('product/')}" aria-label="دیدن کالا در سایت">${icon('eye')}</a>`,
+});
+/* باتم‌شیت فیلتر موبایل؛ گزینه‌ها به همان صفحه برمی‌گردند، مانند فیلترهای نمونه‌ی پنل */
+const filterSheet = (id, title, groups) => sheet({ id, title,
+  body: groups.map(([label, options, current]) => `<p class="seller-sheet__label">${label}</p>
+    <div class="m-rows">${options.map((o, i) => `<button class="m-row${i === current ? ' on' : ''}" type="button" data-close-sheet data-demo-toast="فیلتر «${o}» روی فهرست اعمال شد.">
+      <span class="m-row__tx"><strong>${o}</strong></span>${i === current ? badge('انتخاب‌شده', 'ok') : ''}</button>`).join('')}</div>`).join(''),
+  foot: `<button class="btn btn--primary btn--block" type="button" data-close-sheet>دیدن نتیجه‌ها</button>` });
+/* نوار اقدام ثابت موبایل؛ داخل فرم بگذارید تا دکمه‌اش همان فرم را بفرستد */
+const actionBar = (label, value, buttons) => `<div class="m-actionbar seller-actionbar">
+  <div class="m-actionbar__price"><small>${label}</small><strong>${value}</strong></div>${buttons}</div>`;
 const thumbCell = (p, sub = '') => `<div class="row" style="flex-wrap:nowrap;min-width:220px">
   <img class="thumb" src="${img(p.img)}" alt="">
   <div><strong style="color:var(--navy);display:block;line-height:1.7">${p.name}</strong>
   <span class="small muted">${sub || ('شناسه‌ی داخلی: ' + p.sku)}</span></div></div>`;
-const field = (label, control, hint = '') => `<div class="field"><label>${label}</label>${control}${hint ? `<p class="hint">${hint}</p>` : ''}</div>`;
+const field = (label, control, hint = '') => `<div class="field seller-field"><label>${label}</label>${control}${hint ? `<p class="hint">${hint}</p>` : ''}</div>`;
 const inp = (value = '', ph = '', extra = '') => `<input class="input" value="${value}" placeholder="${ph}" ${extra}>`;
-const sel = (options, current = 0) => `<select class="input">${options.map((o, i) => `<option${i === current ? ' selected' : ''}>${o}</option>`).join('')}</select>`;
+const sel = (options, current = 0, cls = '') => `<select class="input${cls ? ' ' + cls : ''}">${options.map((o, i) => `<option${i === current ? ' selected' : ''}>${o}</option>`).join('')}</select>`;
 const check = (label, on = false, radio = false, name = '') => `<label class="check${radio ? ' radio' : ''}"><input type="${radio ? 'radio' : 'checkbox'}"${name ? ` name="${name}"` : ''}${on ? ' checked' : ''}><span class="box"></span>${label}</label>`;
-const switchRow = (title, sub, on = true) => `<div class="row row--between" style="padding:13px 0;border-bottom:1px solid var(--line);flex-wrap:nowrap">
+const switchRow = (title, sub, on = true) => `<div class="row row--between seller-switch" style="padding:13px 0;border-bottom:1px solid var(--line);flex-wrap:nowrap">
   <div><strong style="color:var(--navy);display:block;font-size:14.5px">${title}</strong><span class="small muted">${sub}</span></div>
   <label class="switch"><input type="checkbox"${on ? ' checked' : ''} aria-label="${title}"><span class="tr"></span></label></div>`;
 const alertBox = (kind, html) => `<div class="alert alert--${kind}"><span>${html}</span></div>`;
@@ -121,19 +173,19 @@ const timeline = items => `<ol class="timeline">${items.map(([state, title, sub]
 const modal = (id, title, body) => `<div class="modal" id="${id}" role="dialog" aria-modal="true" aria-label="${title}">
   <div class="modal__box"><button class="icon-btn modal__close" type="button" data-close aria-label="بستن">${icon('x')}</button>
   <h2 style="font-size:20px;margin-bottom:16px">${title}</h2>${body}</div></div>`;
-const toolbar = (ph, extra = '') => `<div class="toolbar">
+const toolbar = (ph, extra = '') => `<div class="toolbar seller-toolbar">
   <label class="panel__search" style="display:flex;width:min(320px,100%)">${icon('search')}<input type="search" placeholder="${ph}" aria-label="${ph}"></label>
   ${extra}<span class="spacer"></span></div>`;
 const seg = (items, current, path) => `<nav class="seg" aria-label="بازه">${items.map((t, i) =>
   `<a href="${url(path)}" class="${i === current ? 'on' : ''}">${t}</a>`).join('')}</nav>`;
-const uploadBox = (title, sub) => `<div class="upload" role="button" tabindex="0" data-demo-toast="در نسخه‌ی بررسی طراحی، فایل نمونه بارگذاری می‌شود.">
+const uploadBox = (title, sub) => `<div class="upload seller-upload" role="button" tabindex="0" data-demo-toast="در نسخه‌ی بررسی طراحی، فایل نمونه بارگذاری می‌شود.">
   ${icon('upload')}<strong>${title}</strong><p>${sub}</p></div>`;
-const bareTop = (step = '') => FIX + `<header style="background:#fff;border-bottom:1px solid var(--line)">
-  <div class="wrap row row--between" style="min-height:72px">
+const bareTop = (step = '') => FIX + `<header class="seller-baretop" style="background:#fff;border-bottom:1px solid var(--line)">
+  <div class="wrap row row--between seller-baretop__in" style="min-height:72px">
     <a class="brand" href="${url('')}"><img src="${root()}assets/logo/2sarsoud-logo.svg" alt="" width="92" height="35">
     <span class="brand__name">دوسر سود</span></a>
-    <span class="muted small">${step}</span>
-    <a class="btn btn--line" href="${url('sell/')}">راهنمای فروشنده شدن</a>
+    <span class="muted small seller-baretop__step">${step}</span>
+    <a class="btn btn--line seller-baretop__guide" href="${url('sell/')}">راهنمای فروشنده شدن</a>
   </div></header>`;
 const moneyLine = (label, value, total = false) => `<div class="price-line${total ? ' total' : ''}"><span>${label}</span><span>${value}</span></div>`;
 
@@ -182,7 +234,7 @@ function register() {
           </div>
           <div class="row row--between mt">
             <span class="small muted">با ادامه، <a class="link" href="${url('terms-seller/')}">قوانین فروشندگان</a> را می‌پذیرید.</span>
-            <button class="btn btn--primary" type="submit">ذخیره و ادامه به بارگذاری مدارک</button>
+            <button class="btn btn--primary seller-deskonly-btn" type="submit">ذخیره و ادامه به بارگذاری مدارک</button>
           </div>`)}
       </div>
       <div style="display:grid;gap:20px">
@@ -204,9 +256,12 @@ function register() {
         ]))}
         ${alertBox('ok', 'تا پیش از تأیید مدارک هم می‌توانید وارد پنل شوید، آموزش ببینید و پیش‌نویس کالاهایتان را آماده کنید.')}
       </div>
-    </div></form>
+    </div>
+    ${actionBar('مرحله‌ی ثبت‌نام', 'اطلاعات فروشگاه',
+      `<button class="btn btn--primary" type="submit">ذخیره و ادامه به مدارک</button>`)}
+    </form>
   </div></section>`;
-  return bareShell({ title: 'ثبت‌نام فروشنده', body, extraCss: panelCss() });
+  return B('ثبت‌نام فروشنده', body);
 }
 
 function verification() {
@@ -225,7 +280,7 @@ function verification() {
     <div style="${COLS}">
       <div style="display:grid;gap:20px">
         ${card('مدارک شما', docs.map(([t, s, k, sub]) => `
-          <div class="row row--between" style="padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start">
+          <div class="row row--between seller-docrow" style="padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start">
             <div style="flex:1;min-width:220px"><strong style="color:var(--navy);display:block">${t}</strong>
               <span class="small muted">${sub}</span></div>
             ${badge(s, k)}
@@ -243,7 +298,9 @@ function verification() {
           <div class="progress mt-s"><i style="width:60%"></i></div>
           <p class="small muted mt-s" style="line-height:1.9">مجوز فروش لوازم خانگی برقی مانده است. هر وقت آماده شد بارگذاری کنید؛ بقیه‌ی اطلاعاتتان سر جایش می‌ماند.</p>
           <form data-demo-form data-toast="مدارکتان برای بررسی فرستاده شد." data-goto="${url('seller/verification-status/')}" class="mt">
-            <button class="btn btn--primary btn--block" type="submit">فرستادن مدارک برای بررسی</button>
+            <button class="btn btn--primary btn--block seller-deskonly-btn" type="submit">فرستادن مدارک برای بررسی</button>
+            ${actionBar('مدارک بارگذاری‌شده', '۳ از ۵',
+              `<button class="btn btn--primary" type="submit">فرستادن برای بررسی</button>`)}
           </form>
           <a class="btn btn--line btn--block mt-s" href="${url('seller/register/')}">بازگشت به اطلاعات فروشگاه</a>`)}
         ${alertBox('info', '<strong>شبای شما</strong> هنگام ثبت با نام صاحب حساب تطابق داده می‌شود. تغییر شبا در آینده هم با احراز دوباره انجام می‌شود تا پولتان همیشه به حساب درست برود.')}
@@ -254,10 +311,17 @@ function verification() {
       </div>
     </div>
   </div></section>`;
-  return bareShell({ title: 'احراز هویت و مدارک', body, extraCss: panelCss() });
+  return B('احراز هویت و مدارک', body);
 }
 
 function verificationStatus() {
+  const docRows = [
+    ['تصویر کارت ملی', 'تأییدشده', 'خوانا و کامل است.'],
+    ['جواز کسب', 'تأییدشده', 'با نشانی ثبت‌شده هم‌خوان است.'],
+    ['گواهی مالیات بر ارزش افزوده', 'در حال بررسی', 'نتیجه‌اش با پیامک خبر داده می‌شود.'],
+    ['مجوز فروش لوازم خانگی برقی', 'نیازمند اصلاح', 'عکس کمی تار است؛ یک عکس روشن‌تر بارگذاری کنید.'],
+    ['شماره‌ی شبا', 'تأییدشده', 'به نام صاحب کسب‌وکار است.'],
+  ];
   const body = `${bareTop('وضعیت بررسی مدارک')}
   <section class="page"><div class="wrap">
     <div class="page__head"><h1>وضعیت بررسی مدارک شما</h1>
@@ -271,13 +335,10 @@ function verificationStatus() {
           ['', 'خواندن و پذیرش قرارداد همکاری', 'پس از تأیید مدارک'],
           ['', 'فعال شدن فروشگاه', 'از آن لحظه می‌توانید کالا منتشر کنید و سفارش بگیرید'],
         ]))}
-        ${card('وضعیت هر مدرک', tbl(['مدرک', 'وضعیت', 'توضیح'], [
-          ['تصویر کارت ملی', 'تأییدشده', 'خوانا و کامل است.'],
-          ['جواز کسب', 'تأییدشده', 'با نشانی ثبت‌شده هم‌خوان است.'],
-          ['گواهی مالیات بر ارزش افزوده', 'در حال بررسی', 'نتیجه‌اش با پیامک خبر داده می‌شود.'],
-          ['مجوز فروش لوازم خانگی برقی', 'نیازمند اصلاح', 'عکس کمی تار است؛ یک عکس روشن‌تر بارگذاری کنید.'],
-          ['شماره‌ی شبا', 'تأییدشده', 'به نام صاحب کسب‌وکار است.'],
-        ].map(([a, b, c]) => `<tr><td><strong style="color:var(--navy)">${a}</strong></td><td>${stBadge(b)}</td><td class="muted">${c}</td></tr>`)))}
+        ${card('وضعیت هر مدرک', tbl(['مدرک', 'وضعیت', 'توضیح'],
+          docRows.map(([a, b, c]) => `<tr><td><strong style="color:var(--navy)">${a}</strong></td><td>${stBadge(b)}</td><td class="muted">${c}</td></tr>`), 'seller-deskonly')
+          + mOnly(`<div class="seller-cards">${docRows.map(([a, b, c]) => mListCard({
+              title: a, badgeHtml: stBadge(b), meta: [['توضیح', c]] })).join('')}</div>`))}
       </div>
       <div style="display:grid;gap:20px">
         ${card('بارگذاری دوباره‌ی مجوز دسته', `
@@ -291,7 +352,7 @@ function verificationStatus() {
       </div>
     </div>
   </div></section>`;
-  return bareShell({ title: 'وضعیت بررسی مدارک', body, extraCss: panelCss() });
+  return B('وضعیت بررسی مدارک', body);
 }
 
 function contract() {
@@ -328,13 +389,15 @@ function contract() {
           <form data-demo-form data-toast="قرارداد پذیرفته شد. فروشگاهتان فعال است، خوش آمدید." data-goto="${url('seller/')}">
             ${check('قرارداد همکاری و قوانین فروشندگان را خواندم و می‌پذیرم.', true)}
             ${check('دوره‌ی کوتاه آشنایی فروشندگان را در آکادمی می‌گذرانم.', true)}
-            <button class="btn btn--primary btn--block mt-s" type="submit">پذیرش قرارداد و فعال‌سازی فروشگاه</button>
+            <button class="btn btn--primary btn--block mt-s seller-deskonly-btn" type="submit">پذیرش قرارداد و فعال‌سازی فروشگاه</button>
+            ${actionBar('قرارداد همکاری', 'نسخه‌ی ۳',
+              `<button class="btn btn--primary" type="submit">پذیرش و فعال‌سازی</button>`)}
           </form>
           <p class="small muted mt-s" style="text-align:center">پرسشی دارید؟ <a class="link" href="${url('seller/support/')}">پشتیبانی شبانه‌روزی</a> کنارتان است.</p>`)}
       </div>
     </div>
   </div></section>`;
-  return bareShell({ title: 'قرارداد همکاری', body, extraCss: panelCss() });
+  return B('قرارداد همکاری', body);
 }
 
 /* ===== داشبورد و فروشگاه ===== */
@@ -343,7 +406,13 @@ function dashboard() {
   const body = `
   ${intro('سلام، به پنل فروشگاه خانه‌ی سبز خوش آمدید. کارهای امروزتان این‌جا یک‌جا دیده می‌شود: سفارش‌های تازه، مهلت‌ها، پیام‌ها و موجودی‌هایی که نیاز به توجه دارند.',
     `<a class="btn btn--primary" href="${url('seller/product-new/')}">${icon('plus')} افزودن کالای تازه</a>`)}
-  <div class="grid grid--4 mb">
+  ${mOnly(`<nav class="seller-quick" aria-label="اقدام سریع">
+    ${[['seller/product-new/', 'plus', 'افزودن کالا', ''], ['seller/orders/', 'cart', 'سفارش‌های تازه', '۵'],
+       ['seller/messages/', 'msg', 'پیام‌ها', '۴'], ['seller/settlement/', 'wallet', 'تسویه', '']]
+      .map(([href, ic, t, n]) => `<a class="seller-quick__item" href="${url(href)}">
+        <span class="seller-quick__ic">${icon(ic)}${n ? `<span class="seller-quick__n">${n}</span>` : ''}</span>${t}</a>`).join('')}
+  </nav>`)}
+  <div class="grid grid--4 mb seller-stats">
     ${statCard('فروش امروز', '۶۸٫۴ میلیون تومان', '<span class="up">۱۲٪ بیشتر</span> از دیروز')}
     ${statCard('فروش ۷ روز گذشته', '۲۱۴ میلیون تومان', '<span class="up">۸٪ بیشتر</span> از هفته‌ی پیش')}
     ${statCard('موجودی قابل برداشت', toman(128450000), 'پول در راه و در نگهداری جدا دیده می‌شود')}
@@ -360,11 +429,11 @@ function dashboard() {
          ['یک درخواست مرجوعی منتظر پاسخ شماست', 'از مهلت ۴۸ ساعت پاسخ، ۱۸ ساعت مانده است', 'seller/returns/', 'پاسخ دادن', 'warn'],
          ['۴ پیام و پرسش خریدار بی‌پاسخ مانده', 'پاسخ سریع به امتیاز فروشگاهتان کمک می‌کند', 'seller/messages/', 'دیدن پیام‌ها', 'info'],
          ['یک کالا نیازمند اصلاح است', 'مبل ال راحتی: عکس اصلی نیازمند عکس روشن‌تر است', 'seller/products/', 'اصلاح کالا', 'err']]
-        .map(([t, s, href, cta, k]) => `<div class="row row--between" style="padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start">
+        .map(([t, s, href, cta, k]) => `<div class="row row--between seller-taskrow" style="padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start">
           <div style="flex:1;min-width:200px"><strong style="color:var(--navy);display:block">${t}</strong><span class="small muted">${s}</span></div>
           ${badge('فوری', k)}<a class="btn btn--line" href="${url(href)}">${cta}</a></div>`).join('')}`)}
     ${card('موجودی کم و ناموجود', `
-      ${low.map(p => `<div class="row row--between" style="padding:11px 0;border-bottom:1px solid var(--line);flex-wrap:nowrap">
+      ${low.map(p => `<div class="row row--between seller-lowrow" style="padding:11px 0;border-bottom:1px solid var(--line);flex-wrap:nowrap">
         <div class="row" style="flex-wrap:nowrap;min-width:0"><img class="thumb" src="${img(p.img)}" alt="" style="width:44px;height:44px;border-radius:9px;object-fit:cover">
         <div><strong style="color:var(--navy);display:block;font-size:13.5px;line-height:1.6">${p.name}</strong>
         <span class="small muted">موجودی: ${fa(p.stock)} عدد</span></div></div>
@@ -378,10 +447,11 @@ function dashboard() {
       <td>${o.buyer}<div class="small muted">${o.city}</div></td>
       <td class="muted" style="min-width:180px">${orderItemsText(o)}</td>
       <td class="num">${toman(orderTotal(o))}</td><td>${o.pay}</td>
-      <td>${stBadge(o.status)}</td><td class="muted">${o.due}</td></tr>`)),
+      <td>${stBadge(o.status)}</td><td class="muted">${o.due}</td></tr>`), 'seller-deskonly')
+    + mOnly(`<div class="seller-cards">${ORDERS_S.slice(0, 5).map(orderCardM).join('')}</div>`),
     `<a class="link" href="${url('seller/orders/')}">همه‌ی سفارش‌ها</a>`)}
   <div class="alert alert--ok mt"><span><strong>اطلاعیه‌ی دوسر سود:</strong> کمپین جهیزیه‌ی زمستانه به‌زودی شروع می‌شود. کالاهای مناسب کمپین را از بخش تبلیغات انتخاب کنید تا با نشان کمپین دیده شوند. <a class="link" href="${url('seller/ads/')}">دیدن کمپین</a></span></div>`;
-  return P('seller/', 'داشبورد فروشنده', body);
+  return P('seller/', 'داشبورد فروشنده', body, { cls: 'seller-dashboard' });
 }
 
 function shopProfile() {
@@ -389,12 +459,12 @@ function shopProfile() {
   ${intro('این همان چیزی است که خریدار در صفحه‌ی عمومی فروشگاهتان می‌بیند. متن معرفی و بنر پیش از نمایش عمومی بررسی می‌شود تا صفحه‌تان همیشه تمیز و مطمئن بماند.')}
   <div style="${COLS}">
     <div style="display:grid;gap:20px">
-      <section class="card" style="padding:0;overflow:hidden">
+      <section class="card seller-shopcard" style="padding:0;overflow:hidden">
         <img src="${img('shop.webp')}" alt="بنر فروشگاه خانه‌ی سبز" style="width:100%;height:190px;object-fit:cover">
-        <div style="padding:22px">
+        <div class="seller-shopcard__in" style="padding:22px">
           <div class="row" style="align-items:flex-start">
             <span class="avatar" style="width:64px;height:64px;font-size:26px">خ</span>
-            <div style="flex:1;min-width:200px"><h2 style="font-size:21px">فروشگاه خانه‌ی سبز</h2>
+            <div class="seller-shopcard__tx" style="flex:1;min-width:200px"><h2 style="font-size:21px">فروشگاه خانه‌ی سبز</h2>
               <p class="pc__rate" style="margin:4px 0">${stars(SHOP.rating)}<span>${fa(SHOP.rating)} از ${fa(SHOP.reviews)} نظر خریداران · تهران · از سال ${SHOP.since}</span></p>
               <div class="row" style="gap:8px">${badge('فروشنده‌ی خوب', 'ok')}${badge('ارسال به‌موقع ۹۶٪', 'info')}${badge('پاسخ‌گویی سریع')}</div></div>
             <a class="btn btn--line" href="${url('shop/')}">${icon('eye')} دیدن صفحه‌ی عمومی</a>
@@ -417,7 +487,9 @@ function shopProfile() {
             ${field('لوگوی فروشگاه', uploadBox('لوگو را انتخاب کنید', 'مربع، خوانا در اندازه‌ی کوچک'))}
             ${field('بنر فروشگاه', uploadBox('بنر را انتخاب کنید', 'عکس واقعی فروشگاه یا کالاهایتان'))}
           </div>
-          <button class="btn btn--primary" type="submit">ذخیره‌ی پروفایل</button>
+          <button class="btn btn--primary seller-deskonly-btn" type="submit">ذخیره‌ی پروفایل</button>
+          ${actionBar('پروفایل فروشگاه', 'خانه‌ی سبز',
+            `<button class="btn btn--primary" type="submit">ذخیره‌ی پروفایل</button>`)}
         </form>`)}
     </div>
     <div style="display:grid;gap:20px">
@@ -463,7 +535,12 @@ function staff() {
         <strong style="color:var(--navy)">${n}</strong></div></td>
       <td>${r}</td><td class="muted" style="min-width:200px">${a}</td>
       <td>${badge(s, s === 'فعال' ? 'ok' : 'warn')}</td><td class="muted">${last}</td>
-      <td><button class="btn btn--line" type="button" data-demo-toast="ویرایش دسترسی در نسخه‌ی بررسی طراحی نمونه است.">دسترسی</button></td></tr>`)))}
+      <td><button class="btn btn--line" type="button" data-demo-toast="ویرایش دسترسی در نسخه‌ی بررسی طراحی نمونه است.">دسترسی</button></td></tr>`), 'seller-deskonly')
+    + mOnly(`<div class="seller-cards">${people.map(([n, r, a, s, last]) => mListCard({
+        title: n, sub: r, badgeHtml: badge(s, s === 'فعال' ? 'ok' : 'warn'),
+        meta: [['سطح دسترسی', a], ['آخرین ورود', last]],
+        actions: `<button class="btn btn--line" type="button" data-demo-toast="ویرایش دسترسی در نسخه‌ی بررسی طراحی نمونه است.">ویرایش دسترسی</button>`,
+      })).join('')}</div>`))}
   <div style="${COLS}" class="mt">
     ${card('نقش‌های آماده', `
       ${[['انباردار', 'کالا، موجودی و آماده‌سازی سفارش'],
@@ -512,8 +589,11 @@ function products() {
     ${statCard('کم‌موجودی و ناموجود', fa(4), 'آستانه‌ی هشدار هر کالا را خودتان می‌گذارید')}
   </div>
   ${toolbar('جست‌وجو با نام کالا یا شناسه‌ی داخلی',
-    `${sel(['همه‌ی دسته‌ها', ...CATS.map(c => c.name)])}
+    `${sel(['همه‌ی دسته‌ها', ...CATS.map(c => c.name)], 0, 'seller-deskonly')}
+     <button class="btn btn--line seller-monly-btn" type="button" data-open-sheet="seller-products-filter">${icon('filter')} دسته‌بندی</button>
      ${seg(['همه', 'منتشرشده', 'در انتظار بررسی', 'نیازمند اصلاح', 'ناموجود'], 0, 'seller/products/')}`)}
+  ${filterSheet('seller-products-filter', 'دسته‌بندی کالاها',
+    [['دسته‌ی کالا', ['همه‌ی دسته‌ها', ...CATS.map(c => c.name)], 0]])}
   ${tbl(['کالا', 'دسته', 'قیمت شما', 'موجودی', 'وضعیت', 'فروش ۳۰ روز', 'بازدید', 'اقدام'],
     SHOP_PRODUCTS.slice(0, 10).map(p => `<tr>
       <td>${thumbCell(p)}</td><td>${catBySlug(p.cat).name}</td>
@@ -522,7 +602,8 @@ function products() {
       <td>${stBadge(p.status)}</td><td>${fa(p.sales)}</td><td>${fa(p.views)}</td>
       <td><div class="row" style="flex-wrap:nowrap;gap:6px">
         <a class="icon-btn" href="${url('seller/product-edit/')}" aria-label="ویرایش کالا">${icon('edit')}</a>
-        <a class="icon-btn" href="${url('product/')}" aria-label="دیدن کالا در سایت">${icon('eye')}</a></div></td></tr>`))}
+        <a class="icon-btn" href="${url('product/')}" aria-label="دیدن کالا در سایت">${icon('eye')}</a></div></td></tr>`), 'seller-deskonly')}
+  ${mOnly(`<div class="seller-cards">${SHOP_PRODUCTS.slice(0, 10).map(productCardM).join('')}</div>`)}
   <nav class="pager" aria-label="صفحه‌بندی"><span class="on">۱</span><a href="${url('seller/products/')}">۲</a><a href="${url('seller/products/')}">‹</a></nav>
   <div class="alert alert--info mt"><span>کالایی که سفارش دارد حذف نمی‌شود؛ فقط غیرفعال می‌شود تا سابقه‌ی سفارش و مرجوعی آن بماند. پیشنهاد شما در صفحه‌ی هر کالا کنار پیشنهاد فروشنده‌های دیگر دیده می‌شود و جایگاهش را در گزارش همان کالا می‌بینید.</span></div>`;
   return P('seller/products/', 'کالاهای فروشنده', body);
@@ -530,6 +611,7 @@ function products() {
 
 function productNew() {
   const body = `
+  ${subhead('افزودن کالا', 'seller/products/')}
   ${intro('کالای تازه را مرحله‌ای ثبت کنید. هر مرحله ذخیره می‌شود و می‌توانید کار را نیمه‌کاره بگذارید و بعد برگردید. پیش از ساخت کالای تازه، در کاتالوگ جست‌وجو کنید؛ اگر کالا هست، فقط پیشنهاد خودتان را روی آن بگذارید.')}
   ${stepper(['اطلاعات پایه', 'عکس و ویدئو', 'تنوع‌ها', 'قیمت و موجودی', 'ارسال و مرجوعی', 'بررسی و فرستادن'], 0)}
   <form data-demo-form data-toast="کالایتان برای بررسی فرستاده شد. نتیجه با اعلان پنل خبر داده می‌شود." data-goto="${url('seller/products/')}">
@@ -590,16 +672,21 @@ function productNew() {
           <li>یک عکس نزدیک از لبه‌ی بشقاب، دیده‌شدن کالا را بهتر می‌کند.</li>
           <li>وزن هر بشقاب را به ویژگی‌ها اضافه کنید.</li>
           <li>کلمه‌های کلیدی: سرویس غذاخوری، چینی، جهیزیه.</li></ul>
-        <button class="btn btn--primary btn--block mt" type="submit">بررسی و فرستادن کالا</button>
-        <button class="btn btn--line btn--block mt-s" type="button" data-demo-toast="پیش‌نویس کالا ذخیره شد.">ذخیره‌ی پیش‌نویس</button>`)}
+        <button class="btn btn--primary btn--block mt seller-deskonly-btn" type="submit">بررسی و فرستادن کالا</button>
+        <button class="btn btn--line btn--block mt-s seller-deskonly-btn" type="button" data-demo-toast="پیش‌نویس کالا ذخیره شد.">ذخیره‌ی پیش‌نویس</button>`)}
     </div>
-  </div></form>`;
-  return P('seller/product-new/', 'افزودن کالا', body);
+  </div>
+  ${actionBar('کامل بودن اطلاعات', pct(75),
+    `<button class="btn btn--line seller-actionbar__alt" type="button" data-demo-toast="پیش‌نویس کالا ذخیره شد.">پیش‌نویس</button>
+     <button class="btn btn--primary" type="submit">بررسی و فرستادن</button>`)}
+  </form>`;
+  return P('seller/product-new/', 'افزودن کالا', body, { nav: false, cls: 'seller-subpage seller-formpage' });
 }
 
 function productEdit() {
   const p = sp('p9');
   const body = `
+  ${subhead('ویرایش کالا', 'seller/products/', `<a class="icon-btn" href="${url('product/')}" aria-label="دیدن کالا در سایت">${icon('eye')}</a>`)}
   ${intro('ویرایش «' + p.name + '». تغییر قیمت و موجودی همان لحظه روی سایت اثر می‌گذارد؛ ویرایش عنوان، عکس و ویژگی برای بررسی می‌رود و تا تأیید آن، نسخه‌ی فعلی روی سایت می‌ماند.',
     `${stBadge(p.status)}<a class="btn btn--line" href="${url('product/')}">${icon('eye')} دیدن در سایت</a>`)}
   <form data-demo-form data-toast="ویرایش کالا ذخیره شد و بخش‌های نیازمند بررسی برای تأیید رفت.">
@@ -659,11 +746,14 @@ function productEdit() {
         </div>
         ${field('گارانتی و ضمانت', inp(p.warranty))}
         <div class="alert alert--warn mt-s"><span>فرش ۹ و ۱۲ متری در گروه کالای حجیم است و همیشه پس‌کرایه ارسال می‌شود. فرش ۶ متری بالای ۵ میلیون تومان است و برای خریدار رایگان ارسال می‌شود.</span></div>
-        <button class="btn btn--primary btn--block mt" type="submit">ذخیره‌ی ویرایش کالا</button>
+        <button class="btn btn--primary btn--block mt seller-deskonly-btn" type="submit">ذخیره‌ی ویرایش کالا</button>
         <button class="btn btn--line btn--block mt-s" type="button" data-demo-toast="کالا موقتاً از فروش خارج شد و حذف نشده است.">غیرفعال کردن موقت کالا</button>`)}
     </div>
-  </div></form>`;
-  return P('seller/products/', 'ویرایش کالا و تنوع', body);
+  </div>
+  ${actionBar('قیمت شما', toman(p.price),
+    `<button class="btn btn--primary" type="submit">ذخیره‌ی ویرایش کالا</button>`)}
+  </form>`;
+  return P('seller/products/', 'ویرایش کالا و تنوع', body, { nav: false, cls: 'seller-subpage seller-formpage' });
 }
 
 function bulkUpload() {
@@ -738,7 +828,11 @@ function bulkResult() {
   <div class="progress mb" style="height:12px"><i style="width:93%"></i></div>
   ${card('ردیف‌های نیازمند اصلاح', tbl(['ردیف فایل', 'شناسه‌ی داخلی', 'مورد نیازمند اصلاح', 'چطور اصلاحش کنید'],
     errors.map(([a, b, c, d]) => `<tr><td class="num">${a}</td><td>${b}</td>
-      <td>${badge(c, 'warn')}</td><td class="muted" style="min-width:240px">${d}</td></tr>`)),
+      <td>${badge(c, 'warn')}</td><td class="muted" style="min-width:240px">${d}</td></tr>`), 'seller-deskonly')
+    + mOnly(`<div class="seller-cards">${errors.map(([a, b, c, d]) => mListCard({
+        title: 'ردیف ' + a + ' فایل', sub: 'شناسه‌ی داخلی: ' + b, badgeHtml: badge(c, 'warn'),
+        meta: [['چطور اصلاحش کنید', d]],
+      })).join('')}</div>`),
     `<button class="btn btn--line" type="button" data-demo-toast="فایل ردیف‌های نیازمند اصلاح آماده شد.">${icon('download')} دانلود فایل اصلاح</button>`,
     'سه ردیف دیگر هم در فایل اصلاح آمده است.')}
   <div style="${COLS}" class="mt">
@@ -767,8 +861,21 @@ function pricingStock() {
       <td><input class="input" value="${fa(p.stock)}" style="min-height:42px;width:84px" aria-label="موجودی"></td>
       <td><input class="input" value="${fa(5)}" style="min-height:42px;width:84px" aria-label="آستانه‌ی هشدار"></td>
       <td>${pct(p.rate)}<div class="small muted">خالص: ${toman(p.price - Math.round(p.price * p.rate / 100))}</div></td>
-      <td><label class="switch"><input type="checkbox" checked aria-label="فعال بودن کالا"><span class="tr"></span></label></td></tr>`))}
-  <div class="row row--between mt">
+      <td><label class="switch"><input type="checkbox" checked aria-label="فعال بودن کالا"><span class="tr"></span></label></td></tr>`), 'seller-deskonly')}
+  ${mOnly(`<div class="seller-cards">${rows.map((p, i) => `<article class="seller-lcard seller-pricecard">
+    <div class="seller-lcard__top"><img class="seller-lcard__img" src="${img(p.img)}" alt="">
+      <div class="seller-lcard__tx"><strong>${p.name}</strong><span>شناسه‌ی داخلی: ${p.sku} · کمیسیون ${pct(p.rate)}</span></div>
+      <label class="switch"><input type="checkbox" checked aria-label="فعال بودن ${p.name}"><span class="tr"></span></label></div>
+    <div class="seller-pricecard__grid">
+      ${field('قیمت پایه (تومان)', inp(fa(p.price), '', 'inputmode="numeric"'))}
+      ${field('قیمت ویژه (تومان)', i === 0 ? inp(fa(6200000), '', 'inputmode="numeric"') : inp('', 'ندارد', 'inputmode="numeric"'),
+        i === 0 ? 'تا ۳۰ آذر ۱۴۰۵' : '')}
+      ${field('موجودی', inp(fa(p.stock), '', 'inputmode="numeric"'))}
+      ${field('هشدار موجودی کم', inp(fa(5), '', 'inputmode="numeric"'))}
+    </div>
+    <p class="seller-pricecard__net">مبلغ خالص شما از هر فروش: <strong>${toman(p.price - Math.round(p.price * p.rate / 100))}</strong></p>
+  </article>`).join('')}</div>`)}
+  <div class="row row--between mt seller-form-actions">
     <span class="small muted">قیمت خط‌خورده روی سایت فقط وقتی نشان داده می‌شود که قیمت پایه واقعی بوده باشد؛ سابقه‌ی قیمت هر کالا نگه داشته می‌شود.</span>
     <button class="btn btn--primary" type="submit">ذخیره‌ی قیمت و موجودی</button>
   </div></form>
@@ -806,8 +913,9 @@ function orders() {
       <td class="muted" style="min-width:190px">${orderItemsText(o)}</td>
       <td class="num">${toman(orderTotal(o))}</td><td>${o.pay}</td>
       <td>${stBadge(o.status)}</td>
-      <td class="muted" style="min-width:150px">${o.due}<div class="mt-s"><a class="btn btn--line" href="${url('seller/order/')}">جزئیات سفارش</a></div></td></tr>`))
-    : '<p class="muted" style="padding:18px 4px">در این وضعیت سفارشی ندارید. سفارش تازه که بیاید همین‌جا و با پیامک خبرتان می‌کنیم.</p>';
+      <td class="muted" style="min-width:150px">${o.due}<div class="mt-s"><a class="btn btn--line" href="${url('seller/order/')}">جزئیات سفارش</a></div></td></tr>`), 'seller-deskonly')
+    + mOnly(`<div class="seller-cards">${list.map(orderCardM).join('')}</div>`)
+    : '<p class="muted seller-empty" style="padding:18px 4px">در این وضعیت سفارشی ندارید. سفارش تازه که بیاید همین‌جا و با پیامک خبرتان می‌کنیم.</p>';
   const body = `
   ${intro('سفارش پس از پرداخت خریدار این‌جا دیده می‌شود. اگر سبد خریدار کالای چند فروشنده داشته باشد، هر فروشنده فقط قلم‌های خودش را می‌بیند. روش پرداخت هر سفارش روشن نوشته شده و در سفارش قسطی، نام تأمین‌کننده‌ی اعتبار هم آمده است.',
     `<a class="btn btn--line" href="${url('seller/shipping/')}">ارسال و رهگیری</a>
@@ -819,9 +927,14 @@ function orders() {
     ${statCard('فروش ۳۰ روز', '۸۴۲ میلیون تومان', fa(47) + ' سفارش')}
   </div>
   ${toolbar('جست‌وجو با شماره‌ی سفارش، نام خریدار یا کد رهگیری',
-    `${sel(['همه‌ی شهرها', 'تهران', 'اصفهان'])}${sel(['همه‌ی پرداخت‌ها', 'نقدی', 'قسطی، بانک تجارت', 'قسطی، بانک مهر', 'قسطی، دیجی‌پی', 'قسطی، تارا'])}`)}
+    `${sel(['همه‌ی شهرها', 'تهران', 'اصفهان'], 0, 'seller-deskonly')}${sel(['همه‌ی پرداخت‌ها', 'نقدی', 'قسطی، بانک تجارت', 'قسطی، بانک مهر', 'قسطی، دیجی‌پی', 'قسطی، تارا'], 0, 'seller-deskonly')}
+     <button class="btn btn--line seller-monly-btn" type="button" data-open-sheet="seller-orders-filter">${icon('filter')} فیلتر شهر و پرداخت</button>`)}
+  ${filterSheet('seller-orders-filter', 'فیلتر سفارش‌ها', [
+    ['شهر خریدار', ['همه‌ی شهرها', 'تهران', 'اصفهان'], 0],
+    ['روش پرداخت', ['همه‌ی پرداخت‌ها', 'نقدی', 'قسطی، بانک تجارت', 'قسطی، بانک مهر', 'قسطی، دیجی‌پی', 'قسطی، تارا'], 0],
+  ])}
   <section>
-    <div style="overflow-x:auto" class="mb"><div class="tabs" role="tablist" aria-label="وضعیت سفارش" style="width:max-content;max-width:none">
+    <div style="overflow-x:auto" class="mb seller-tabs-wrap"><div class="tabs seller-tabs" role="tablist" aria-label="وضعیت سفارش" style="width:max-content;max-width:none">
       ${statuses.map((s, i) => `<button type="button" role="tab" class="tab${i === 0 ? ' on' : ''}" data-panel="ord-${i}" style="white-space:nowrap">${s}${s === 'تازه' ? ' (۵)' : ''}</button>`).join('')}
     </div></div>
     ${statuses.map((s, i) => `<div data-tab-panel="ord-${i}"${i ? ' hidden' : ''}>${tableFor(s === 'همه' ? ORDERS_S : ORDERS_S.filter(o => o.status === s))}</div>`).join('')}
@@ -835,6 +948,7 @@ function orderDetail() {
   const total = orderTotal(o);
   const commission = o.items.reduce((s, [id, q]) => s + Math.round(sp(id).price * q * sp(id).rate / 100), 0);
   const body = `
+  ${subhead('سفارش ' + faCode(o.id), 'seller/orders/', `<a class="icon-btn" href="${url('seller/shipping-label/')}" aria-label="چاپ برچسب ارسال">${icon('print')}</a>`)}
   ${intro('سفارش <strong class="num">' + faCode(o.id) + '</strong> در ' + o.date + ' ثبت و پرداخت شده است. مهلت تأیید این سفارش تا امروز ساعت ۱۸ است و زمان آماده‌سازی تعهدشده ۱ تا ۳ روز کاری است.',
     `${stBadge(o.status)}<a class="btn btn--line" href="${url('seller/invoice-print/')}">${icon('print')} چاپ فاکتور</a>
      <a class="btn btn--line" href="${url('seller/shipping-label/')}">${icon('print')} برچسب ارسال</a>`)}
@@ -842,7 +956,11 @@ function orderDetail() {
     <div style="display:grid;gap:20px">
       ${card('قلم‌های سفارش', tbl(['کالا', 'تعداد', 'قیمت واحد', 'جمع'],
         o.items.map(([id, q]) => { const p = sp(id); return `<tr><td>${thumbCell(p, 'گارانتی: ' + p.warranty)}</td>
-          <td>${fa(q)}</td><td>${toman(p.price)}</td><td class="num">${toman(p.price * q)}</td></tr>`; })))}
+          <td>${fa(q)}</td><td>${toman(p.price)}</td><td class="num">${toman(p.price * q)}</td></tr>`; }), 'seller-deskonly')
+        + mOnly(`<div class="seller-cards">${o.items.map(([id, q]) => { const p = sp(id); return mListCard({
+            title: p.name, sub: 'گارانتی: ' + p.warranty, imgSrc: img(p.img),
+            meta: [['تعداد', fa(q) + ' عدد'], ['قیمت واحد', toman(p.price)], ['جمع', toman(p.price * q)]],
+          }); }).join('')}</div>`))}
       ${card('آماده‌سازی و ارسال این سفارش', `
         <div data-checklist>
           <div class="row row--between"><strong style="color:var(--navy)">چک‌لیست آماده‌سازی</strong><span class="small muted" data-ck-count>۱ از ۴</span></div>
@@ -854,13 +972,13 @@ function orderDetail() {
             <li><button type="button" class="ck" aria-pressed="false">تحویل به پیک و ثبت کد رهگیری</button></li>
           </ul>
         </div>
-        <form data-demo-form data-toast="کد رهگیری ثبت شد و وضعیت سفارش برای خریدار به‌روز شد." class="mt">
+        <form id="seller-order-form" data-demo-form data-toast="کد رهگیری ثبت شد و وضعیت سفارش برای خریدار به‌روز شد." class="mt">
           <div class="grid grid--2">
             ${field('روش ارسال', sel(['پیک دوسر سود، تهران', 'پست پیشتاز', 'باربری برای کالای حجیم', 'تحویل حضوری با تأیید خریدار']))}
             ${field('کد رهگیری مرسوله', inp('', 'کد رهگیری را این‌جا بنویسید'))}
           </div>
-          <div class="row">
-            <button class="btn btn--primary" type="submit">تأیید سفارش و شروع آماده‌سازی</button>
+          <div class="row seller-form-actions">
+            <button class="btn btn--primary seller-deskonly-btn" type="submit">تأیید سفارش و شروع آماده‌سازی</button>
             <button class="btn btn--line" type="button" data-open-modal="modal-cancel">لغو سفارش با دلیل</button>
           </div>
           <p class="small muted mt-s">سفارش بدون کد رهگیری معتبر، ارسال‌شده حساب نمی‌شود. اگر با پیک یا روش حضوری می‌فرستید، روش تحویل و زمان آن را ثبت کنید و تأیید تحویل از خریدار گرفته می‌شود.</p>
@@ -897,8 +1015,10 @@ function orderDetail() {
       ${field('توضیح برای خریدار', `<textarea class="input" rows="3" placeholder="با زبان روشن و مهربان برای خریدار بنویسید چه اتفاقی افتاده است."></textarea>`)}
       <p class="small muted" style="line-height:1.9">پول خریدار برگردانده می‌شود و لغو در شاخص فروشگاهتان ثبت می‌شود. لغو زودهنگام، اثر سبک‌تری از لغو دیرهنگام دارد.</p>
       <button class="btn btn--navy btn--block mt-s" type="submit">ثبت لغو سفارش</button>
-    </form>`)}`;
-  return P('seller/orders/', 'جزئیات سفارش فروشنده', body);
+    </form>`)}
+  ${actionBar('مبلغ سفارش', toman(total),
+    `<button class="btn btn--primary" type="submit" form="seller-order-form">تأیید سفارش</button>`)}`;
+  return P('seller/orders/', 'جزئیات سفارش فروشنده', body, { nav: false, cls: 'seller-subpage' });
 }
 
 function invoicePrint() {
@@ -955,7 +1075,7 @@ function invoicePrint() {
       </div>
     </div>
   </div></section>`;
-  return bareShell({ title: 'چاپ فاکتور', body, extraCss: panelCss() });
+  return B('چاپ فاکتور', body, 'seller-print');
 }
 
 function shippingLabel() {
@@ -997,7 +1117,7 @@ function shippingLabel() {
       <p class="small muted" style="text-align:center;margin-top:8px">برچسب نمونه‌ی نسخه‌ی بررسی طراحی است.</p>
     </div>
   </div></section>`;
-  return bareShell({ title: 'برچسب ارسال', body, extraCss: panelCss() });
+  return B('برچسب ارسال', body, 'seller-print');
 }
 
 function shipping() {
@@ -1020,7 +1140,13 @@ function shipping() {
   ${card('مرسوله‌ها', tbl(['سفارش', 'گیرنده و شهر', 'روش ارسال', 'کد رهگیری', 'وضعیت', 'توضیح'],
     shipments.map(([a, b, c, d, e, f]) => `<tr><td><a class="link" href="${url('seller/order/')}">${a}</a></td>
       <td>${b}</td><td class="muted" style="min-width:170px">${c}</td><td class="num">${d}</td>
-      <td>${stBadge(e)}</td><td class="muted">${f}</td></tr>`)))}
+      <td>${stBadge(e)}</td><td class="muted">${f}</td></tr>`), 'seller-deskonly')
+    + mOnly(`<div class="seller-cards">${shipments.map(([a, b, c, d, e, f]) => mListCard({
+        title: 'سفارش ' + a, sub: b, badgeHtml: stBadge(e),
+        meta: [['روش ارسال', c], ['کد رهگیری', d], ['توضیح', f]],
+        actions: `<a class="btn btn--line" href="${url('seller/order/')}">جزئیات سفارش</a>
+          <a class="btn btn--line" href="${url('seller/shipping-label/')}">${icon('print')} برچسب ارسال</a>`,
+      })).join('')}</div>`))}
   <div style="${COLS}" class="mt">
     ${card('ثبت کد رهگیری سفارش آماده', `
       <form data-demo-form data-toast="کد رهگیری ثبت شد و سفارش ارسال‌شده حساب شد.">
@@ -1059,7 +1185,11 @@ function returns() {
   ${card('درخواست‌های مرجوعی و اختلاف', tbl(['کد پیگیری', 'سفارش', 'خریدار', 'کالا', 'دلیل مرجوعی', 'وضعیت', 'توضیح'],
     reqs.map(([a, b, c, d, e, f, g]) => `<tr><td class="num">${a}</td><td>${b}</td><td>${c}</td>
       <td style="min-width:170px">${d}</td><td class="muted">${e}</td><td>${stBadge(f)}</td>
-      <td class="muted" style="min-width:190px">${g}</td></tr>`)))}
+      <td class="muted" style="min-width:190px">${g}</td></tr>`), 'seller-deskonly')
+    + mOnly(`<div class="seller-cards">${reqs.map(([a, b, c, d, e, f, g]) => mListCard({
+        title: 'درخواست ' + a, sub: `${c} · سفارش ${b}`, badgeHtml: stBadge(f),
+        meta: [['کالا', d], ['دلیل مرجوعی', e], ['توضیح', g]],
+      })).join('')}</div>`))}
   <div style="${COLS}" class="mt">
     ${card('پاسخ به درخواست RT-۳۱۲', `
       <div class="row" style="align-items:flex-start;flex-wrap:nowrap">
@@ -1095,7 +1225,7 @@ function finance() {
     `<a class="btn btn--primary" href="${url('seller/settlement/')}">درخواست تسویه</a>`)}
   <div class="grid grid--4 mb">
     ${statCard('جمع فروش ۳۰ روز', '۸۴۲ میلیون تومان', fa(47) + ' سفارش')}
-    ${statCard('کمیسیون ۳۰ روز', '۷۴٫۶ میلیون تومان', 'میانگین ' + pct(9) + ' فروش')}
+    ${statCard('کمیسیون ۳۰ روز', '۸۸٫۳ میلیون تومان', 'میانگین ٪۱۰٫۵ فروش')}
     ${statCard('موجودی قابل برداشت', toman(128450000), 'آماده‌ی درخواست تسویه')}
     ${statCard('پول در دوره‌ی نگهداری', toman(96300000), 'پس از تحویل و پایان مهلت مرجوعی آزاد می‌شود')}
   </div>
@@ -1107,14 +1237,25 @@ function finance() {
   ${card('جدول کمیسیون دسته‌ها و فروش شما', tbl(['دسته‌ی کالا', 'نرخ کمیسیون', 'فروش ۳۰ روز شما', 'کمیسیون این دسته'],
     cats.map(([name, rate, sales]) => `<tr><td><strong style="color:var(--navy)">${name}</strong></td>
       <td>${pct(rate)}</td><td>${sales ? fa(sales) + ' میلیون تومان' : 'فروشی در این دسته نداشته‌اید'}</td>
-      <td class="num">${sales ? fa(Math.round(sales * rate / 100 * 10) / 10) + ' میلیون تومان' : '۰'}</td></tr>`)),
+      <td class="num">${sales ? fa(Math.round(sales * rate / 100 * 10) / 10) + ' میلیون تومان' : '۰'}</td></tr>`), 'seller-deskonly')
+    + mOnly(`<div class="m-rows seller-rows">${cats.map(([name, rate, sales]) => `<div class="m-row m-row--plain">
+        <span class="m-row__tx"><strong>${name}</strong>
+        <small>فروش ۳۰ روز: ${sales ? fa(sales) + ' میلیون تومان' : 'فروشی در این دسته نداشته‌اید'} · کمیسیون: ${sales ? fa(Math.round(sales * rate / 100 * 10) / 10) + ' میلیون تومان' : '۰'}</small></span>
+        ${badge(pct(rate), 'info')}</div>`).join('')}</div>`),
     '', 'کمیسیون دوسر سود بین ۵ تا ۲۵ درصد است و به دسته‌ی کالا بستگی دارد. نرخ هر سفارش بر اساس نرخ روز ثبت همان سفارش محاسبه می‌شود.')}
   ${card('ریز مالی سفارش‌های اخیر', tbl(['سفارش', 'مبلغ کالا', 'ارسال', 'پرداخت', 'نرخ و مبلغ کمیسیون', 'مبلغ خالص شما'],
     ORDERS_S.slice(0, 5).map(o => { const t = orderTotal(o);
       const c = o.items.reduce((s, [id, q]) => s + Math.round(sp(id).price * q * sp(id).rate / 100), 0);
       return `<tr><td><a class="link" href="${url('seller/order/')}">${faCode(o.id)}</a><div class="small muted">${o.date}</div></td>
         <td>${toman(t)}</td><td>${t >= 5000000 ? '<span class="free-ship">رایگان</span>' : 'پس‌کرایه'}</td>
-        <td>${o.pay}</td><td>${toman(c)}</td><td class="num">${toman(t - c)}</td></tr>`; })),
+        <td>${o.pay}</td><td>${toman(c)}</td><td class="num">${toman(t - c)}</td></tr>`; }), 'seller-deskonly')
+    + mOnly(`<div class="seller-cards">${ORDERS_S.slice(0, 5).map(o => { const t = orderTotal(o);
+        const c = o.items.reduce((s, [id, q]) => s + Math.round(sp(id).price * q * sp(id).rate / 100), 0);
+        return mListCard({ title: 'سفارش ' + faCode(o.id), sub: o.date + ' · ' + o.pay,
+          meta: [['مبلغ کالا', toman(t)], ['ارسال برای خریدار', t >= 5000000 ? 'رایگان' : 'پس‌کرایه'],
+            ['کمیسیون دوسر سود', toman(c)], ['مبلغ خالص شما', toman(t - c)]],
+          actions: `<a class="btn btn--line" href="${url('seller/order/')}">جزئیات سفارش</a>` });
+      }).join('')}</div>`),
     `<a class="link" href="${url('seller/statement/')}">صورتحساب کامل</a>`)}
   <div class="alert alert--info mt"><span>ثبت‌نام و فعال‌سازی فروشگاه رایگان است و هزینه‌ی ماهانه‌ی ثابت از شما گرفته نمی‌شود. تسویه طبق قرارداد همکاری انجام می‌شود و در فروش قسطی، منتظر پرداخت قسط‌های خریدار نمی‌مانید.</span></div>`;
   return P('seller/finance/', 'مالی و کمیسیون', body);
@@ -1155,7 +1296,11 @@ function settlement() {
   </div>
   ${card('تسویه‌های شما', tbl(['کد تسویه', 'تاریخ ثبت', 'مبلغ', 'وضعیت', 'کد پیگیری بانکی'],
     history.map(([a, b, c, d, e]) => `<tr><td class="num">${a}</td><td>${b}</td>
-      <td class="num">${toman(c)}</td><td>${stBadge(d)}</td><td class="muted">${e}</td></tr>`)),
+      <td class="num">${toman(c)}</td><td>${stBadge(d)}</td><td class="muted">${e}</td></tr>`), 'seller-deskonly')
+    + mOnly(`<div class="seller-cards">${history.map(([a, b, c, d, e]) => mListCard({
+        title: 'تسویه‌ی ' + a, sub: 'تاریخ ثبت: ' + b, badgeHtml: stBadge(d),
+        meta: [['مبلغ', toman(c)], ['کد پیگیری بانکی', e]],
+      })).join('')}</div>`),
     '', 'کد پیگیری بانکی هر واریز را با صورت‌حساب بانکی خودتان تطابق دهید.')}
   ${modal('modal-iban', 'درخواست تغییر شبا', `
     <form data-demo-form data-toast="درخواست تغییر شبا ثبت شد و برای احراز دوباره رفت.">
@@ -1192,7 +1337,11 @@ function statement() {
   </div>
   ${card('گردش حساب', tbl(['تاریخ', 'شرح', 'بستانکار (تومان)', 'بدهکار (تومان)', 'مانده (تومان)'],
     rows.map(([a, b, c, d, e]) => `<tr><td>${a}</td><td style="min-width:260px">${b}</td>
-      <td class="num">${c ? fa(c) : '۰'}</td><td>${d ? fa(d) : '۰'}</td><td class="num">${fa(e)}</td></tr>`)))}
+      <td class="num">${c ? fa(c) : '۰'}</td><td>${d ? fa(d) : '۰'}</td><td class="num">${fa(e)}</td></tr>`), 'seller-deskonly')
+    + mOnly(`<div class="seller-cards">${rows.map(([a, b, c, d, e]) => mListCard({
+        title: b, sub: a, badgeHtml: c ? badge('بستانکار', 'ok') : badge('بدهکار', 'warn'),
+        meta: [['بستانکار', c ? toman(c) : '۰'], ['بدهکار', d ? toman(d) : '۰'], ['مانده', toman(e)]],
+      })).join('')}</div>`))}
   <div style="${COLS}" class="mt">
     ${card('گزارش تسویه‌ی هر دوره', `<p class="muted" style="line-height:1.95">برای هر دوره، گزارشی ساخته می‌شود که سفارش‌های آن دوره، مرجوعی‌ها، کمیسیون، مالیات، جریمه‌ها، هزینه‌ی تبلیغ و مبلغ خالص واریزی را یکجا نشان می‌دهد.</p>
       <button class="btn btn--line mt-s" type="button" data-demo-toast="گزارش تسویه‌ی آذر آماده شد.">${icon('download')} گزارش تسویه‌ی آذر ۱۴۰۵</button>`)}
@@ -1222,7 +1371,11 @@ function ads() {
   ${card('تبلیغ‌های شما', tbl(['کالا یا بنر', 'جایگاه', 'وضعیت', 'بودجه‌ی کل', 'خرج‌شده', 'نمایش', 'کلیک', 'نتیجه'],
     campaigns.map(([a, b, c, d, e, f, g, h]) => `<tr><td style="min-width:200px"><strong style="color:var(--navy)">${a}</strong></td>
       <td class="muted" style="min-width:170px">${b}</td><td>${stBadge(c)}</td>
-      <td>${toman(d)}</td><td>${toman(e)}</td><td>${f}</td><td>${g}</td><td class="num">${h}</td></tr>`)),
+      <td>${toman(d)}</td><td>${toman(e)}</td><td>${f}</td><td>${g}</td><td class="num">${h}</td></tr>`), 'seller-deskonly')
+    + mOnly(`<div class="seller-cards">${campaigns.map(([a, b, c, d, e, f, g, h]) => mListCard({
+        title: a, sub: b, badgeHtml: stBadge(c),
+        meta: [['بودجه‌ی کل', toman(d)], ['خرج‌شده', toman(e)], ['نمایش', f], ['کلیک', g], ['نتیجه', h]],
+      })).join('')}</div>`),
     '', 'تبلیغ پیش از نمایش بررسی می‌شود تا متن و عکس آن درست و بدون ادعای نادرست باشد. هر تبلیغ را هر لحظه می‌توانید متوقف کنید و بودجه‌ی خرج‌نشده در کیف پولتان می‌ماند.')}
   <div style="${COLS}" class="mt">
     ${card('ساخت تبلیغ تازه', `
@@ -1278,7 +1431,12 @@ function discountCodes() {
     codes.map(([a, b, c, d, e, f]) => `<tr><td class="num" dir="ltr" style="text-align:right">${a}</td>
       <td>${b}</td><td class="muted" style="min-width:190px">${c}</td><td>${d}</td><td>${e}</td>
       <td>${stBadge(f)}</td>
-      <td><button class="btn btn--line" type="button" data-demo-toast="متوقف کردن کد در نسخه‌ی بررسی طراحی نمونه است.">متوقف کردن</button></td></tr>`)))}
+      <td><button class="btn btn--line" type="button" data-demo-toast="متوقف کردن کد در نسخه‌ی بررسی طراحی نمونه است.">متوقف کردن</button></td></tr>`), 'seller-deskonly')
+    + mOnly(`<div class="seller-cards">${codes.map(([a, b, c, d, e, f]) => mListCard({
+        title: a, sub: b, badgeHtml: stBadge(f),
+        meta: [['شرط استفاده', c], ['اعتبار', d], ['تعداد استفاده', e]],
+        actions: `<button class="btn btn--line" type="button" data-demo-toast="متوقف کردن کد در نسخه‌ی بررسی طراحی نمونه است.">متوقف کردن کد</button>`,
+      })).join('')}</div>`))}
   <div style="${COLS}" class="mt">
     ${card('ساخت کد تخفیف تازه', `
       <form data-demo-form data-toast="کد تخفیفتان برای بررسی و تأیید فرستاده شد.">
@@ -1389,7 +1547,15 @@ function messages() {
   ];
   const body = `
   ${intro('پرسش پیش از خرید و پیام پس از خرید، همه داخل پنل و با تاریخچه‌ی کامل نگه داشته می‌شود. هر گفت‌وگو به کالا یا سفارش مربوط وصل است و گفت‌وگوهای بی‌پاسخ جلوتر دیده می‌شوند.')}
-  <div class="chat-layout mb">
+  ${mOnly(`<div class="m-sec"><h2>گفت‌وگوهای شما</h2><span class="seller-sec-note">۴ پیام خوانده‌نشده</span></div>
+  <div class="m-rows seller-chats">
+    ${chats.map(([n, topic, text, unread, on]) => `<a class="m-row${on ? ' on' : ''}" href="${url('seller/messages/')}">
+      <span class="avatar seller-chat__avatar">${n[0]}</span>
+      <span class="m-row__tx"><strong>${n}</strong><small>${topic} · ${text}</small></span>
+      ${unread ? `<span class="m-row__n" aria-label="${unread} پیام خوانده‌نشده">${unread}</span>` : ''}</a>`).join('')}
+  </div>
+  <div class="m-sec seller-chat-sec"><h2>گفت‌وگوی جاری</h2></div>`, 'seller-monly--block')}
+  <div class="chat-layout mb seller-chat-layout">
     <div class="chat-list" aria-label="فهرست گفت‌وگوها">
       ${chats.map(([n, topic, text, unread, on]) => `<a href="${url('seller/messages/')}" class="${on ? 'on' : ''}">
         <span class="avatar" style="width:44px;height:44px;font-size:17px">${n[0]}</span>
@@ -1420,7 +1586,11 @@ function messages() {
       [['امیر رضایی', 'ماشین لباسشویی دوو', 'برنامه‌ی شست‌وشوی سریع چند دقیقه است؟', 'منتظر پاسخ'],
        ['زهرا حسینی', 'فرش ماشینی سرمه‌ای', 'برای اتاق ۱۲ متری اندازه‌ی ۶ متری مناسب است؟', 'پاسخ‌داده‌شده'],
        ['مریم احمدی', 'مبل راحتی سه‌نفره', 'پارچه‌اش ضدلک است؟', 'پاسخ‌داده‌شده']]
-      .map(([a, b, c, d]) => `<tr><td>${a}</td><td>${b}</td><td class="muted" style="min-width:220px">${c}</td><td>${stBadge(d)}</td></tr>`)))}
+      .map(([a, b, c, d]) => `<tr><td>${a}</td><td>${b}</td><td class="muted" style="min-width:220px">${c}</td><td>${stBadge(d)}</td></tr>`), 'seller-deskonly')
+      + mOnly(`<div class="seller-cards">${[['امیر رضایی', 'ماشین لباسشویی دوو', 'برنامه‌ی شست‌وشوی سریع چند دقیقه است؟', 'منتظر پاسخ'],
+       ['زهرا حسینی', 'فرش ماشینی سرمه‌ای', 'برای اتاق ۱۲ متری اندازه‌ی ۶ متری مناسب است؟', 'پاسخ‌داده‌شده'],
+       ['مریم احمدی', 'مبل راحتی سه‌نفره', 'پارچه‌اش ضدلک است؟', 'پاسخ‌داده‌شده']]
+        .map(([a, b, c, d]) => mListCard({ title: a, sub: b, badgeHtml: stBadge(d), meta: [['پرسش', c]] })).join('')}</div>`))}
     ${card('نظر خریداران و پاسخ عمومی شما', `
       <div class="review" style="padding-top:0">
         <div class="review__head"><span class="avatar" style="width:40px;height:40px;font-size:15px">م</span>
@@ -1522,7 +1692,12 @@ function support() {
   ${card('تیکت‌های شما', tbl(['کد تیکت', 'موضوع', 'دسته', 'وضعیت', 'تاریخ ثبت', 'اقدام'],
     tickets.map(([a, b, c, d, e]) => `<tr><td class="num">${a}</td><td style="min-width:220px">${b}</td>
       <td>${c}</td><td>${stBadge(d)}</td><td>${e}</td>
-      <td><button class="btn btn--line" type="button" data-demo-toast="گفت‌وگوی تیکت در نسخه‌ی بررسی طراحی نمونه است.">دیدن گفت‌وگو</button></td></tr>`)))}`;
+      <td><button class="btn btn--line" type="button" data-demo-toast="گفت‌وگوی تیکت در نسخه‌ی بررسی طراحی نمونه است.">دیدن گفت‌وگو</button></td></tr>`), 'seller-deskonly')
+    + mOnly(`<div class="seller-cards">${tickets.map(([a, b, c, d, e]) => mListCard({
+        title: b, sub: 'کد تیکت: ' + a + ' · ' + e, badgeHtml: stBadge(d),
+        meta: [['دسته', c]],
+        actions: `<button class="btn btn--line" type="button" data-demo-toast="گفت‌وگوی تیکت در نسخه‌ی بررسی طراحی نمونه است.">دیدن گفت‌وگو</button>`,
+      })).join('')}</div>`))}`;
   return P('seller/support/', 'پشتیبانی و تیکت فروشنده', body);
 }
 
@@ -1604,9 +1779,12 @@ function settings() {
         ${switchRow('گزارش هفتگی فروش در ایمیل', 'خلاصه‌ی فروش و عملکرد هر هفته', true)}`)}
       ${card('قطع همکاری', `<p class="muted" style="line-height:1.95">درخواست قطع همکاری از داخل پنل داده می‌شود. تسویه‌ی پول سفارش‌های تمام‌شده و پاسخ‌گویی به مرجوعی و گارانتی سفارش‌های قبلی پس از قطع همکاری هم باقی می‌ماند.</p>
         <button class="btn btn--line mt-s" type="button" data-demo-toast="درخواست قطع همکاری در نسخه‌ی بررسی طراحی نمونه است.">درخواست قطع همکاری</button>`)}
-      <button class="btn btn--primary btn--block" type="submit">ذخیره‌ی همه‌ی تنظیمات</button>
+      <button class="btn btn--primary btn--block seller-deskonly-btn" type="submit">ذخیره‌ی همه‌ی تنظیمات</button>
     </div>
-  </div></form>`;
+  </div>
+  ${actionBar('تنظیمات فروشگاه', 'ارسال و مرجوعی',
+    `<button class="btn btn--primary" type="submit">ذخیره‌ی تنظیمات</button>`)}
+  </form>`;
   return P('seller/settings/', 'تنظیمات ارسال و مرجوعی', body);
 }
 

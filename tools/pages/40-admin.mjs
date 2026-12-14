@@ -1,82 +1,98 @@
 // پنل مدیریت دوسر سود (۳۳ صفحه) بر پایه‌ی بخش ۵ سند مرجع پلتفرم
 // همه‌ی عددها و نام‌های این فایل داده‌ی نمونه برای بررسی طراحی‌اند.
-import { panelShell, bareShell, url, img, icon, statCard, badge, pager, stars, root } from '../lib.mjs';
+import { panelShell, bareShell, url, img, icon, statCard, badge, pager, stars, root, subhead } from '../lib.mjs';
 import { CATS, BRANDS, SELLERS, PRODUCTS, POSTS, ORDERS, fa, toman, sellerById, productById, catBySlug } from '../data.mjs';
 
 /* ===== ابزارهای مشترک همین فایل ===== */
-const P = (active, title, body) => panelShell({ kind: 'admin', active, title, body });
+const P = (active, title, body) => panelShell({ kind: 'admin', active, title, body: `<div class="adm">${body}</div>` });
+const admBar = inner => `<div class="m-actionbar adm-bar">${inner}</div>`;
 const pct = n => '٪' + fa(n);
 const sample = (t = 'عددها و نام‌های این صفحه داده‌ی نمونه برای بررسی طراحی‌اند.') =>
   `<div class="alert alert--info mb">${icon('info')}<span><strong>داده‌ی نمونه:</strong> ${t}</span></div>`;
-const intro = (desc, actions = '') => `<style>.panel__body .grid>*{min-width:0}.panel__body .card{min-width:0}
+const intro = (desc, actions = '', cls = '') => `<style>.panel__body .grid>*{min-width:0}.panel__body .card{min-width:0}
   .tbl-wrap{max-width:100%}.seg{flex-wrap:wrap}.seg a{white-space:nowrap}
   .num,.stat strong{word-spacing:.16em}
   @media(max-width:820px){.panel__user div{display:none}.panel__top h1{font-size:17px}}</style>
-  <div class="row row--between mb" style="align-items:flex-start">
-  <p class="muted" style="max-width:62ch;line-height:1.95">${desc}</p>
-  <div class="row">${badge('داده‌ی نمونه', 'orange')}${actions}</div></div>`;
-const card = (title, sub, inner, action = '') => `<section class="card mb">
-  <div class="row row--between" style="align-items:flex-start;margin-bottom:16px">
+  <div class="row row--between mb adm-intro ${cls}" style="align-items:flex-start">
+  <p class="muted adm-intro__desc" style="max-width:62ch;line-height:1.95">${desc}</p>
+  <div class="row adm-intro__acts">${badge('داده‌ی نمونه', 'orange')}${actions}</div></div>`;
+const card = (title, sub, inner, action = '', cls = '') => `<section class="card mb adm-card ${cls}">
+  <div class="row row--between adm-card__head" style="align-items:flex-start;margin-bottom:16px">
     <div><h2 style="font-size:18px">${title}</h2>${sub ? `<p class="small muted mt-s">${sub}</p>` : ''}</div>
     ${action}</div>${inner}</section>`;
-const tbl = (heads, rows) => `<div class="tbl-wrap"><table class="tbl">
+const tbl = (heads, rows, mode = 'cards') => {
+  const mainIdx = heads.findIndex(h => h);
+  const labelled = rows.map(row => {
+    let i = -1;
+    return row.replace(/<td(\s[^>]*)?>/g, (m, attrs = '') => {
+      i += 1;
+      const cls = [i === mainIdx ? 'adm-cell-main' : '', heads[i] === '' && i === 0 ? 'adm-cell-check' : '',
+        heads[i] === '' && i > 0 ? 'adm-cell-act' : ''].filter(Boolean).join(' ');
+      const old = /class="([^"]*)"/.exec(attrs || '');
+      const rest = (attrs || '').replace(/\s*class="[^"]*"/, '');
+      const all = [old ? old[1] : '', cls].filter(Boolean).join(' ');
+      return `<td${rest}${all ? ` class="${all}"` : ''} data-label="${heads[i] || ''}">`;
+    });
+  });
+  return `<div class="tbl-wrap adm-tblwrap adm-tblwrap--${mode}"><table class="tbl adm-tbl adm-tbl--${mode}">
   <thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead>
-  <tbody>${rows.join('')}</tbody></table></div>`;
+  <tbody>${labelled.join('')}</tbody></table></div>`;
+};
 const td = (inner, cls = '') => `<td${cls ? ` class="${cls}"` : ''}>${inner}</td>`;
-const who = (name, sub, initial) => `<div class="row" style="flex-wrap:nowrap">
+const who = (name, sub, initial) => `<div class="row adm-who" style="flex-wrap:nowrap">
   <span class="avatar" style="width:42px;height:42px;font-size:16px;border-radius:11px">${initial || name[0]}</span>
   <div style="min-width:0"><strong style="color:var(--navy);display:block;line-height:1.6">${name}</strong>
   <span class="small muted">${sub}</span></div></div>`;
-const toolbar = (ph, segs = [], extra = '') => `<div class="toolbar">
-  <label class="panel__search" style="display:flex;flex:1;min-width:220px;max-width:420px;background:#fff;border:1px solid var(--line)">
+const toolbar = (ph, segs = [], extra = '') => `<div class="toolbar adm-toolbar">
+  <label class="panel__search adm-search" style="display:flex;flex:1;min-width:220px;max-width:420px;background:#fff;border:1px solid var(--line)">
     ${icon('search')}<input type="search" placeholder="${ph}" aria-label="${ph}"></label>
-  ${segs.length ? `<nav class="seg" aria-label="پالایه‌ی وضعیت">${segs.map((s, i) =>
+  ${segs.length ? `<nav class="seg adm-seg" aria-label="پالایه‌ی وضعیت">${segs.map((s, i) =>
     `<a href="#" class="${i === 0 ? 'on' : ''}">${s}</a>`).join('')}</nav>` : ''}
   <span class="spacer"></span>${extra}
   <button class="btn btn--line" type="button" data-demo-toast="خروجی اکسل در نسخه‌ی بررسی طراحی نمونه است.">${icon('download')} خروجی اکسل</button>
 </div>`;
-const field = (label, control, hint = '') => `<div class="field"><label>${label}</label>${control}
+const field = (label, control, hint = '') => `<div class="field adm-field"><label>${label}</label>${control}
   ${hint ? `<p class="hint">${hint}</p>` : ''}</div>`;
 const inp = (ph, val = '', extra = '') => `<input class="input" placeholder="${ph}" value="${val}" ${extra}>`;
 const sel = (opts, val = '') => `<select class="input">${opts.map(o =>
   `<option${o === val ? ' selected' : ''}>${o}</option>`).join('')}</select>`;
 const area = (ph, val = '', rows = 3) => `<textarea class="input" rows="${rows}" placeholder="${ph}">${val}</textarea>`;
-const sw = (label, sub, on = true) => `<div class="row row--between" style="padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:nowrap">
+const sw = (label, sub, on = true) => `<div class="row row--between adm-sw" style="padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:nowrap">
   <div style="min-width:0"><strong style="color:var(--navy);display:block;font-size:14.5px">${label}</strong>
   ${sub ? `<span class="small muted">${sub}</span>` : ''}</div>
   <label class="switch"><input type="checkbox" ${on ? 'checked' : ''} aria-label="${label}"><span class="tr"></span></label></div>`;
-const chk = (label, on = false) => `<label class="check"><input type="checkbox" ${on ? 'checked' : ''}><span class="box"></span>${label}</label>`;
-const formGrid = inner => `<div class="grid grid--2">${inner}</div>`;
-const kv = pairs => `<dl class="kv">${pairs.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
-const prog = (label, val, note, orange = false) => `<div style="margin-bottom:16px">
+const chk = (label, on = false) => `<label class="check adm-check"><input type="checkbox" ${on ? 'checked' : ''}><span class="box"></span>${label}</label>`;
+const formGrid = inner => `<div class="grid grid--2 adm-formgrid">${inner}</div>`;
+const kv = pairs => `<dl class="kv adm-kv">${pairs.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+const prog = (label, val, note, orange = false) => `<div class="adm-prog" style="margin-bottom:16px">
   <div class="row row--between" style="margin-bottom:7px"><span style="font-size:14px">${label}</span>
   <strong class="num" style="font-size:14px">${note}</strong></div>
   <div class="progress"><i class="${orange ? 'orange' : ''}" style="width:${val}%"></i></div></div>`;
-const chart = cols => `<div class="chart" role="img" aria-label="نمودار ستونی نمونه">
+const chart = cols => `<div class="chart adm-chart" role="img" aria-label="نمودار ستونی نمونه">
   ${cols.map(([label, h, hot]) => `<div class="col${hot ? ' hot' : ''}">
     <div class="bar-v" style="height:${h}%"><i style="height:100%"></i></div><span>${label}</span></div>`).join('')}</div>`;
-const donutBox = (center, legend) => `<div class="donut"><i>${center}</i></div>
+const donutBox = (center, legend) => `<div class="adm-donutbox"><div class="donut"><i>${center}</i></div>
   <ul class="legend">${legend.map(([c, l, v]) =>
-    `<li><span class="sw" style="background:${c}"></span>${l}<b>${v}</b></li>`).join('')}</ul>`;
-const logLine = (time, text, kind = '') => `<div class="log-line"><time>${time}</time>
+    `<li><span class="sw" style="background:${c}"></span>${l}<b>${v}</b></li>`).join('')}</ul></div>`;
+const logLine = (time, text, kind = '') => `<div class="log-line adm-log"><time>${time}</time>
   <div style="flex:1">${text}</div>${kind ? badge(kind[0], kind[1]) : ''}</div>`;
-const modal = (id, title, inner, submit, toast) => `<div class="modal" id="${id}" role="dialog" aria-modal="true" aria-label="${title}">
+const modal = (id, title, inner, submit, toast) => `<div class="modal adm-modal" id="${id}" role="dialog" aria-modal="true" aria-label="${title}">
   <div class="modal__box">
     <button class="icon-btn modal__close" type="button" data-close aria-label="بستن">${icon('x')}</button>
     <h2 style="font-size:20px;margin-bottom:18px">${title}</h2>
     <form data-demo-form data-toast="${toast}">${inner}
-      <div class="row mt" style="justify-content:flex-start">
-        <button class="btn btn--navy" type="submit">${submit}</button>
+      <div class="row mt adm-modal__foot" style="justify-content:flex-start">
+        <button class="btn btn--navy adm-modal__submit" type="submit">${submit}</button>
         <button class="btn btn--line" type="button" data-close>انصراف</button>
       </div></form></div></div>`;
-const tabs = (items, panels) => `<div class="tabs mb" role="tablist" style="flex-wrap:wrap">
+const tabs = (items, panels) => `<div class="tabs mb adm-tabs" role="tablist" style="flex-wrap:wrap">
   ${items.map(([id, label], i) => `<button type="button" role="tab" class="tab${i === 0 ? ' on' : ''}" data-panel="${id}">${label}</button>`).join('')}</div>
   ${panels.map(([id, html], i) => `<div data-tab-panel="${id}" ${i ? 'hidden' : ''}>${html}</div>`).join('')}`;
-const acc = items => `<div class="acc">${items.map(([t, b], i) => `<div class="acc__item${i === 0 ? ' open' : ''}">
+const acc = items => `<div class="acc adm-acc">${items.map(([t, b], i) => `<div class="acc__item${i === 0 ? ' open' : ''}">
   <button class="acc__btn" type="button">${t}<span class="chev">${icon('chev')}</span></button>
   <div class="acc__body">${b}</div></div>`).join('')}</div>`;
-const acts = (...btns) => `<div class="row" style="flex-wrap:nowrap;gap:6px">${btns.join('')}</div>`;
-const abtn = (label, href) => `<a class="btn btn--line" style="min-height:38px;padding:0 13px" href="${url(href)}">${label}</a>`;
+const acts = (...btns) => `<div class="row adm-acts" style="flex-wrap:nowrap;gap:6px">${btns.join('')}</div>`;
+const abtn = (label, href) => `<a class="btn btn--line adm-abtn" style="min-height:38px;padding:0 13px" href="${url(href)}">${label}</a>`;
 const tbtn = (label, toast) => `<button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-demo-toast="${toast}">${label}</button>`;
 const mbtn = (label, id) => `<button class="btn btn--line" type="button" style="min-height:38px;padding:0 13px" data-open-modal="${id}">${label}</button>`;
 const statusBadge = s => badge(s, { 'فعال': 'ok', 'تحویل شده': 'ok', 'تایید شده': 'ok', 'منتشر شده': 'ok', 'پرداخت شده': 'ok',
@@ -85,7 +101,7 @@ const statusBadge = s => badge(s, { 'فعال': 'ok', 'تحویل شده': 'ok',
 
 /* ===== داده‌ی نمونه‌ی مدیریت ===== */
 const USERS = [
-  ['سارا محمدی', '۰۹۱۲ ـــ ۴۸۳۱', 'تهران', '۳ آذر ۱۴۰۵', 6, 184500000, 1240, 'طلایی', 'فعال'],
+  ['سارا محمدی', '۰۹۱۲ ـــ ۴۸۳۱', 'تهران', '۳ آذر ۱۴۰۵', 4, 156500000, 185, 'نقره‌ای', 'فعال'],
   ['امیر رضایی', '۰۹۳۵ ـــ ۲۱۰۴', 'اصفهان', '۲۸ آبان ۱۴۰۵', 3, 96200000, 640, 'نقره‌ای', 'فعال'],
   ['مریم کریمی', '۰۹۱۹ ـــ ۷۷۵۰', 'تهران', '۲۱ آبان ۱۴۰۵', 9, 312800000, 2180, 'طلایی', 'فعال'],
   ['علی حسینی', '۰۹۱۳ ـــ ۹۰۲۲', 'اصفهان', '۱۴ آبان ۱۴۰۵', 1, 6900000, 69, 'عادی', 'فعال'],
@@ -133,7 +149,7 @@ const TICKETS = [
   ['TK-4390', 'کد تخفیف جهیزیه اعمال نشد', 'حسین موسوی', 'کد تخفیف', 'کم', 'در انتظار بررسی', 'تخصیص خودکار', '۱۰ آذر، ۲۰:۱۵'],
 ];
 const LOGS = [
-  ['۱۲ آذر ۱۴۰۵، ۱۴:۰۲', '<strong>مدیر ارشد سامانه</strong> جدول کمیسیون دسته‌ی فرش و گلیم را از ٪۹ به ٪۸ تغییر داد. تاریخ اثر: ۱ دی ۱۴۰۵.', ['قواعد مالی', 'warn']],
+  ['۱۲ آذر ۱۴۰۵، ۱۴:۰۲', '<strong>مدیر ارشد سامانه</strong> جدول کمیسیون دسته‌ی روشنایی را از ٪۱۶ به ٪۱۴ تغییر داد. تاریخ اثر: ۱ دی ۱۴۰۵.', ['قواعد مالی', 'warn']],
   ['۱۲ آذر ۱۴۰۵، ۱۲:۴۷', '<strong>مدیر فروشندگان</strong> مدارک فروشگاه «مبلمان چوبینه» را تایید کرد.', ['فروشنده', 'ok']],
   ['۱۲ آذر ۱۴۰۵، ۱۱:۱۹', '<strong>کارشناس بررسی کالا</strong> کالای «ماشین لباسشویی دوو» را برای اصلاح عکس برگرداند.', ['کالا', '']],
   ['۱۲ آذر ۱۴۰۵، ۱۰:۰۵', '<strong>مدیر مالی</strong> تسویه‌ی دوره‌ی ۱ تا ۷ آذر را با تایید دوم صادر کرد.', ['تسویه', 'ok']],
@@ -144,25 +160,25 @@ const LOGS = [
 const COMMISSION = [
   ['لوازم خانگی بزرگ', 8, 'یخچال، لباسشویی، اجاق، ظرفشویی'],
   ['مبلمان', 12, 'مبل، میز ناهارخوری، کمد'],
-  ['فرش و گلیم', 8, 'فرش ماشینی و دستباف، گلیم'],
+  ['فرش و گلیم', 10, 'فرش ماشینی و دستباف، گلیم'],
   ['آشپزخانه و ظروف', 15, 'سرویس قابلمه و غذاخوری'],
   ['کالای خواب', 14, 'تخت، تشک، روتختی'],
   ['روشنایی', 16, 'لوستر، آباژور'],
   ['صوتی و تصویری', 7, 'تلویزیون، ساندبار'],
-  ['لوازم برقی کوچک', 18, 'جاروی رباتیک، قهوه‌ساز'],
+  ['لوازم برقی کوچک', 12, 'جاروی رباتیک، قهوه‌ساز'],
 ];
 
 /* ===== ۱. ورود مدیر ===== */
 function login() {
   const body = `<style>.otp{gap:8px}.otp input{width:min(54px,12.5vw);height:min(60px,15vw)}</style>
-  <section style="min-height:100dvh;display:grid;grid-template-columns:minmax(0,460px);justify-content:center;align-content:center;padding:32px 18px;
+  <section class="adm-login" style="min-height:100dvh;display:grid;grid-template-columns:minmax(0,460px);justify-content:center;align-content:center;padding:32px 18px;
       background:linear-gradient(150deg,var(--navy) 0%,var(--steel) 78%)">
     <div style="width:min(460px,100%)">
       <div style="text-align:center;margin-bottom:26px">
         <img src="${root()}assets/logo/2sarsoud-logo-white.svg" alt="دوسر سود" width="132" style="margin:0 auto 12px">
         <p style="color:#C9D6E8;font-size:14px">پنل مدیریت دوسر سود</p>
       </div>
-      <div class="card" style="padding:32px">
+      <div class="card adm-login__card" style="padding:32px">
         <h1 style="font-size:22px;margin-bottom:8px">ورود همکاران دوسر سود</h1>
         <p class="muted" style="margin-bottom:24px;line-height:1.95">با حساب داخلی خودتان وارد شوید. بعد از رمز عبور، کد احراز هویت دومرحله‌ای از شما پرسیده می‌شود.</p>
         <form data-demo-form data-toast="در نسخه‌ی بررسی طراحی، ورود مدیر نمونه است." data-goto="${url('admin/')}">
@@ -171,7 +187,7 @@ function login() {
           ${field('کد احراز هویت دومرحله‌ای', `<div class="otp" dir="ltr">
             ${'<input inputmode="numeric" maxlength="1" aria-label="رقم کد">'.repeat(6)}</div>`,
             'کد شش‌رقمی برنامه‌ی احراز هویت را وارد کنید.')}
-          <div class="row row--between mb">
+          <div class="row row--between mb adm-login__row">
             ${chk('مرا در این دستگاه به یاد بسپار')}
             <a class="link" href="#" data-demo-toast="بازیابی رمز از مسیر مدیر ارشد سامانه انجام می‌شود.">رمز را فراموش کرده‌ام</a>
           </div>
@@ -215,8 +231,8 @@ function dashboard() {
         ['var(--orange)', 'منتظر پرداخت', pct(14)], ['#D8DEE6', 'مرجوعی و لغو', pct(12)]]))}
   </div>
   ${card('صف‌های کاری نیازمند اقدام', 'هر صف، مسئول مشخص و مهلت کاری دارد تا هیچ کاری بی‌صاحب نماند',
-    `<div class="grid grid--3">${queues.map(([t, n, sub, href, ic]) => `
-      <a class="card" href="${url(href)}" style="padding:18px;display:block">
+    `<div class="grid grid--3 adm-queues">${queues.map(([t, n, sub, href, ic]) => `
+      <a class="card adm-queue" href="${url(href)}" style="padding:18px;display:block">
         <div class="row row--between"><span style="color:var(--steel)">${icon(ic)}</span>${badge(fa(n) + ' کار باز', 'warn')}</div>
         <strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);display:block;margin:12px 0 4px;font-size:15.5px">${t}</strong>
         <span class="small muted">${sub}</span></a>`).join('')}</div>`)}
@@ -270,14 +286,15 @@ function userDetail() {
   const u = USERS[0];
   const orders = ADMIN_ORDERS.filter(o => o[1] === u[0]).concat([ADMIN_ORDERS[3]]);
   const body = `
+  ${subhead('جزئیات کاربر', 'admin/users/')}
   ${intro('پرونده‌ی کامل خریدار: مشخصات، سفارش‌ها، کیف پول، باشگاه، تیکت‌ها و تاریخچه‌ی تغییرات حساب.',
-    abtn('بازگشت به فهرست کاربران', 'admin/users/'))}
+    abtn('بازگشت به فهرست کاربران', 'admin/users/'), 'adm-intro--detail')}
   <div class="grid grid--2" style="align-items:start">
     <div>
       ${card('مشخصات خریدار', '', `
         <div class="row mb"><span class="avatar" style="width:60px;height:60px;font-size:24px">س</span>
           <div><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);font-size:19px;display:block">سارا محمدی</strong>
-          ${statusBadge('فعال')} ${badge('سطح طلایی باشگاه', 'orange')}</div></div>
+          ${statusBadge('فعال')} ${badge('سطح نقره‌ای باشگاه')}</div></div>
         ${kv([['شماره‌ی موبایل', '۰۹۱۲ ـــ ۴۸۳۱'], ['ایمیل', 'sara.m@example.com'],
           ['کد ملی', '۰۰۱ ـــ ـــ ۴۵ (پوشیده)'], ['شهر', 'تهران'],
           ['تاریخ ثبت‌نام', '۳ آذر ۱۴۰۵'], ['آخرین ورود', '۱۲ آذر ۱۴۰۵، ساعت ۰۹:۴۱'],
@@ -288,10 +305,10 @@ function userDetail() {
         </div>`)}
       ${card('کیف پول و باشگاه', 'موجودی و امتیاز نمونه‌ی این خریدار', `
         <div class="grid grid--2 mb">
-          ${statCard('موجودی کیف پول', toman(1240000), 'شامل کش‌بک سفارش‌های قبلی')}
-          ${statCard('امتیاز باشگاه', fa(1240) + ' امتیاز', 'معادل ' + toman(1240000) + '، سقف موجودی ' + fa(5000) + ' امتیاز')}
+          ${statCard('موجودی کیف پول', toman(680000), 'شامل کش‌بک سفارش‌های قبلی')}
+          ${statCard('امتیاز باشگاه', fa(185) + ' امتیاز', 'معادل ' + toman(185000) + '، سقف موجودی ' + fa(5000) + ' امتیاز')}
         </div>
-        ${prog('پیشرفت تا سقف موجودی امتیاز', 25, fa(1240) + ' از ' + fa(5000))}
+        ${prog('پیشرفت تا سقف موجودی امتیاز', 4, fa(185) + ' از ' + fa(5000))}
         <p class="small muted">قاعده‌ی باشگاه: هر ۱۰۰ هزار تومان خرید، ۱ امتیاز؛ هر امتیاز ۱ هزار تومان؛ استفاده تا ۲۰٪ مبلغ سفارش؛ کش‌بک ۲٪ با سقف ۵۰۰ هزار تومان در هر سفارش.</p>
         <div class="row mt">${mbtn('شارژ یا کسر دستی کیف پول', 'modal-wallet')}
         ${mbtn('افزودن یا کسر امتیاز', 'modal-points')}</div>`)}
@@ -333,7 +350,9 @@ function userDetail() {
   ${modal('modal-points', 'افزودن یا کسر امتیاز باشگاه', `
     ${formGrid(field('نوع', sel(['افزودن امتیاز', 'کسر امتیاز'])) + field('تعداد امتیاز', inp('مثلاً ۱۰۰')))}
     ${field('دلیل', area('مثلاً: جبران تاخیر در ارسال سفارش. این دلیل در تاریخچه‌ی امتیاز خریدار دیده می‌شود.'))}`,
-    'ثبت تغییر امتیاز', 'تغییر امتیاز نمونه ثبت شد.')}`;
+    'ثبت تغییر امتیاز', 'تغییر امتیاز نمونه ثبت شد.')}
+  ${admBar(`<button class="btn btn--line" type="button" data-demo-toast="نمایش اطلاعات حساس در لاگ امنیتی ثبت می‌شود.">اطلاعات حساس</button>
+    <button class="btn btn--primary" type="button" data-open-modal="modal-user-msg">ارسال پیام به کاربر</button>`)}`;
   return P('admin/users/', 'جزئیات کاربر', body);
 }
 
@@ -428,8 +447,9 @@ function sellerDetail() {
     ['آموزش اجباری فروشندگان', 'در حال بررسی'],
   ];
   const body = `
+  ${subhead('جزئیات فروشنده', 'admin/sellers/')}
   ${intro('تصویر کامل فروشنده در یک صفحه: مدارک، قرارداد، کالاها، سفارش‌ها، شاخص‌های عملکرد، تسویه‌ها و اقدام‌های نظارتی.',
-    abtn('بازگشت به فهرست فروشندگان', 'admin/sellers/'))}
+    abtn('بازگشت به فهرست فروشندگان', 'admin/sellers/'), 'adm-intro--detail')}
   <div class="grid grid--4 mb">
     ${statCard('فروش این ماه (نمونه)', toman(1240000000), fa(212) + ' سفارش')}
     ${statCard('امتیاز خریداران', fa(s.rating) + ' از ۵', fa(s.reviews) + ' نظر خریداران')}
@@ -475,7 +495,9 @@ function sellerDetail() {
           <button class="btn btn--navy" type="submit">ثبت اقدام نظارتی</button>
         </form>`)}
     </div>
-  </div>`;
+  </div>
+  ${admBar(`<button class="btn btn--line" type="button" data-demo-toast="برگرداندن پرونده برای اصلاح در نسخه‌ی بررسی طراحی نمونه است.">برگرداندن برای اصلاح</button>
+    <button class="btn btn--primary" type="button" data-demo-toast="تایید مدارک فروشنده در نسخه‌ی بررسی طراحی نمونه است.">تایید مدارک</button>`)}`;
   return P('admin/sellers/', 'جزئیات و نظارت فروشنده', body);
 }
 
@@ -582,7 +604,7 @@ function categories() {
   </div>
   <div class="grid grid--2" style="align-items:start">
     ${card('درخت دسته‌بندی', 'نرخ کمیسیون هر دسته کنار آن دیده می‌شود و در بخش مالی تنظیم می‌شود',
-      `<ul class="tree">${tree}</ul>`)}
+      `<ul class="tree adm-tree">${tree}</ul>`)}
     <div>
       ${card('تنظیمات دسته‌ی انتخاب‌شده', 'لوازم خانگی بزرگ', `
         <form data-demo-form data-toast="تنظیمات دسته در نسخه‌ی بررسی طراحی نمونه ذخیره شد.">
@@ -710,8 +732,9 @@ function orders() {
 function orderDetail() {
   const items = [PRODUCTS[10], PRODUCTS[13], PRODUCTS[19]];
   const body = `
+  ${subhead('جزئیات سفارش', 'admin/orders/')}
   ${intro('همه‌چیز یک سفارش در یک صفحه: اقلام، پرداخت، ارسال و رهگیری، خط زمانی وضعیت‌ها، مرجوعی و تیکت مرتبط و یادداشت داخلی.',
-    abtn('بازگشت به فهرست سفارش‌ها', 'admin/orders/'))}
+    abtn('بازگشت به فهرست سفارش‌ها', 'admin/orders/'), 'adm-intro--detail')}
   <div class="row mb">${badge('سفارش DS-10517', 'navy')}${statusBadge('در حال ارسال')}
     ${badge('دو فروشنده')}${badge('ارسال رایگان، بالای ۵ میلیون تومان', 'ok')}
     <span class="small muted">ثبت‌شده در ۱۲ آذر ۱۴۰۵، ساعت ۰۹:۱۸، مقصد اصفهان</span></div>
@@ -762,7 +785,9 @@ function orderDetail() {
     <p class="small muted mb">ویرایش نشانی فقط پیش از ارسال و پس از احراز هویت خریدار انجام می‌شود و در تاریخچه ثبت می‌شود.</p>
     ${formGrid(field('شهر', sel(['تهران', 'اصفهان'])) + field('کد پستی', inp('کد پستی ده‌رقمی')))}
     ${field('نشانی کامل', area('نشانی تازه‌ی تحویل را بنویسید.'))}`,
-    'ثبت نشانی تازه', 'نشانی نمونه ثبت شد.')}`;
+    'ثبت نشانی تازه', 'نشانی نمونه ثبت شد.')}
+  ${admBar(`<button class="btn btn--line" type="button" data-open-modal="modal-order-address">ویرایش نشانی</button>
+    <button class="btn btn--primary" type="button" data-open-modal="modal-order-status">تغییر وضعیت سفارش</button>`)}`;
   return P('admin/orders/', 'جزئیات سفارش', body);
 }
 
@@ -987,7 +1012,7 @@ function marketing() {
       chart([['هفته‌ی ۱', 46], ['هفته‌ی ۲', 58], ['هفته‌ی ۳', 64], ['هفته‌ی ۴', 82, true]]),
       abtn('گزارش بازاریابی', 'admin/reports/'))}
     ${card('میان‌بر بخش‌های بازاریابی', '', `
-      <div class="grid grid--2">
+      <div class="grid grid--2 adm-shortcuts">
         ${[['کد تخفیف', 'ساخت و مدیریت کدها', 'admin/discount-codes/'],
            ['کمپین‌ها', 'جشنواره و لندینگ اختصاصی', 'admin/campaigns/'],
            ['کارت هدیه', 'صدور و پیگیری کارت‌ها', 'admin/gift-cards/'],
@@ -1169,17 +1194,17 @@ function club() {
         <button class="btn btn--primary" type="submit">ذخیره‌ی قواعد باشگاه</button>
       </form>`)}
     <div>
-      ${card('سطح‌های باشگاه', 'سطح بر اساس خرید دوره تعریف می‌شود و مزیت هر سطح در صفحه‌ی باشگاه برای خریدار منتشر می‌شود',
+      ${card('سطح‌های باشگاه', 'سطح بر اساس امتیاز تجمعی تعریف می‌شود و مزیت هر سطح در صفحه‌ی باشگاه برای خریدار منتشر می‌شود',
         tbl(['سطح', 'شرط رسیدن', 'مزیت‌ها', 'اعضا'],
           [['عادی', 'ثبت‌نام در دوسر سود', 'امتیاز و کش‌بک پایه', fa(8420)],
-           ['نقره‌ای', 'خرید ۵۰ میلیون تومان در دوره', 'امتیاز بیشتر، دسترسی زودتر به کمپین', fa(3660)],
-           ['طلایی', 'خرید ۱۵۰ میلیون تومان در دوره', 'ارسال رایگان، پشتیبانی اولویت‌دار', fa(860)]]
+           ['نقره‌ای', 'از ۲۰۰ امتیاز تجمعی', 'امتیاز بیشتر، دسترسی زودتر به کمپین', fa(3660)],
+           ['طلایی', 'از ۵۰۰ امتیاز تجمعی', 'دسترسی زودتر به کمپین، پشتیبانی اولویت‌دار', fa(860)]]
           .map(([l, cond, perk, n]) => `<tr>${td(badge(l, l === 'طلایی' ? 'orange' : ''))}
             ${td(cond)}${td(perk)}${td(n + ' نفر')}</tr>`)))}
       ${card('ماموریت‌های باشگاه', 'کارهای ساده‌ای که خریدار با انجامشان امتیاز اضافه می‌گیرد', `
         ${[['کامل کردن فهرست جهیزیه', '۱۰۰ امتیاز', true], ['دیدن فرش با آریس و ثبت نظر', '۵۰ امتیاز', true],
-           ['دعوت دوست به دوسر سود', '۲۰۰ امتیاز پس از خرید دوست', true],
-           ['ثبت نظر با عکس برای کالای خریداری‌شده', '۳۰ امتیاز', false]]
+           ['دعوت دوست به دوسر سود', '۵۰ امتیاز برای هر دو نفر پس از اولین خرید دوست', true],
+           ['ثبت نظر با عکس برای کالای خریداری‌شده', '۱۰ امتیاز', false]]
           .map(([m, reward, on]) => sw(m, 'پاداش: ' + reward, on)).join('')}
         <div class="row mt">${mbtn('ساختن ماموریت تازه', 'modal-mission')}</div>`)}
     </div>
@@ -1362,16 +1387,16 @@ function chat() {
     ${statCard('پاسخ کامل چت‌بات', pct(38), 'بقیه به کارشناس انسانی رسید')}
     ${statCard('رضایت از چت', pct(95), 'نظرسنجی پایان گفت‌وگو')}
   </div>
-  <div class="chat-layout mb">
-    <div class="chat-list" aria-label="فهرست گفت‌وگوها">
+  <div class="chat-layout mb adm-chat">
+    <div class="chat-list adm-chat__list" aria-label="فهرست گفت‌وگوها">
       ${chats.map(([name, last, time, on, unread]) => `<a href="#" class="${on ? 'on' : ''}">
         <span class="avatar" style="width:44px;height:44px;font-size:17px;border-radius:12px">${name[0]}</span>
         <div style="min-width:0;flex:1"><strong>${name}</strong><p>${last}</p>
         <span class="small muted">${time}</span></div>
         ${unread ? badge(fa(unread), 'orange') : ''}</a>`).join('')}
     </div>
-    <div class="chat-pane">
-      <div class="row row--between" style="padding:16px 20px;border-bottom:1px solid var(--line)">
+    <div class="chat-pane adm-chat__pane">
+      <div class="row row--between adm-chat__head" style="padding:16px 20px;border-bottom:1px solid var(--line)">
         <div class="row"><span class="avatar" style="width:44px;height:44px;font-size:17px;border-radius:12px">س</span>
           <div><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);display:block">سارا محمدی</strong>
           <span class="small muted">تهران · سطح طلایی باشگاه · سفارش DS-10518 در حال آماده‌سازی</span></div></div>
@@ -1384,7 +1409,7 @@ function chat() {
         <p class="bubble bubble--me">حتماً، بازه‌ی تحویل را به عصر ۱۴ آذر تغییر دادم. اگر باز هم جابه‌جایی لازم شد، همین‌جا به ما بگویید.</p>
         <p class="small muted" style="text-align:center">چت‌بات این گفت‌وگو را با سابقه‌ی سفارش به کارشناس انسانی تحویل داد.</p>
       </div>
-      <form class="chat-box__foot" data-demo-form data-toast="پیام نمونه در گفت‌وگو ثبت شد." style="border-top:1px solid var(--line);padding:14px 18px;display:flex;gap:10px">
+      <form class="chat-box__foot adm-chat__foot" data-demo-form data-toast="پیام نمونه در گفت‌وگو ثبت شد." style="border-top:1px solid var(--line);padding:14px 18px;display:flex;gap:10px">
         <input class="input" placeholder="پاسختان را بنویسید" aria-label="پاسخ چت">
         <button class="btn btn--navy" type="submit" style="min-height:48px">${icon('send')} ارسال</button>
       </form>
@@ -1473,8 +1498,8 @@ function reports() {
   ];
   const body = `
   ${intro('هر گزارش فیلتر بازه‌ی زمانی و فیلترهای خودش را دارد، خروجی اکسل و CSV می‌دهد و می‌تواند زمان‌بندی‌شده برای گیرندگان مشخص ایمیل شود. تعریف هر شاخص کنار خودش نوشته شده است.')}
-  <div class="toolbar">
-    <nav class="seg" aria-label="بازه‌ی گزارش"><a href="#">امروز</a><a href="#">این هفته</a>
+  <div class="toolbar adm-toolbar">
+    <nav class="seg adm-seg" aria-label="بازه‌ی گزارش"><a href="#">امروز</a><a href="#">این هفته</a>
       <a href="#" class="on">این ماه</a><a href="#">بازه‌ی دلخواه</a></nav>
     <span class="spacer"></span>
     ${tbtn('زمان‌بندی ارسال گزارش', 'ارسال زمان‌بندی‌شده‌ی گزارش در نسخه‌ی بررسی طراحی نمونه است.')}
@@ -1495,8 +1520,8 @@ function reports() {
         ['var(--orange)', 'دیجی‌پی و تارا', pct(14)], ['#D8DEE6', 'کیف پول و کارت هدیه', pct(12)]]))}
   </div>
   ${card('گزارش‌های پلتفرم', 'روی هر گزارش بزنید تا فیلترها و خروجی همان گزارش باز شود',
-    `<div class="grid grid--3">${reportTypes.map(([t, sub, ic]) => `
-      <a class="card" href="#" data-demo-toast="گزارش ${t} در نسخه‌ی بررسی طراحی نمونه است." style="padding:18px;display:block">
+    `<div class="grid grid--3 adm-reportgrid">${reportTypes.map(([t, sub, ic]) => `
+      <a class="card adm-report" href="#" data-demo-toast="گزارش ${t} در نسخه‌ی بررسی طراحی نمونه است." style="padding:18px;display:block">
         <span style="color:var(--steel)">${icon(ic)}</span>
         <strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);display:block;margin:10px 0 4px">${t}</strong>
         <span class="small muted" style="line-height:1.85">${sub}</span></a>`).join('')}</div>`)}
@@ -1508,7 +1533,7 @@ function reports() {
        ['زمان اولین پاسخ پشتیبانی', 'میانگین فاصله‌ی ثبت تیکت تا اولین پاسخ کارشناس', fa(18) + ' دقیقه', fa(24) + ' دقیقه'],
        ['هزینه‌ی جذب مشتری', 'هزینه‌ی بازاریابی تقسیم بر خریداران تازه‌ی همان دوره', toman(184000), toman(212000)]]
       .map(([k, def, now, before]) => `<tr>${td(`<strong style="color:var(--navy)">${k}</strong>`)}
-        ${td(def)}${td(`<strong class="num">${now}</strong>`)}${td(before)}</tr>`)))}`;
+        ${td(def)}${td(`<strong class="num">${now}</strong>`)}${td(before)}</tr>`)), 'wide')}`;
   return P('admin/reports/', 'گزارش‌ها و شاخص‌ها', body);
 }
 
@@ -1554,7 +1579,7 @@ function settings() {
         COMMISSION.map(([cat, rate, ex]) => `<tr>
           ${td(`<strong style="color:var(--navy)">${cat}</strong>`)}${td(ex)}
           ${td(`<strong class="num">${pct(rate)}</strong>`)}
-          ${td(`<input class="input" style="min-height:42px;max-width:130px" value="${fa(rate)}" aria-label="نرخ تازه‌ی ${cat}">`)}</tr>`))) +
+          ${td(`<input class="input" style="min-height:42px;max-width:130px" value="${fa(rate)}" aria-label="نرخ تازه‌ی ${cat}">`)}</tr>`)), 'wide') +
       `<form data-demo-form data-toast="جدول کمیسیون نمونه برای تایید دوم ثبت شد." class="mt">
         <div class="grid grid--3">
           ${field('تاریخ اثر جدول تازه', inp('مثلاً ۱ دی ۱۴۰۵'))}
@@ -1635,7 +1660,7 @@ function security() {
        ['تحلیل‌گر داده', 'بدون مشاهده‌ی اطلاعات شخصی کاربران', 'ندارد', '۱ آذر ۱۴۰۵'],
        ['ناظر ریسک و انطباق', 'مشاهده‌ی گسترده و فقط‌خواندنی برای ممیزی', fa(9) + ' مورد', '۱ آذر ۱۴۰۵']]
       .map(([role, access, n, review]) => `<tr>${td(`<strong style="color:var(--navy)">${role}</strong>`)}
-        ${td(access)}${td(n)}${td(review)}</tr>`)))}`;
+        ${td(access)}${td(n)}${td(review)}</tr>`)), 'wide')}`;
   return P('admin/security/', 'امنیت و لاگ و ممیزی', body);
 }
 

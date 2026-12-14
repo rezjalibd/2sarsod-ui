@@ -1932,7 +1932,7 @@ const cta = (title, text, btn, href, btn2, href2) => `
   <div class="row"><a class="btn btn--primary" href="${url(href)}">${btn}</a>
   ${btn2 ? `<a class="btn btn--white" href="${url(href2)}">${btn2}</a>` : ''}</div></div>`;
 
-const supportCard = () => `<div class="card">
+const supportCard = () => `<div class="card c-support">
   <h3>پرسشی دارید؟</h3>
   <p class="small muted" style="line-height:1.95">پشتیبانی ما ۲۴ ساعته و همه‌ی روزهای هفته پاسخ‌گوی شماست: تلفن، گفت‌وگوی آنلاین و تیکت.</p>
   <p class="mt-s"><a class="link" dir="ltr" href="tel:+982182804980">۰۲۱-۸۲۸۰۴۹۸۰</a> تا ۸۴</p>
@@ -1985,7 +1985,7 @@ ${hero(eyebrowText, title, sub)}
     <article class="prose">${blocksHtml(blocks, { faq })}</article>
     <aside class="c-aside">
       <img src="${img(image)}" alt="${imageAlt}" loading="lazy">
-      <div class="card"><h3>در این صفحه</h3><nav class="toc" aria-label="فهرست این صفحه">${toc}</nav></div>
+      <div class="card c-toc-card"><h3>در این صفحه</h3><nav class="toc" aria-label="فهرست این صفحه">${toc}</nav></div>
       <div><h3 style="font-size:16px;margin-bottom:12px">صفحه‌های مرتبط</h3>
         <div class="rel">${related.map(([t, p]) => `<a href="${url(p)}">${t}<span>‹</span></a>`).join('')}</div></div>
       ${supportCard()}
@@ -2731,14 +2731,14 @@ function productUnavailable() {
 ${hero('کالای ناموجود', 'این کالا فعلاً موجود نیست', 'موجودی این کالا تمام شده است. می‌توانید خبر موجود شدنش را بگیرید یا کالاهای مشابه را همین پایین ببینید.')}
 <section class="page"><div class="wrap">
   ${crumbs([['خانه', ''], ['فرش و گلیم', 'category/'], [p.name]])}
-  <div class="card mb" style="display:flex;gap:22px;flex-wrap:wrap;align-items:center">
-    <img src="${img(p.img)}" alt="${p.name}" style="width:170px;height:140px;object-fit:cover;border-radius:14px;filter:grayscale(.55)">
+  <div class="card mb pu-card" style="display:flex;gap:22px;flex-wrap:wrap;align-items:center">
+    <img class="pu-img" src="${img(p.img)}" alt="${p.name}" style="width:170px;height:140px;object-fit:cover;border-radius:14px;filter:grayscale(.55)">
     <div style="flex:1;min-width:240px">
       <h2 style="font-size:20px;margin-bottom:8px">${p.name}</h2>
       <p class="muted small" style="line-height:1.95">${p.desc}</p>
       <p class="mt-s">${badge('ناموجود', 'err')}</p>
     </div>
-    <form data-demo-form data-toast="ثبت شد؛ وقتی کالا موجود شد خبرتان می‌کنیم." style="min-width:260px;flex:1;max-width:360px">
+    <form class="pu-form" data-demo-form data-toast="ثبت شد؛ وقتی کالا موجود شد خبرتان می‌کنیم." style="min-width:260px;flex:1;max-width:360px">
       ${field('pu-mobile', 'شماره‌ی موبایل برای خبر موجود شدن', '<input class="input" id="pu-mobile" inputmode="tel" placeholder="۰۹۱۲ ـــ ـــ ـــ">')}
       <button class="btn btn--primary btn--block" type="submit">موجود شد خبرم کن</button>
     </form>
