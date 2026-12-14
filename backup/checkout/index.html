@@ -2,12 +2,17 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F213A">
 <title>تسویه و پرداخت | دوسر سود</title>
 <meta name="description" content="دوسر سود: بازار آنلاین کالای خانه و جهیزیه، از چند فروشنده، با امکان خرید اقساطی.">
 <link rel="icon" href="../assets/logo/2sarsoud-logo.svg">
-<link rel="stylesheet" href="../assets/css/main.css?v=3">
-</head><body>
+<link rel="stylesheet" href="../assets/css/main.css?v=4">
+<link rel="stylesheet" href="../assets/css/mobile-buyer.css?v=4">
+<link rel="stylesheet" href="../assets/css/mobile-account.css?v=4">
+<link rel="stylesheet" href="../assets/css/mobile-seller.css?v=4">
+<link rel="stylesheet" href="../assets/css/mobile-admin.css?v=4">
+</head><body class="has-mheader">
 
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
 <div class="topbar"><div class="wrap topbar__in">
@@ -132,6 +137,17 @@
       <a href="../jahizieh/">دیدن چک‌لیست جهیزیه</a>
     </div>
   </div></div>
+</header>
+<header class="mheader">
+  <a class="mheader__brand" href="../" aria-label="دوسر سود، صفحه‌ی اصلی">
+    <img src="../assets/logo/2sarsoud-logo.svg" alt="" width="54" height="21">
+  </a>
+  <button class="mheader__search" type="button" data-open-search aria-haspopup="dialog">
+    <svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>جستجو در دوسر سود</span>
+  </button>
+  <a class="mheader__bell" href="../account/notifications/" aria-label="اعلان‌ها، ۳ اعلان تازه">
+    <svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0112 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 004 0"/></svg><span class="mheader__n" aria-hidden="true">۳</span>
+  </a>
 </header>
 <aside class="mdrawer" id="mobile-menu" aria-label="منوی دسته‌بندی‌ها" aria-hidden="true">
   <div class="mdrawer__head">
@@ -285,7 +301,7 @@ p svg,.small svg{width:18px;height:18px;vertical-align:-4px;flex:none}
   .b-land{padding:36px 0 48px}.b-land h1{font-size:32px}
   .b-gift{padding:26px 22px;min-height:210px}.b-gift strong{font-size:27px}
 }
-</style><section class="page"><div class="wrap">
+</style><section class="page b-page b-checkout"><div class="wrap">
     <nav class="crumbs" aria-label="مسیر صفحه"><a href="../">خانه</a><span class="sep">‹</span><a href="../cart/">سبد خرید</a><span class="sep">‹</span><span aria-current="page">تسویه و پرداخت</span></nav>
     <div class="page__head"><h1>تسویه و پرداخت</h1><p class="page__sub">نشانی، شیوه‌ی ارسال و روش پرداخت را همین‌جا کامل کنید. اگر مهمان هستید، ورودتان هم در همین صفحه انجام می‌شود و سبدتان به حسابتان منتقل می‌شود.</p></div>
     <ol class="stepper" aria-label="گام‌های تسویه">
@@ -297,7 +313,7 @@ p svg,.small svg{width:18px;height:18px;vertical-align:-4px;flex:none}
     <form data-demo-form data-toast="سفارشتان ثبت شد و در حال رفتن به درگاه پرداخت هستید." data-goto="../payment-success/">
     <div class="cart-layout">
       <div>
-        <div class="card mb">
+        <div class="card mb b-co-sec">
           <h2 style="font-size:20px;margin-bottom:8px">۱. مشخصات و ورود</h2>
           <p class="muted mb">برای دیدن کالا و افزودن به سبد ورود لازم نیست. این‌جا با شماره‌ی موبایلتان وارد می‌شوید یا همان لحظه حسابتان ساخته می‌شود.</p>
           <div class="grid grid--2">
@@ -311,14 +327,26 @@ p svg,.small svg{width:18px;height:18px;vertical-align:-4px;flex:none}
           <p class="small muted mt-s">کد ملی فقط برای خرید قسطی یا فاکتور رسمی لازم است و در خرید نقدی معمولی خواسته نمی‌شود.</p>
         </div>
 
-        <div class="card mb">
+        <div class="card mb b-co-sec">
           <h2 style="font-size:20px;margin-bottom:16px">۲. نشانی تحویل</h2>
+          <button type="button" class="b-m b-pick-row" data-open-sheet="b-addr-sheet">
+            <span class="b-pick-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.5-6.5-10.5a6.5 6.5 0 0113 0C18.5 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.4"/></svg></span>
+            <span class="b-pick-row__tx"><strong data-addr-label>خانه</strong>
+            <small data-addr-sub>تهران، خیابان ولیعصر، کوچه‌ی نمونه، پلاک ۱۲، واحد ۳</small></span>
+            <span class="b-pick-row__go">تغییر نشانی</span>
+          </button>
           <label class="addr on"><span class="row row--between"><strong style="color:var(--navy)">خانه</strong><span class="badge badge--ok">نشانی پیش‌فرض</span></span>
             <span class="muted small" style="display:block;margin-top:6px">تهران، خیابان ولیعصر، کوچه‌ی نمونه، پلاک ۱۲، واحد ۳ · کد پستی ۱۴۱۵۸۴۳۲۱۰ · گیرنده: سارا محمدی</span></label>
           <label class="addr"><span class="row row--between"><strong style="color:var(--navy)">محل کار</strong></span>
             <span class="muted small" style="display:block;margin-top:6px">تهران، خیابان انقلاب، پلاک ۴۵، طبقه‌ی دوم · کد پستی ۱۳۱۴۶۷۵۸۹۰</span></label>
+          <button type="button" class="b-m b-pick-row" data-open-sheet="b-city-sheet">
+            <span class="b-pick-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></span>
+            <span class="b-pick-row__tx"><strong>شهر تحویل</strong><small>فعلاً در تهران و اصفهان ارسال داریم.</small></span>
+            <span class="b-pick-row__go" data-city-label>تهران</span>
+          </button>
+          <div class="b-co-newaddr">
           <div class="grid grid--2 mt">
-            <div class="field"><label for="co-city">شهر</label>
+            <div class="field b-co-city-field"><label for="co-city">شهر</label>
               <select class="input" id="co-city"><option>تهران</option><option>اصفهان</option></select>
               <p class="hint">فعلاً در تهران و اصفهان ارسال داریم.</p></div>
             <div class="field"><label for="co-postal">کد پستی ۱۰ رقمی</label><input class="input" id="co-postal" inputmode="numeric" placeholder="کد پستی را بنویسید"></div>
@@ -326,9 +354,10 @@ p svg,.small svg{width:18px;height:18px;vertical-align:-4px;flex:none}
           <div class="field"><label for="co-addr">نشانی کامل</label><textarea class="input" id="co-addr" placeholder="محله، خیابان، کوچه، پلاک و واحد"></textarea></div>
           <div class="map-ph" role="img" aria-label="نقشه‌ی انتخاب نشانی"><span class="pin" aria-hidden="true"></span>
             <span style="margin-top:120px;background:#fff;padding:6px 16px;border-radius:20px">پین را روی نشانی‌تان بگذارید</span></div>
+          </div>
         </div>
 
-        <div class="card mb">
+        <div class="card mb b-co-sec">
           <h2 style="font-size:20px;margin-bottom:8px">۳. شیوه‌ی ارسال هر مرسوله</h2>
           <p class="muted mb">سفارش شما یک شماره دارد ولی هر فروشنده مرسوله‌ی خودش را جدا می‌فرستد. زمان تحویل هر مرسوله را این‌جا می‌بینید.</p>
           
@@ -353,11 +382,17 @@ p svg,.small svg{width:18px;height:18px;vertical-align:-4px;flex:none}
             <span class="small muted" style="display:block">تحویل زودتر، در اولین بازه‌ی آزاد. هزینه‌اش پیش از ثبت سفارش روشن است.</span></span>
             <strong class="num">۲۵۰٬۰۰۰ تومان</strong></label>
           <div class="field mt"><label>روز و بازه‌ی تحویل</label>
-            <div class="row" style="gap:8px"><button type="button" class="chip on" data-demo-toast="بازه‌ی تحویل فردا ۹ تا ۱۲ انتخاب شد.">فردا ۹ تا ۱۲</button><button type="button" class="chip" data-demo-toast="بازه‌ی تحویل فردا ۱۲ تا ۱۵ انتخاب شد.">فردا ۱۲ تا ۱۵</button><button type="button" class="chip" data-demo-toast="بازه‌ی تحویل پس‌فردا ۹ تا ۱۲ انتخاب شد.">پس‌فردا ۹ تا ۱۲</button><button type="button" class="chip" data-demo-toast="بازه‌ی تحویل پس‌فردا ۱۵ تا ۱۸ انتخاب شد.">پس‌فردا ۱۵ تا ۱۸</button></div>
+            <button type="button" class="b-m b-pick-row" data-open-sheet="b-slot-sheet">
+              <span class="b-pick-row__ic"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span>
+              <span class="b-pick-row__tx"><strong data-slot-label>فردا ۹ تا ۱۲</strong>
+              <small>روز و بازه‌ی تحویل را انتخاب کنید.</small></span>
+              <span class="b-pick-row__go">تغییر بازه</span>
+            </button>
+            <div class="row b-slot-chips" style="gap:8px"><button type="button" class="chip on" data-demo-toast="بازه‌ی تحویل فردا ۹ تا ۱۲ انتخاب شد.">فردا ۹ تا ۱۲</button><button type="button" class="chip" data-demo-toast="بازه‌ی تحویل فردا ۱۲ تا ۱۵ انتخاب شد.">فردا ۱۲ تا ۱۵</button><button type="button" class="chip" data-demo-toast="بازه‌ی تحویل پس‌فردا ۹ تا ۱۲ انتخاب شد.">پس‌فردا ۹ تا ۱۲</button><button type="button" class="chip" data-demo-toast="بازه‌ی تحویل پس‌فردا ۱۵ تا ۱۸ انتخاب شد.">پس‌فردا ۱۵ تا ۱۸</button></div>
             <p class="hint">برای کالای حجیم، طبقه و آسانسور و نیاز به حمل تا داخل واحد هم همین‌جا مشخص می‌شود.</p></div>
         </div>
 
-        <div class="card">
+        <div class="card b-co-sec">
           <h2 style="font-size:20px;margin-bottom:16px">۴. روش پرداخت</h2>
           <label class="pay-opt on"><input type="radio" name="pay" checked>
             <span style="flex:1"><strong style="color:var(--navy)">پرداخت نقدی از درگاه بانکی</strong>
@@ -385,7 +420,7 @@ p svg,.small svg{width:18px;height:18px;vertical-align:-4px;flex:none}
         </div>
       </div>
 
-      <aside class="card b-sticky" aria-label="خلاصه‌ی سفارش">
+      <aside class="card b-sticky b-co-summary" aria-label="خلاصه‌ی سفارش">
         <h2 style="font-size:20px;margin-bottom:10px">خلاصه‌ی سفارش</h2>
         
         <div class="b-mini"><img src="../assets/img/cat-dishes.webp" alt="">
@@ -405,7 +440,7 @@ p svg,.small svg{width:18px;height:18px;vertical-align:-4px;flex:none}
         <div class="price-line"><span>هزینه‌ی ارسال</span><span class="free-ship">رایگان</span></div>
         <div class="price-line total"><span>مبلغ قابل پرداخت</span><span>۱۷٬۹۰۰٬۰۰۰ تومان</span></div>
         <p class="small muted">با این خرید ۱۷۹ امتیاز باشگاه می‌گیرید. امتیاز پس از پایان مهلت ۷ روزه‌ی مرجوعی قطعی می‌شود.</p>
-        <button class="btn btn--primary btn--block mt" type="submit">ثبت سفارش و پرداخت</button>
+        <button class="btn btn--primary btn--block mt b-co-submit" type="submit">ثبت سفارش و پرداخت</button>
         <a class="btn btn--line btn--block mt-s" href="../cart/">بازگشت به سبد</a>
         <hr class="divider">
         <ul class="small muted" style="display:grid;gap:8px">
@@ -415,8 +450,55 @@ p svg,.small svg{width:18px;height:18px;vertical-align:-4px;flex:none}
         </ul>
       </aside>
     </div>
+    <div class="b-m m-actionbar">
+      <div class="m-actionbar__price"><small>مبلغ قابل پرداخت</small><strong>۱۷٬۹۰۰٬۰۰۰ تومان</strong></div>
+      <button class="btn btn--primary" type="submit">ثبت سفارش</button>
+    </div>
     </form>
-  </div></section></main>
+  </div>
+  <div class="m-sheet" id="b-addr-sheet" role="dialog" aria-modal="true" aria-label="انتخاب نشانی تحویل" aria-hidden="true">
+  <div class="m-sheet__handle" data-sheet-drag aria-hidden="true"></div>
+  <div class="m-sheet__head"><h2>انتخاب نشانی تحویل</h2>
+    <button class="icon-btn" type="button" data-close-sheet aria-label="بستن"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="m-sheet__body"><div class="b-pick-opts">
+    <button type="button" class="b-pick-opt on" data-pick-addr="0" data-addr-label="خانه" data-addr-sub="تهران، خیابان ولیعصر، کوچه‌ی نمونه، پلاک ۱۲، واحد ۳">
+      <span class="b-pick-opt__tx"><strong>خانه <span class="badge badge--ok">نشانی پیش‌فرض</span></strong>
+      <small>تهران، خیابان ولیعصر، کوچه‌ی نمونه، پلاک ۱۲، واحد ۳ · کد پستی ۱۴۱۵۸۴۳۲۱۰</small></span><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+    <button type="button" class="b-pick-opt" data-pick-addr="1" data-addr-label="محل کار" data-addr-sub="تهران، خیابان انقلاب، پلاک ۴۵، طبقه‌ی دوم">
+      <span class="b-pick-opt__tx"><strong>محل کار</strong>
+      <small>تهران، خیابان انقلاب، پلاک ۴۵، طبقه‌ی دوم · کد پستی ۱۳۱۴۶۷۵۸۹۰</small></span><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+    <button type="button" class="b-pick-opt b-pick-opt--new" data-new-addr>
+      <span class="b-pick-opt__tx"><strong>افزودن نشانی تازه</strong>
+      <small>شهر، کد پستی و نشانی کامل را همین‌جا بنویسید.</small></span><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div></div>
+  
+</div>
+  <div class="m-sheet" id="b-city-sheet" role="dialog" aria-modal="true" aria-label="شهر تحویل" aria-hidden="true">
+  <div class="m-sheet__handle" data-sheet-drag aria-hidden="true"></div>
+  <div class="m-sheet__head"><h2>شهر تحویل</h2>
+    <button class="icon-btn" type="button" data-close-sheet aria-label="بستن"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="m-sheet__body"><div class="b-pick-opts">
+    <button type="button" class="b-pick-opt on" data-pick-city="تهران">
+      <span class="b-pick-opt__tx"><strong>تهران</strong><small>ارسال در تهران انجام می‌شود.</small></span><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" class="b-pick-opt" data-pick-city="اصفهان">
+      <span class="b-pick-opt__tx"><strong>اصفهان</strong><small>ارسال در اصفهان انجام می‌شود.</small></span><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+    <p class="small muted mt-s">فعلاً در تهران و اصفهان ارسال داریم و شروع کارمان با جهیزیه در همین دو شهر است.</p>
+  </div></div>
+  
+</div>
+  <div class="m-sheet" id="b-slot-sheet" role="dialog" aria-modal="true" aria-label="روز و بازه‌ی تحویل" aria-hidden="true">
+  <div class="m-sheet__handle" data-sheet-drag aria-hidden="true"></div>
+  <div class="m-sheet__head"><h2>روز و بازه‌ی تحویل</h2>
+    <button class="icon-btn" type="button" data-close-sheet aria-label="بستن"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="m-sheet__body"><div class="b-pick-opts">
+    <button type="button" class="b-pick-opt on" data-pick-slot="فردا ۹ تا ۱۲">
+      <span class="b-pick-opt__tx"><strong>فردا ۹ تا ۱۲</strong><small>تحویل در این بازه انجام می‌شود.</small></span><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" class="b-pick-opt" data-pick-slot="فردا ۱۲ تا ۱۵">
+      <span class="b-pick-opt__tx"><strong>فردا ۱۲ تا ۱۵</strong><small>تحویل در این بازه انجام می‌شود.</small></span><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" class="b-pick-opt" data-pick-slot="پس‌فردا ۹ تا ۱۲">
+      <span class="b-pick-opt__tx"><strong>پس‌فردا ۹ تا ۱۲</strong><small>تحویل در این بازه انجام می‌شود.</small></span><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button type="button" class="b-pick-opt" data-pick-slot="پس‌فردا ۱۵ تا ۱۸">
+      <span class="b-pick-opt__tx"><strong>پس‌فردا ۱۵ تا ۱۸</strong><small>تحویل در این بازه انجام می‌شود.</small></span><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  </div></div>
+  
+</div>
+  </section></main>
 
 <footer class="footer">
   <div class="wrap footer__top">
@@ -464,6 +546,43 @@ p svg,.small svg{width:18px;height:18px;vertical-align:-4px;flex:none}
   </div>
 </footer>
 
+
+<div class="msearch" id="msearch" role="dialog" aria-modal="true" aria-label="جست‌وجو" aria-hidden="true">
+  <div class="msearch__bar">
+    <button class="msearch__back" type="button" data-close-search aria-label="بازگشت"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <label class="msearch__field">
+      <svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="msearch-input" type="search" placeholder="جستجو در دوسر سود" aria-label="جست‌وجو" autocomplete="off" enterkeyhint="search">
+      <button class="msearch__clear" type="button" data-msearch-clear aria-label="پاک کردن" hidden><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </label>
+  </div>
+  <div class="msearch__body">
+    <div data-msearch-home>
+      <div data-msearch-recent-wrap hidden>
+        <div class="msearch__head"><h2>جست‌وجوهای اخیر شما</h2>
+          <button type="button" data-msearch-clear-recent>پاک کردن همه</button></div>
+        <div class="msearch__chips" data-msearch-recent></div>
+      </div>
+      <div class="msearch__head"><h2>پرتکرارها</h2></div>
+      <div class="msearch__chips">
+        <button class="m-chip" type="button" data-search-term="جهیزیه"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>جهیزیه</button><button class="m-chip" type="button" data-search-term="یخچال"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>یخچال</button><button class="m-chip" type="button" data-search-term="مبل راحتی"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>مبل راحتی</button><button class="m-chip" type="button" data-search-term="فرش"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>فرش</button><button class="m-chip" type="button" data-search-term="ماشین لباسشویی"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>ماشین لباسشویی</button><button class="m-chip" type="button" data-search-term="خرید اقساطی"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>خرید اقساطی</button>
+      </div>
+      <p class="msearch__hint">نام کالا یا برند را بنویسید؛ پیشنهادها همان لحظه زیر دستتان می‌آیند.</p>
+    </div>
+    <div data-msearch-results hidden>
+      <div class="msearch__head"><h2>پیشنهادها</h2></div>
+      <div data-msearch-list></div>
+    </div>
+    <div class="msearch__empty" data-msearch-empty hidden>
+      <div class="empty__art" aria-hidden="true"><span class="hx"></span><span class="rg"></span></div>
+      <h2>نتیجه‌ای پیدا نشد</h2>
+      <p data-msearch-empty-text>برای این جست‌وجو کالایی پیدا نشد. واژه‌ی دیگری را امتحان کنید.</p>
+      <div class="msearch__chips" style="justify-content:center">
+        <button class="m-chip" type="button" data-search-term="جهیزیه">جهیزیه</button><button class="m-chip" type="button" data-search-term="یخچال">یخچال</button><button class="m-chip" type="button" data-search-term="مبل راحتی">مبل راحتی</button><button class="m-chip" type="button" data-search-term="فرش">فرش</button>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="scrim" data-scrim></div>
 <aside class="drawer" id="cart-drawer" aria-label="سبد خرید" aria-hidden="true">
   <div class="drawer__head"><strong>سبد خرید شما</strong>
@@ -556,6 +675,84 @@ p svg,.small svg{width:18px;height:18px;vertical-align:-4px;flex:none}
 </div>
 <div class="toasts" data-toasts aria-live="polite"></div>
 <script src="../assets/js/data.js"></script>
-<script src="../assets/js/main.js"></script>
+<script src="../assets/js/main.js"></script><script>
+(function () {
+  if (window.innerWidth > 760) return;
+  /* بخش‌ها جمع‌شونده شوند: تیتر هر کارت دکمه‌ی باز و بسته شدن است */
+  document.querySelectorAll('.b-co-sec').forEach(function (card) {
+    var head = card.querySelector('h2');
+    if (!head) return;
+    var body = document.createElement('div');
+    body.className = 'b-co-body';
+    while (head.nextSibling) body.appendChild(head.nextSibling);
+    card.appendChild(body);
+    head.classList.add('b-co-head');
+    head.setAttribute('role', 'button');
+    head.setAttribute('tabindex', '0');
+    head.setAttribute('aria-expanded', 'true');
+    var toggle = function () {
+      var closed = card.classList.toggle('b-co-closed');
+      head.setAttribute('aria-expanded', String(!closed));
+    };
+    head.addEventListener('click', toggle);
+    head.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
+  function pickRow(rowSel, valSel, text) {
+    var v = document.querySelector(valSel);
+    if (v && text) v.textContent = text;
+  }
+  /* نشانی: گزینه‌های شیت، کارت نشانی متناظر را فعال می‌کنند */
+  document.querySelectorAll('[data-pick-addr]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var idx = Number(b.dataset.pickAddr);
+      document.querySelectorAll('.b-checkout .addr').forEach(function (a, i) {
+        a.classList.toggle('on', i === idx);
+      });
+      pickRow(null, '[data-addr-label]', b.dataset.addrLabel);
+      var sub = document.querySelector('[data-addr-sub]');
+      if (sub) sub.textContent = b.dataset.addrSub || '';
+      document.querySelectorAll('[data-pick-addr]').forEach(function (x) {
+        x.classList.toggle('on', x === b);
+      });
+      if (window.closeSheet) window.closeSheet();
+    });
+  });
+  var newAddrBtn = document.querySelector('[data-new-addr]');
+  if (newAddrBtn) newAddrBtn.addEventListener('click', function () {
+    var box = document.querySelector('.b-co-newaddr');
+    if (box) box.classList.add('open');
+    if (window.closeSheet) window.closeSheet();
+    var city = document.getElementById('co-addr');
+    if (city) setTimeout(function () { city.focus(); }, 350);
+  });
+  /* شهر */
+  document.querySelectorAll('[data-pick-city]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var sel = document.getElementById('co-city');
+      if (sel) sel.value = b.dataset.pickCity;
+      pickRow(null, '[data-city-label]', b.dataset.pickCity);
+      document.querySelectorAll('[data-pick-city]').forEach(function (x) {
+        x.classList.toggle('on', x === b);
+      });
+      if (window.closeSheet) window.closeSheet();
+    });
+  });
+  /* بازه‌ی تحویل: چیپ متناظر در فرم هم انتخاب می‌شود */
+  document.querySelectorAll('[data-pick-slot]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      pickRow(null, '[data-slot-label]', b.dataset.pickSlot);
+      document.querySelectorAll('[data-pick-slot]').forEach(function (x) {
+        x.classList.toggle('on', x === b);
+      });
+      document.querySelectorAll('.b-slot-chips .chip').forEach(function (c) {
+        c.classList.toggle('on', c.textContent.trim() === b.dataset.pickSlot);
+      });
+      if (window.closeSheet) window.closeSheet();
+    });
+  });
+})();
+</script>
 </body>
 </html>
