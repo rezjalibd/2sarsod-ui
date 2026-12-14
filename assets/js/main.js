@@ -5,22 +5,52 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const fa = n => Number(n).toLocaleString('fa-IR');
 
-  /* toast */
-  window.toast = function (msg, kind) {
+  const rootPrefix = (document.querySelector('link[rel=icon]')?.getAttribute('href') || '')
+    .replace('assets/logo/2sarsoud-logo.svg', '');
+
+  /* toast؛ action اختیاری است: { label, href } یا { label, onClick } */
+  window.toast = function (msg, kind, action) {
     const box = $('[data-toasts]'); if (!box) return;
     const t = document.createElement('div');
     t.className = 'toast' + (kind ? ' toast--' + kind : '');
-    t.textContent = msg; box.appendChild(t);
-    setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 3400);
+    const span = document.createElement('span');
+    span.textContent = msg; t.appendChild(span);
+    if (action && action.label) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'toast__act'; b.textContent = action.label;
+      b.addEventListener('click', () => {
+        if (action.href) location.href = action.href;
+        else if (action.onClick) action.onClick();
+        t.remove();
+      });
+      t.appendChild(b);
+    }
+    box.appendChild(t);
+    setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, action ? 5200 : 3400);
+  };
+
+  /* شمارنده‌ی سبد در همه‌جا هماهنگ است: هدر دسکتاپ و ناوبری پایین موبایل */
+  window.setCartCount = function (n) {
+    $$('[data-cart-count]').forEach(el => {
+      el.textContent = fa(n);
+      el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+    });
+  };
+  window.cartCount = function () {
+    const el = $('[data-cart-count]');
+    return el ? parseInt(el.textContent.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)), 10) || 0 : 0;
   };
 
   /* scrim + drawer + modal */
   const scrim = $('[data-scrim]');
   function closeAll() {
-    $$('.drawer.on,.modal.on,.mdrawer.on').forEach(el => { el.classList.remove('on'); el.setAttribute('aria-hidden', 'true'); });
+    $$('.drawer.on,.modal.on,.mdrawer.on,.m-sheet.on').forEach(el => {
+      el.classList.remove('on'); el.setAttribute('aria-hidden', 'true'); el.style.transform = '';
+    });
     const f = $('#filters'); if (f) f.classList.remove('on');
     const ps = $('#panel-side'); if (ps) ps.classList.remove('on');
     if (scrim) scrim.classList.remove('on');
+    document.body.classList.remove('sheet-open');
     document.body.style.overflow = '';
   }
   function openEl(el) {
@@ -30,7 +60,51 @@
     document.body.style.overflow = 'hidden';
   }
   if (scrim) scrim.addEventListener('click', closeAll);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (document.body.classList.contains('m-search-open')) window.closeSearch();
+    else closeAll();
+  });
+
+  /* باتم‌شیت عمومی: window.openSheet('شناسه') یا دکمه با data-open-sheet */
+  window.openSheet = function (idOrEl) {
+    const el = typeof idOrEl === 'string' ? document.getElementById(idOrEl) : idOrEl;
+    if (!el) return;
+    closeAll();
+    el.classList.add('on'); el.setAttribute('aria-hidden', 'false');
+    if (scrim) scrim.classList.add('on');
+    document.body.classList.add('sheet-open');
+    document.body.style.overflow = 'hidden';
+  };
+  window.closeSheet = closeAll;
+  document.addEventListener('click', e => {
+    const open = e.target.closest('[data-open-sheet]');
+    if (open) { window.openSheet(open.dataset.openSheet); return; }
+    if (e.target.closest('[data-close-sheet]')) closeAll();
+  });
+  /* بستن باتم‌شیت با کشیدن دستگیره به پایین */
+  $$('.m-sheet').forEach(sheetEl => {
+    const handle = $('[data-sheet-drag]', sheetEl);
+    if (!handle) return;
+    let startY = 0, dy = 0, dragging = false;
+    handle.addEventListener('pointerdown', e => {
+      dragging = true; startY = e.clientY; dy = 0;
+      handle.setPointerCapture(e.pointerId);
+      sheetEl.style.transition = 'none';
+    });
+    handle.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      dy = Math.max(0, e.clientY - startY);
+      sheetEl.style.transform = `translateY(${dy}px)`;
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false; sheetEl.style.transition = '';
+      if (dy > 90) closeAll(); else sheetEl.style.transform = '';
+    };
+    handle.addEventListener('pointerup', end);
+    handle.addEventListener('pointercancel', end);
+  });
   $$('[data-close]').forEach(b => b.addEventListener('click', closeAll));
   $$('[data-open-menu]').forEach(b => b.addEventListener('click', () => {
     const d = $('#mobile-menu'); if (d) { openEl(d); b.setAttribute('aria-expanded', 'true'); }
@@ -65,7 +139,6 @@
   /* search suggestions */
   const q = $('#q'), suggest = $('#suggest');
   if (q && suggest && window.DATA) {
-    const rootPrefix = document.querySelector('link[rel=icon]').getAttribute('href').replace('assets/logo/2sarsoud-logo.svg', '');
     q.addEventListener('input', () => {
       const v = q.value.trim();
       if (v.length < 2) { suggest.classList.remove('on'); return; }
@@ -80,6 +153,145 @@
     });
     document.addEventListener('click', e => { if (!e.target.closest('.search')) suggest.classList.remove('on'); });
   }
+
+  /* مقصد جاری ناوبری پایین بر اساس مسیر صفحه */
+  (function markNav() {
+    const here = decodeURIComponent(location.pathname).replace(/index\.html$/, '');
+    const pathOf = href => decodeURIComponent(new URL(href, location.href).pathname).replace(/index\.html$/, '');
+    const mnav = $('[data-mnav]');
+    if (mnav) {
+      const items = {};
+      $$('[data-mnav-item]', mnav).forEach(el => { items[el.dataset.mnavItem] = el; });
+      const home = items.home ? pathOf(items.home.getAttribute('href')) : '/';
+      let active = '';
+      if (here === home) active = 'home';
+      else if (items.account && here.startsWith(pathOf(items.account.getAttribute('href')))) active = 'account';
+      else if (items.cart && (here.startsWith(pathOf(items.cart.getAttribute('href'))) || here.startsWith(home + 'checkout/'))) active = 'cart';
+      else if (here.startsWith(home + 'search/')) active = 'search';
+      else if (items.category && here.startsWith(pathOf(items.category.getAttribute('href')))) active = 'category';
+      if (active && items[active]) {
+        items[active].classList.add('on');
+        items[active].setAttribute('aria-current', 'page');
+      }
+    }
+    const pnav = $('[data-pnav]');
+    if (pnav) {
+      let best = null, bestLen = -1;
+      $$('[data-pnav-item]', pnav).forEach(a => {
+        const p = pathOf(a.getAttribute('href'));
+        if (here.startsWith(p) && p.length > bestLen) { best = a; bestLen = p.length; }
+      });
+      /* داشبورد پنل پیشوند همه‌ی صفحه‌های پنل است؛ فقط وقتی خودش هستیم فعال شود */
+      if (best && bestLen > 0) {
+        const dash = $('[data-pnav-item]', pnav);
+        if (best === dash && here !== pathOf(dash.getAttribute('href'))) best = null;
+      }
+      if (best) { best.classList.add('on'); best.setAttribute('aria-current', 'page'); }
+      else {
+        const more = $('[data-pnav-more]', pnav);
+        if (more) more.classList.add('on');
+      }
+    }
+  })();
+
+  /* جست‌وجوی تمام‌صفحه‌ی موبایل */
+  (function mobileSearch() {
+    const box = $('#msearch'), input = $('#msearch-input');
+    if (!box || !input) return;
+    const home = $('[data-msearch-home]', box), results = $('[data-msearch-results]', box);
+    const list = $('[data-msearch-list]', box), empty = $('[data-msearch-empty]', box);
+    const recentWrap = $('[data-msearch-recent-wrap]', box), recentBox = $('[data-msearch-recent]', box);
+    const clearBtn = $('[data-msearch-clear]', box);
+    const KEY = 'ds-recent-searches';
+    const getRecent = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+    const saveRecent = term => {
+      const items = [term, ...getRecent().filter(t => t !== term)].slice(0, 6);
+      try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) { /* حافظه در دسترس نیست */ }
+    };
+    const goSearch = term => {
+      const t = (term || '').trim();
+      if (!t) return;
+      saveRecent(t);
+      location.href = rootPrefix + 'search/?q=' + encodeURIComponent(t);
+    };
+    function renderRecent() {
+      const items = getRecent();
+      recentWrap.hidden = !items.length;
+      recentBox.innerHTML = items.map(t =>
+        `<button class="m-chip" type="button" data-search-term="${t.replace(/"/g, '&quot;')}">${t}</button>`).join('');
+    }
+    function render() {
+      const v = input.value.trim();
+      clearBtn.hidden = !v;
+      if (!v) {
+        home.hidden = false; results.hidden = true; empty.hidden = true;
+        renderRecent();
+        return;
+      }
+      const cats = {};
+      (window.DATA?.cats || []).forEach(c => { cats[c.slug] = c.name; });
+      const hits = (window.DATA?.products || [])
+        .filter(p => p.name.includes(v) || p.brand.includes(v) || (cats[p.cat] || '').includes(v))
+        .slice(0, 8);
+      home.hidden = true;
+      if (!hits.length) {
+        results.hidden = true; empty.hidden = false;
+        $('[data-msearch-empty-text]', box).textContent =
+          `برای «${v}» کالایی پیدا نشد. واژه‌ی دیگری را امتحان کنید.`;
+        return;
+      }
+      empty.hidden = true; results.hidden = false;
+      list.innerHTML = hits.map(p => `
+        <button class="msearch__item" type="button" data-search-term="${p.name.replace(/"/g, '&quot;')}">
+          <img src="${rootPrefix}assets/img/${p.img}" alt="" loading="lazy">
+          <span class="msearch__item-tx"><strong>${p.name}</strong><small>${p.brand}${p.off ? ' · ٪' + fa(p.off) + ' تخفیف' : ''}</small></span>
+          <span class="msearch__item-price">${fa(p.price)} <small>تومان</small></span>
+        </button>`).join('') +
+        `<button class="msearch__all" type="button" data-search-term="${v.replace(/"/g, '&quot;')}">دیدن همه‌ی نتیجه‌های «${v}»</button>`;
+    }
+    window.openSearch = function () {
+      closeAll();
+      box.classList.add('on'); box.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('m-search-open');
+      document.body.style.overflow = 'hidden';
+      render();
+      setTimeout(() => input.focus(), 60);
+    };
+    window.closeSearch = function () {
+      box.classList.remove('on'); box.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('m-search-open');
+      document.body.style.overflow = '';
+    };
+    document.addEventListener('click', e => {
+      if (e.target.closest('[data-open-search]')) { window.openSearch(); return; }
+      if (e.target.closest('[data-close-search]')) { window.closeSearch(); return; }
+      const term = e.target.closest('[data-search-term]');
+      if (term && box.contains(term)) goSearch(term.dataset.searchTerm);
+    });
+    input.addEventListener('input', render);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); goSearch(input.value); }
+    });
+    clearBtn.addEventListener('click', () => { input.value = ''; render(); input.focus(); });
+    const clearRecent = $('[data-msearch-clear-recent]', box);
+    if (clearRecent) clearRecent.addEventListener('click', () => {
+      try { localStorage.removeItem(KEY); } catch (e) { /* حافظه در دسترس نیست */ }
+      renderRecent();
+    });
+  })();
+
+  /* حفظ موقعیت اسکرول هنگام بازگشت از صفحه‌ی کالا به فهرست */
+  (function scrollRestore() {
+    const key = 'ds-scroll:' + location.pathname;
+    const navType = performance.getEntriesByType?.('navigation')[0]?.type;
+    const saved = sessionStorage.getItem(key);
+    if (saved && navType === 'back_forward') {
+      requestAnimationFrame(() => scrollTo(0, Number(saved) || 0));
+    }
+    document.addEventListener('click', e => {
+      if (e.target.closest('.pc a')) sessionStorage.setItem(key, String(scrollY));
+    });
+  })();
 
   /* quantity steppers */
   $$('.qty').forEach(box => {
@@ -115,6 +327,13 @@
   const grid = $('[data-archive-grid]');
   if (grid) {
     const cards = $$('.pc', grid);
+    /* صفحه‌ی نتایج جست‌وجو کارت‌ها را با نتیجه‌های تازه عوض می‌کند؛
+       فیلتر و مرتب‌سازی فقط روی کارت‌هایی کار کنند که الان در گرید هستند،
+       وگرنه کارت‌های قدیمیِ جدا‌شده دوباره به فهرست برمی‌گردند. */
+    const liveCards = () => {
+      const cur = $$('.pc', grid);
+      return cur.some(c => cards.includes(c)) ? cards.filter(c => grid.contains(c)) : cur;
+    };
     const countEl = $('[data-result-count]');
     function apply() {
       const cats = $$('[data-filter-cat]:checked').map(i => i.dataset.filterCat);
@@ -123,7 +342,7 @@
       const max = Number(($('[data-price-max]') || {}).value?.replace(/[^\d]/g, '')) || Infinity;
       const rate = Number(($('input[name=fr]:checked') || {}).value) || 0;
       let shown = 0;
-      cards.forEach(c => {
+      liveCards().forEach(c => {
         const p = window.DATA?.products.find(x => x.name === c.dataset.name) || {};
         let ok = true;
         if (cats.length && !cats.includes(c.dataset.cat)) ok = false;
@@ -144,7 +363,7 @@
       e.preventDefault();
       $$('[data-sort]').forEach(x => x.classList.toggle('on', x === a));
       const key = a.dataset.sort;
-      [...cards].sort((x, y) =>
+      [...liveCards()].sort((x, y) =>
         key === 'cheap' ? x.dataset.price - y.dataset.price :
         key === 'exp' ? y.dataset.price - x.dataset.price :
         key === 'rate' ? y.dataset.rating - x.dataset.rating : 0
@@ -292,11 +511,21 @@
 document.addEventListener('click', e => {
   const add = e.target.closest('[data-add-cart]');
   if (add) {
-    const n = document.querySelector('[data-cart-count]');
-    if (n) n.textContent = (parseInt(n.textContent.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)), 10) + 1).toLocaleString('fa-IR');
-    toast('کالا به سبد خریدتان اضافه شد.', 'ok');
-    const d = document.getElementById('cart-drawer');
-    if (d) { d.classList.add('on'); const s = document.querySelector('[data-scrim]'); if (s) s.classList.add('on'); }
+    if (window.setCartCount) window.setCartCount((window.cartCount ? window.cartCount() : 0) + 1);
+    const rootPrefix = (document.querySelector('link[rel=icon]')?.getAttribute('href') || '')
+      .replace('assets/logo/2sarsoud-logo.svg', '');
+    if (window.innerWidth <= 760) {
+      /* در موبایل دراور باز نمی‌شود؛ پیام گذرا راه سبد را نشان می‌دهد */
+      toast('کالا به سبد خریدتان اضافه شد.', 'ok', { label: 'برو به سبد خرید', href: rootPrefix + 'cart/' });
+    } else {
+      toast('کالا به سبد خریدتان اضافه شد.', 'ok');
+      const d = document.getElementById('cart-drawer');
+      if (d) {
+        d.classList.add('on');
+        const s = document.querySelector('[data-scrim]'); if (s) s.classList.add('on');
+        document.body.style.overflow = 'hidden';
+      }
+    }
   }
   const dt = e.target.closest('[data-demo-toast]');
   if (dt) toast(dt.dataset.demoToast || 'این بخش در نسخه‌ی بررسی طراحی نمونه است.', 'ok');

@@ -1,0 +1,214 @@
+/* استایل موبایل گروه مدیریت؛ قرارداد: tools/MOBILE-CONTRACT.md
+   همه‌ی قاعده‌ها با .adm (پوشش صفحه‌های پنل مدیریت) یا .adm-login محدود شده‌اند
+   تا به گروه‌های دیگر نشت نکنند. دسکتاپ: هیچ قاعده‌ای بیرون از مدیای موبایل نیست،
+   جز پنهان‌کردن نوار اقدام تازه که در main.css هم در دسکتاپ پنهان است. */
+@media (min-width:761px){
+  .adm-bar{display:none}
+}
+@media (max-width:760px){
+  .adm{min-width:0}
+  .adm img{max-width:100%}
+  .adm .mb{margin-bottom:14px}
+  /* فاصله‌ی پایین فقط یک بار: بدنه‌ی پنل خودش برای ناوبری پایین جا دارد */
+  body.has-pnav:has(.adm){padding-bottom:0}
+  body.has-pnav:has(.adm-bar) .panel__body{padding-bottom:calc(var(--mnav-h) + 90px + var(--safe-b))}
+  .adm-intro{flex-direction:column;gap:10px;margin-bottom:14px}
+  .adm-intro__desc{font-size:13.5px;line-height:1.9!important}
+  .adm-intro__acts{gap:8px;flex-wrap:wrap}
+  .adm-intro__acts .btn{min-height:48px}
+  .adm-intro--detail .adm-intro__acts .btn{display:none}
+  .adm-intro__acts .small{font-size:12px}
+  .adm .alert{padding:14px 16px;font-size:13.5px;border-radius:14px}
+  .adm .alert .link{display:inline-flex;align-items:center;min-height:44px;
+    border-bottom:0;text-decoration:underline;text-underline-offset:4px}
+  .adm .badge{padding:4px 11px;line-height:1.7}
+  .adm-card{padding:16px;border-radius:16px;margin-bottom:14px}
+  .adm-card__head{margin-bottom:12px!important;gap:10px}
+  .adm-card__head h2{font-size:16.5px!important;line-height:1.6}
+  .adm-card__head p{font-size:12.5px;line-height:1.85}
+  .adm-card__head .btn{min-height:44px;flex:none}
+  .adm .grid{gap:10px}
+  .adm .grid--2{grid-template-columns:1fr}
+  .adm .grid--3{grid-template-columns:1fr 1fr}
+  .adm .grid--4{grid-template-columns:1fr 1fr}
+  .adm .grid--2>.adm-card,.adm .grid--2>div{min-width:0}
+  .adm .stat{padding:14px;border-radius:14px;min-width:0}
+  .adm .stat span{font-size:12px;line-height:1.8;display:block}
+  .adm .stat strong{font-size:17.5px;line-height:1.6;display:block;margin-top:3px;overflow-wrap:anywhere}
+  .adm .stat small{font-size:11.5px;line-height:1.8;display:block;margin-top:2px}
+  /* داشبورد: صف‌های اقدام ردیف با شمارنده */
+  .adm-queues{grid-template-columns:1fr!important;gap:0!important;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .adm-queue{display:grid!important;grid-template-columns:44px 1fr auto;column-gap:12px;align-items:center;padding:13px 14px!important;border:0;border-radius:0;min-height:68px}
+  .adm-queue+.adm-queue{border-top:1px solid var(--line)}
+  .adm-queue>.row{display:contents}
+  .adm-queue>.row>span:first-child{grid-row:1/3;width:44px;height:44px;border-radius:13px;background:var(--tint);display:grid;place-items:center;color:var(--navy)!important}
+  .adm-queue>.row>span:first-child .ic{width:22px;height:22px}
+  .adm-queue strong{grid-column:2;margin:0!important;font-size:14.5px!important;line-height:1.7}
+  .adm-queue>span.small{grid-column:2;font-size:12px}
+  .adm-queue .badge{grid-column:3;grid-row:1/3;background:var(--orange);color:#fff;border-color:transparent;font-size:12px;padding:5px 11px;white-space:nowrap}
+  .adm-chart{height:150px;gap:7px;padding-top:10px}
+  .adm-chart .bar-v{max-width:34px}
+  .adm-chart span{font-size:11px;white-space:nowrap}
+  .adm-donutbox{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+  .adm-donutbox .donut{width:124px;height:124px;margin:0}
+  .adm-donutbox .donut i{width:82px;height:82px;font-size:14px}
+  .adm-donutbox .legend{margin-top:0;font-size:12.5px;gap:10px}
+  .adm-prog{margin-bottom:14px!important}
+  .adm-prog .progress{height:9px}
+  /* نوار ابزار */
+  .adm-toolbar{gap:9px;margin-bottom:14px}
+  .adm-search{flex:1 1 100%!important;max-width:none!important;min-width:0!important;min-height:50px;border-radius:14px;padding:0 14px}
+  .adm-search input{font-size:16px;min-height:48px}
+  .adm-seg{display:flex;flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:none;border:0;padding:2px 0;gap:8px}
+  .adm-seg::-webkit-scrollbar{display:none}
+  .adm-seg a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:24px;background:#fff;white-space:nowrap;font-size:13.5px;color:var(--text)}
+  .adm-seg a.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:none}
+  .adm-toolbar .spacer{display:none}
+  .adm-toolbar>.btn{flex:1;min-height:48px}
+  /* فهرست‌ها: جدول به کارت */
+  .adm-tblwrap--cards{overflow:visible;border:0;background:none;border-radius:0}
+  .adm-tbl--cards{display:block;min-width:0;width:100%;font-size:13.5px}
+  .adm-tbl--cards thead{display:none}
+  .adm-tbl--cards tbody{display:block}
+  .adm-tbl--cards tr{display:block;position:relative;background:var(--canvas);border:1px solid var(--line);border-radius:16px;padding:4px 14px 12px;margin-bottom:10px}
+  .adm-tbl--cards tr:last-child{margin-bottom:2px}
+  .adm-tbl--cards td{display:block;position:relative;padding:9px 38% 9px 0;border-bottom:1px dashed var(--line);min-width:0;text-align:left;overflow-wrap:anywhere;min-height:24px}
+  .adm-tbl--cards td::before{content:attr(data-label);position:absolute;right:0;top:9px;width:34%;text-align:right;color:var(--muted);font-size:12.5px;line-height:1.8}
+  .adm-tbl--cards td.adm-cell-main{display:block;text-align:right;padding:12px 0 10px}
+  .adm-tbl--cards td.adm-cell-main::before{content:none}
+  .adm-tbl--cards td.adm-cell-act{display:block;border-bottom:0;padding:12px 0 2px;text-align:right}
+  .adm-tbl--cards td.adm-cell-act::before{content:none}
+  .adm-tbl--cards td.adm-cell-check{position:absolute;top:8px;left:10px;border:0;padding:0;z-index:1}
+  .adm-tbl--cards td.adm-cell-check::before{content:none}
+  .adm-tbl--cards tr:has(.adm-cell-check) td.adm-cell-main{padding-left:52px}
+  .adm-tbl--cards .adm-check{min-height:44px;min-width:44px;justify-content:center;padding:0}
+  .adm-tbl--cards .badge{white-space:nowrap}
+  .adm-tbl--cards .num{font-size:14.5px}
+  .adm-tbl--cards .thumb{width:62px;height:62px;border-radius:12px;flex:none}
+  .adm-tbl--cards td img{width:76px!important;height:56px!important;border-radius:11px;flex:none}
+  .adm-tbl--cards .lat{overflow-wrap:anywhere}
+  .adm-who{gap:11px;min-width:0;justify-content:flex-start;text-align:right}
+  .adm-who .avatar{flex:none}
+  .adm-who strong{overflow-wrap:anywhere}
+  .adm-acts{display:flex;gap:8px}
+  .adm-cell-act .adm-acts{width:100%}
+  .adm-cell-act .btn{flex:1}
+  .adm-cell-act>.btn{width:100%}
+  .adm-abtn{min-height:48px!important;padding:0 14px!important;font-size:13.5px}
+  .adm .btn{min-height:48px}
+  /* دکمه‌ی خطی قالب ارتفاع درون‌خطی ۳۸ دارد؛ در موبایل مقصد لمس کامل است
+     تا کنار دکمه‌ی اقدام ۴۸ پیکسلی هم‌ارتفاع بماند */
+  .adm .btn--line{min-height:48px!important}
+  /* شناسه‌ی سفارش در کارت فهرست مقصد لمس کامل می‌گیرد */
+  .adm-tbl--cards td.adm-cell-main a.link.lat{
+    display:inline-flex;align-items:center;min-height:44px;margin-block:-8px;padding-inline:2px;
+    border-bottom:0;text-decoration:underline;text-underline-offset:4px}
+  .adm .row>.btn{flex:1 1 auto}
+  /* جدول پهن: اسکرول افقی، ستون اول چسبان */
+  .adm-tblwrap--wide{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px}
+  .adm-tbl--wide{min-width:620px;font-size:13px}
+  .adm-tbl--wide th,.adm-tbl--wide td{padding:12px 14px}
+  .adm-tbl--wide th:first-child,.adm-tbl--wide td:first-child{position:sticky;right:0;background:#fff;z-index:1}
+  .adm-tbl--wide th:first-child{background:var(--canvas)}
+  .adm-tbl--wide .input{min-height:48px!important;max-width:150px!important;font-size:16px}
+  .adm .pager{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:14px}
+  .adm .pager a,.adm .pager span{min-width:44px;height:44px;display:grid;place-items:center}
+  /* جزئیات */
+  body.has-pnav:has(.adm-bar) .panel__top{display:none}
+  .adm .m-subhead{margin:-16px -14px 14px;top:0}
+  body.has-pnav .adm-bar{bottom:calc(var(--mnav-h) + var(--safe-b));padding-bottom:10px;gap:10px}
+  .adm-bar .btn{flex:1;min-height:52px;font-size:14.5px;padding:0 12px}
+  .adm-bar .btn--line{background:#fff}
+  .adm-kv{grid-template-columns:1fr;gap:1px 0;font-size:14px}
+  .adm-kv dt{font-size:12.5px;margin-top:9px}
+  .adm-kv dd{margin:0 0 3px;overflow-wrap:anywhere}
+  .adm .timeline li{padding-bottom:18px}
+  .adm .price-line{padding:10px 0;font-size:14px;gap:14px}
+  .adm .price-line span:last-child{white-space:nowrap}
+  .adm-log{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;
+    font-size:13.5px;line-height:1.9;align-items:center}
+  .adm-log time{white-space:nowrap;line-height:1.8}
+  .adm-log>div{grid-column:1/-1;grid-row:2}
+  .adm-log .badge{white-space:nowrap;justify-self:end}
+  .adm-tree li{padding:11px 0}
+  .adm-tree .row{gap:8px}
+  .adm-tree .lvl2{padding-right:16px}
+  .adm-tree .lvl3{padding-right:32px}
+  .adm-tree .btn{min-height:44px!important}
+  .adm-reportgrid{grid-template-columns:1fr!important;gap:0!important;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .adm-report{display:grid!important;grid-template-columns:44px 1fr;column-gap:12px;align-items:center;padding:14px!important;border:0;border-radius:0;min-height:72px}
+  .adm-report+.adm-report{border-top:1px solid var(--line)}
+  .adm-report>span:first-child{grid-row:1/3;width:44px;height:44px;border-radius:13px;background:var(--tint);display:grid;place-items:center;color:var(--navy)!important}
+  .adm-report>span:first-child .ic{width:22px;height:22px}
+  .adm-report strong{grid-column:2;margin:0!important;font-size:14.5px}
+  .adm-report>span.small{grid-column:2;font-size:12px;line-height:1.85!important}
+  .adm-shortcuts{grid-template-columns:1fr 1fr!important}
+  .adm-shortcuts .card{padding:14px!important;border-radius:16px;min-height:76px}
+  /* فرم‌ها */
+  .adm-formgrid{grid-template-columns:1fr!important;gap:0}
+  .adm-field{margin-bottom:14px}
+  .adm-field>label{font-size:13.5px;margin-bottom:7px}
+  .adm .input{min-height:52px;font-size:16px;border-radius:13px;padding:11px 14px;width:100%}
+  .adm textarea.input{min-height:104px;line-height:1.9}
+  .adm select.input{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A5666' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;background-size:18px;padding-left:42px}
+  .adm form .btn[type=submit]{width:100%;min-height:52px;font-size:15px}
+  .adm-sw{gap:14px;padding:13px 0!important;min-height:60px}
+  .adm-sw .switch{width:54px;height:44px;display:block}
+  .adm-sw .switch .tr{top:8px;bottom:8px}
+  .adm-check{min-height:48px;align-items:center;padding:8px 0}
+  .adm-check .box{width:24px;height:24px;margin-top:0}
+  .adm .upload{padding:26px 16px;border-radius:16px}
+  .adm .divider{margin:16px 0}
+  .adm-tabs{display:flex;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:5px;border-radius:14px;margin-bottom:14px}
+  .adm-tabs::-webkit-scrollbar{display:none}
+  .adm-tabs .tab{flex:none;min-height:46px;padding:8px 16px;white-space:nowrap;font-size:13.5px}
+  .adm-acc .acc__btn{min-height:54px;font-size:14px}
+  .adm-acc .acc__body{font-size:13.5px;line-height:1.95}
+  .adm-modal .modal__box{padding:22px 18px calc(18px + var(--safe-b))}
+  .adm-modal h2{font-size:17.5px!important;padding-left:48px;line-height:1.6}
+  .adm-modal__foot{display:flex;gap:10px;flex-wrap:nowrap}
+  /* دکمه‌ی ارسال فرم تمام‌عرض است، ولی در پای مودال کنار انصراف می‌نشیند */
+  .adm form .adm-modal__foot .btn{flex:1;min-height:52px;width:auto}
+  .adm-modal__foot .adm-modal__submit{flex:1.4}
+  .adm-modal .row.mb img{width:76px!important;height:68px!important}
+  /* چت */
+  .adm-chat{grid-template-columns:1fr;border-radius:16px;min-height:0}
+  .adm-chat__pane{min-width:0}
+  .adm-chat__list{display:flex!important;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-left:0;border-bottom:1px solid var(--line);padding:10px;gap:10px}
+  .adm-chat__list::-webkit-scrollbar{display:none}
+  .adm-chat__list a{flex:0 0 min(248px,78vw);min-width:0;scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:72px}
+  .adm-chat__list a.on{border-color:var(--navy);background:var(--tint)}
+  .adm-chat__list p{max-width:none;overflow:hidden;text-overflow:ellipsis}
+  .adm-chat__list a>div{min-width:0}
+  .adm-chat__head{padding:14px!important;gap:10px;flex-wrap:wrap}
+  .adm-chat__head>.row:first-child{flex-wrap:nowrap;width:100%;min-width:0}
+  .adm-chat__head>.row:last-child{width:100%}
+  .adm-chat__head .btn{flex:1;min-height:46px!important}
+  .adm-chat .chat-pane__body{padding:16px 14px;gap:10px}
+  .adm-chat .bubble{max-width:90%;font-size:13.5px}
+  .adm-chat__foot{padding:12px 14px!important;gap:9px}
+  .adm-chat__foot .input{flex:1;min-width:0}
+  /* دکمه‌ی ارسال فرم تمام‌عرض است، ولی در پای چت کنار ورودی می‌نشیند */
+  .adm form.adm-chat__foot .btn{flex:none;width:auto;min-height:52px!important;padding:0 18px}
+  /* ورود مدیر */
+  .adm-login{padding:26px 16px calc(26px + var(--safe-b))!important;align-content:start!important}
+  .adm-login__card{padding:24px 20px!important;border-radius:20px}
+  .adm-login h1{font-size:20px!important}
+  .adm-login .field{margin-bottom:15px}
+  .adm-login .input{min-height:54px;font-size:16px;border-radius:13px}
+  .adm-login .otp{display:flex;justify-content:space-between;gap:7px!important}
+  .adm-login .otp input{flex:1 1 0;min-width:0;padding:0;width:auto!important;height:56px!important;font-size:19px;text-align:center;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+  .adm-login__row{gap:8px 14px;flex-wrap:wrap}
+  .adm-login__row .check{min-height:44px;align-items:center}
+  .adm-login__row .link,.adm-login p.small .link{display:inline-flex;align-items:center;min-height:44px;
+    border-bottom:0;text-decoration:underline;text-underline-offset:4px}
+  .adm-login p.small .link{margin-block:-10px;padding-inline:2px}
+  .adm-login .btn--block{min-height:54px;font-size:15.5px}
+  .adm-login .alert{font-size:13px;line-height:1.9}
+  @media (max-width:380px){
+    .adm .stat strong{font-size:16px}
+    .adm-donutbox{grid-template-columns:1fr;justify-items:center}
+    .adm-donutbox .legend{width:100%}
+    .adm-bar .btn{font-size:13.5px}
+  }
+}
