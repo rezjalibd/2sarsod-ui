@@ -27,7 +27,7 @@
 .burger{display:none}
 
 .chart{display:flex;align-items:flex-end;gap:10px;height:190px;padding-top:18px}
-.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:9px;height:100%;justify-content:flex-end}
+.chart .col{flex:1;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:end;gap:9px;height:100%}
 .chart .bar-v{width:100%;max-width:44px;background:var(--tint);border-radius:8px 8px 3px 3px;position:relative}
 .chart .bar-v i{position:absolute;bottom:0;right:0;left:0;background:var(--steel);border-radius:8px 8px 3px 3px;display:block}
 .chart .col.hot .bar-v i{background:var(--orange)}

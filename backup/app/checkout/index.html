@@ -7,11 +7,11 @@
 <title>تسویه‌ی اپ | دوسر سود</title>
 <meta name="description" content="دوسر سود: بازار آنلاین کالای خانه و جهیزیه، از چند فروشنده، با امکان خرید اقساطی.">
 <link rel="icon" href="../../assets/logo/2sarsoud-logo.svg">
-<link rel="stylesheet" href="../../assets/css/main.css?v=6">
-<link rel="stylesheet" href="../../assets/css/mobile-buyer.css?v=6">
-<link rel="stylesheet" href="../../assets/css/mobile-account.css?v=6">
-<link rel="stylesheet" href="../../assets/css/mobile-seller.css?v=6">
-<link rel="stylesheet" href="../../assets/css/mobile-admin.css?v=6">
+<link rel="stylesheet" href="../../assets/css/main.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-buyer.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-account.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-seller.css?v=7">
+<link rel="stylesheet" href="../../assets/css/mobile-admin.css?v=7">
 </head><body>
 <main id="main"><section class="page" style="padding-top:28px">
     <div class="wrap" style="text-align:center">
@@ -37,7 +37,8 @@
 .a-sec{margin-top:28px}
 .a-sec__head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .a-sec__head h2{font-size:18px}
-.a-sec__head .link{font-size:13px;white-space:nowrap}
+.a-sec__head .link{font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;margin-block:-9px}
+.a-sec>.link,.a-scroll button.link{display:inline-flex;align-items:center;min-height:44px}
 .a-rail{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 10px;scroll-snap-type:x proximity}
 .a-rail::-webkit-scrollbar{display:none}
 .a-rail>*{scroll-snap-align:start}
@@ -54,6 +55,7 @@
 .apc__off{position:absolute;top:8px;left:8px;background:var(--orange);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px}
 .apc__tag{position:absolute;top:8px;right:8px;background:#fff;color:var(--steel);font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;border:1px solid #D5DFEC}
 .apc h3{font-family:IRANSansX,Tahoma,sans-serif;font-size:13px;font-weight:700;color:var(--text);line-height:1.7;margin:10px 2px 4px;min-height:calc(2*1.7em);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.apc h3 a{display:block;min-height:44px}
 .apc h3 a:hover{color:var(--steel)}
 .apc__rate{font-size:11.5px;color:var(--muted);margin:0 2px;display:flex;gap:4px;align-items:center}
 .apc__old{font-size:12px;color:var(--muted);text-decoration:line-through;margin:6px 2px 0;min-height:1.5em}
@@ -131,7 +133,7 @@
 .a-sticky__price strong{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-size:18px;color:var(--navy);line-height:1.4}
 .a-sticky__price small{font-family:IRANSansX,Tahoma,sans-serif;font-weight:400;font-size:11px;color:var(--muted)}
 .a-sticky .btn{flex:1;min-height:52px}
-.a-qty button{width:35px;height:39px}
+.a-qty button{width:44px;height:44px}
 .a-qty output{min-width:30px}
 
 /* اسپلش و آنبوردینگ */
@@ -151,7 +153,7 @@
 .a-splash .btn{position:relative;z-index:1;min-width:190px}
 .a-splash small{color:#8FA3BE;font-size:12px;margin-top:18px;position:relative;z-index:1}
 .a-ob{flex:1;display:flex;flex-direction:column;background:#fff;min-height:0}
-.a-ob__skip{align-self:flex-start;margin:16px 18px 0;font-weight:700;font-size:13.5px;color:var(--steel);padding:6px 4px}
+.a-ob__skip{align-self:flex-start;margin:10px 12px 0;font-weight:700;font-size:13.5px;color:var(--steel);padding:12px 10px;min-height:44px;display:inline-flex;align-items:center}
 .a-ob__slides{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
 .a-ob__slides::-webkit-scrollbar{display:none}
 .a-ob__slide{flex:none;width:100%;scroll-snap-align:start;padding:14px 26px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow-y:auto;scrollbar-width:none}
@@ -183,7 +185,7 @@
 
 /* جست‌وجوی اپ */
 .a-chips{display:flex;gap:8px;flex-wrap:wrap}
-.a-chips .chip{font-size:13px;min-height:38px;padding:6px 13px}
+.a-chips .chip{font-size:13px;min-height:44px;padding:6px 13px}
 .a-trend{display:grid;gap:2px}
 .a-trend a{display:flex;align-items:center;gap:13px;padding:11px 6px;border-bottom:1px solid var(--line);font-size:14px;color:var(--text)}
 .a-trend a:last-child{border-bottom:0}
@@ -394,7 +396,7 @@
       <div class="a-card">
         <div class="row row--between">
           <div><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy);font-size:14.5px">استفاده از کیف پول</strong>
-            <span class="small muted" style="display:block">موجودی شما: ۸۵۰٬۰۰۰ تومان</span></div>
+            <span class="small muted" style="display:block">موجودی شما: ۶۸۰٬۰۰۰ تومان</span></div>
           <label class="switch"><input type="checkbox" checked aria-label="استفاده از کیف پول"><span class="tr"></span></label>
         </div>
         <p class="small muted mt-s" style="line-height:1.9">با روشن بودن این گزینه، موجودی کیف پول از مبلغ قابل پرداخت کم می‌شود.</p>
@@ -410,22 +412,22 @@
           <span style="flex:1;min-width:0;font-size:13px;line-height:1.7">سرویس غذاخوری چینی ۶ نفره، سفید</span>
           <strong class="num" style="font-size:13.5px;white-space:nowrap">۶٬۹۰۰٬۰۰۰</strong></div><div class="row" style="margin-bottom:12px;flex-wrap:nowrap">
           <img src="../../assets/img/bedding.webp" alt="" style="width:52px;height:46px;border-radius:9px;object-fit:cover;background:var(--canvas);flex:none">
-          <span style="flex:1;min-width:0;font-size:13px;line-height:1.7">سرویس روتختی دونفره خانه‌ی سبز، سفید</span>
-          <strong class="num" style="font-size:13.5px;white-space:nowrap">۳٬۴۰۰٬۰۰۰</strong></div><div class="row" style="margin-bottom:12px;flex-wrap:nowrap">
+          <span style="flex:1;min-width:0;font-size:13px;line-height:1.7">سرویس روتختی دونفره خانه‌ی سبز، سفید × ۲</span>
+          <strong class="num" style="font-size:13.5px;white-space:nowrap">۶٬۸۰۰٬۰۰۰</strong></div><div class="row" style="margin-bottom:12px;flex-wrap:nowrap">
           <img src="../../assets/img/kitchen.webp" alt="" style="width:52px;height:46px;border-radius:9px;object-fit:cover;background:var(--canvas);flex:none">
           <span style="flex:1;min-width:0;font-size:13px;line-height:1.7">قهوه‌ساز پارس خزر، مشکی</span>
           <strong class="num" style="font-size:13.5px;white-space:nowrap">۴٬۲۰۰٬۰۰۰</strong></div>
         <hr class="divider" style="margin:14px 0">
-        <div class="price-line"><span>جمع کالاها</span><span>۱۴٬۵۰۰٬۰۰۰ تومان</span></div>
+        <div class="price-line"><span>جمع کالاها</span><span>۱۷٬۹۰۰٬۰۰۰ تومان</span></div>
         <div class="price-line"><span>هزینه‌ی ارسال</span><span class="free-ship">رایگان</span></div>
-        <div class="price-line"><span>پرداخت از کیف پول</span><span>− ۸۵۰٬۰۰۰ تومان</span></div>
-        <div class="price-line total"><span>مبلغ قابل پرداخت</span><span>۱۳٬۶۵۰٬۰۰۰ تومان</span></div>
-        <p class="small muted mt-s" style="line-height:1.9">با این خرید ۱۴۵ امتیاز باشگاه می‌گیرید. پرداخت شما به معنای پذیرش قوانین خرید است.</p>
+        <div class="price-line"><span>پرداخت از کیف پول</span><span>− ۶۸۰٬۰۰۰ تومان</span></div>
+        <div class="price-line total"><span>مبلغ قابل پرداخت</span><span>۱۷٬۲۲۰٬۰۰۰ تومان</span></div>
+        <p class="small muted mt-s" style="line-height:1.9">با این خرید ۱۷۹ امتیاز باشگاه می‌گیرید. پرداخت شما به معنای پذیرش قوانین خرید است.</p>
       </div>
     </section>
     <p class="a-note">این نسخه برای بررسی طراحی اپ است و داده‌های آن نمونه‌اند.<br>حساب، سبد و سفارش شما در اپ و وب‌سایت یکی است.</p>
   </div></div><div class="a-sticky">
-    <div class="a-sticky__price"><span>مبلغ قابل پرداخت</span><strong>۱۳٬۶۵۰٬۰۰۰ <small>تومان</small></strong></div>
+    <div class="a-sticky__price"><span>مبلغ قابل پرداخت</span><strong>۱۷٬۲۲۰٬۰۰۰ <small>تومان</small></strong></div>
     <button class="btn btn--primary" type="button" data-demo-toast="در اپ واقعی، این‌جا به درگاه پرداخت یا روال تأمین‌کننده‌ی قسط می‌روید.">پرداخت و ثبت سفارش</button>
   </div></div>
     <nav class="appnav" aria-label="ناوبری اپ"><a href="../../app/" class=""><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg>خانه</a><a href="../../app/categories/" class=""><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>دسته‌بندی</a><a href="../../app/search/" class=""><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>جست‌وجو</a><a href="../../app/cart/" class="on"><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>سبد خرید</a><a href="../../app/account/" class=""><svg class="ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>حساب من</a></nav>
@@ -433,7 +435,7 @@
       <p class="small muted mt"><a class="link" href="../../app-download/">درباره‌ی اپ و دانلود آن</a></p>
     </div></section></main>
 <div class="toasts" data-toasts aria-live="polite"></div>
-<script src="../../assets/js/data.js?v=6"></script>
-<script src="../../assets/js/main.js?v=6"></script>
+<script src="../../assets/js/data.js?v=7"></script>
+<script src="../../assets/js/main.js?v=7"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
   body.has-pnav:has(.seller-page){padding-bottom:0}
   body.has-pnav:has(.seller-page .m-actionbar) .panel__body{padding-bottom:calc(var(--mnav-h) + 86px + var(--safe-b))}
   body:not(.has-pnav):has(.seller-page .m-actionbar) .panel__body{padding-bottom:calc(86px + var(--safe-b))}
-  body:has(.seller-bare .m-actionbar){padding-bottom:calc(46px + var(--safe-b))}
+  body:has(.seller-bare .m-actionbar){padding-bottom:calc(86px + var(--safe-b))}
   body.has-pnav .seller-actionbar{bottom:calc(var(--mnav-h) + var(--safe-b));padding-bottom:10px}
   .seller-actionbar{gap:10px;padding-inline:14px}
   .seller-actionbar .btn{min-height:52px;padding-inline:14px}
@@ -35,6 +35,7 @@
   .seller-page .divider,.seller-bare .divider{margin:16px 0}
   .seller-page .badge,.seller-bare .badge{padding:4px 11px;line-height:1.7}
   /* لینک مستقل (نه داخل جمله) مقصد لمس کامل می‌گیرد */
+  .seller-page .seller-card>.link,.seller-page .seller-card .row>.link{display:inline-flex;align-items:center;min-height:44px}
   .seller-page a.link.mt-s,.seller-bare a.link.mt-s,
   .seller-page .alert .link,.seller-bare .alert .link{
     display:inline-flex;align-items:center;min-height:44px;

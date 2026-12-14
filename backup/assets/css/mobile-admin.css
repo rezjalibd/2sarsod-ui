@@ -87,7 +87,7 @@
   .adm-tbl--cards .thumb{width:62px;height:62px;border-radius:12px;flex:none}
   .adm-tbl--cards td img{width:76px!important;height:56px!important;border-radius:11px;flex:none}
   .adm-tbl--cards .lat{overflow-wrap:anywhere}
-  .adm-who{gap:11px;min-width:0;justify-content:flex-end;text-align:left}
+  .adm-who{gap:11px;min-width:0;justify-content:flex-start;text-align:right}
   .adm-who .avatar{flex:none}
   .adm-who strong{overflow-wrap:anywhere}
   .adm-acts{display:flex;gap:8px}
@@ -125,9 +125,11 @@
   .adm .timeline li{padding-bottom:18px}
   .adm .price-line{padding:10px 0;font-size:14px;gap:14px}
   .adm .price-line span:last-child{white-space:nowrap}
-  .adm-log{gap:10px;padding:12px 0;font-size:13.5px;line-height:1.9}
-  .adm-log time{white-space:normal;flex:0 0 74px;line-height:1.8}
-  .adm-log .badge{flex:none;white-space:nowrap}
+  .adm-log{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;
+    font-size:13.5px;line-height:1.9;align-items:center}
+  .adm-log time{white-space:nowrap;line-height:1.8}
+  .adm-log>div{grid-column:1/-1;grid-row:2}
+  .adm-log .badge{white-space:nowrap;justify-self:end}
   .adm-tree li{padding:11px 0}
   .adm-tree .row{gap:8px}
   .adm-tree .lvl2{padding-right:16px}

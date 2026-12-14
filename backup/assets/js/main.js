@@ -327,6 +327,13 @@
   const grid = $('[data-archive-grid]');
   if (grid) {
     const cards = $$('.pc', grid);
+    /* صفحه‌ی نتایج جست‌وجو کارت‌ها را با نتیجه‌های تازه عوض می‌کند؛
+       فیلتر و مرتب‌سازی فقط روی کارت‌هایی کار کنند که الان در گرید هستند،
+       وگرنه کارت‌های قدیمیِ جدا‌شده دوباره به فهرست برمی‌گردند. */
+    const liveCards = () => {
+      const cur = $$('.pc', grid);
+      return cur.some(c => cards.includes(c)) ? cards.filter(c => grid.contains(c)) : cur;
+    };
     const countEl = $('[data-result-count]');
     function apply() {
       const cats = $$('[data-filter-cat]:checked').map(i => i.dataset.filterCat);
@@ -335,7 +342,7 @@
       const max = Number(($('[data-price-max]') || {}).value?.replace(/[^\d]/g, '')) || Infinity;
       const rate = Number(($('input[name=fr]:checked') || {}).value) || 0;
       let shown = 0;
-      cards.forEach(c => {
+      liveCards().forEach(c => {
         const p = window.DATA?.products.find(x => x.name === c.dataset.name) || {};
         let ok = true;
         if (cats.length && !cats.includes(c.dataset.cat)) ok = false;
@@ -356,7 +363,7 @@
       e.preventDefault();
       $$('[data-sort]').forEach(x => x.classList.toggle('on', x === a));
       const key = a.dataset.sort;
-      [...cards].sort((x, y) =>
+      [...liveCards()].sort((x, y) =>
         key === 'cheap' ? x.dataset.price - y.dataset.price :
         key === 'exp' ? y.dataset.price - x.dataset.price :
         key === 'rate' ? y.dataset.rating - x.dataset.rating : 0

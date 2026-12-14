@@ -147,7 +147,7 @@
   .b-jahizieh .b-suggest{margin:6px 0 4px;padding:12px;gap:12px;flex-wrap:wrap;border-radius:12px}
   .b-jahizieh .b-suggest img{width:52px;height:48px}
   .b-jahizieh .b-suggest>div{flex:1 1 160px!important;min-width:0!important}
-  .b-jahizieh .b-suggest>div>a{display:block;line-height:1.7;padding:9px 0;margin:-9px 0}
+  .b-jahizieh .b-suggest>div>a{display:block;line-height:1.7;padding:10px 0;margin:-10px 0}
   .b-jahizieh .b-suggest .small{font-size:12.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .b-jahizieh .b-suggest .num{flex:none}
   .b-jahizieh .b-suggest .btn{flex:1;min-height:46px}
@@ -161,7 +161,7 @@
   .b-cart .cart-item{padding:16px;gap:12px 14px;border-radius:16px;margin-bottom:12px;align-items:flex-start}
   .b-cart .cart-item>div:nth-of-type(1){order:3;flex:0 0 100%!important;min-width:0!important}
   .b-cart .cart-item>div:nth-of-type(2){order:2;margin-inline-start:auto;padding-top:4px}
-  .b-cart .cart-item>div:nth-of-type(1)>a{display:block;line-height:1.75;padding:9px 0;margin:-9px 0}
+  .b-cart .cart-item>div:nth-of-type(1)>a{display:block;line-height:1.75;padding:10px 0;margin:-10px 0}
   .b-cart .cart-item .row{flex-wrap:wrap;margin-top:14px;gap:8px}
   .b-cart .cart-item>img{order:1;width:76px;height:76px;border-radius:12px}
   .b-cart .qty button{width:44px;height:44px}
@@ -195,7 +195,8 @@
   .b-checkout .b-co-city-field{display:none}
   .b-checkout .b-slot-chips{display:none}
   .b-checkout .map-ph{height:180px;border-radius:14px}
-  .b-checkout .otp{flex:1 1 100%}
+  .b-checkout .otp{flex:1 1 100%;min-width:0}
+  .b-checkout .otp input{min-width:0}
   .b-checkout .row:has(.otp){flex-wrap:wrap}
   .b-checkout .row:has(.otp) .btn{flex:1}
   .b-checkout .pay-opt{padding:14px;gap:10px;border-radius:14px;margin-bottom:10px}

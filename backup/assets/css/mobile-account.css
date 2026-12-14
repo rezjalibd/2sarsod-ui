@@ -149,7 +149,8 @@
     padding:12px 14px;border-bottom:1px solid var(--line)}
   .account .ac-tx-table tr:last-child{border-bottom:0}
   .account .ac-tx-table td{border:0;padding:1px 0;position:static;box-shadow:none;background:none}
-  .account .ac-tx-table td:first-child{grid-column:1;grid-row:2;color:var(--muted);font-size:12px}
+  .account .ac-tx-table td:first-child{grid-column:1;grid-row:2;color:var(--muted);font-size:12px;
+    position:static;background:none;box-shadow:none}
   .account .ac-tx-table td:nth-child(2){grid-column:1/-1;grid-row:1;font-weight:700;color:var(--navy);line-height:1.8}
   .account .ac-wallet-table td:nth-child(3){grid-column:2;grid-row:2;font-weight:700;white-space:nowrap}
   .account .ac-wallet-table td:nth-child(4){grid-column:1/-1;grid-row:3;color:var(--muted);font-size:12.5px}
@@ -226,7 +227,8 @@
   main:has(>.content-hero) .step-card{padding:18px;border-radius:16px}
   main:has(>.content-hero) .step-card .link{display:inline-flex;align-items:center;min-height:44px;margin-top:6px}
   main:has(>.content-hero) .feat{padding:16px;border-radius:16px;gap:12px}
-  main:has(>.content-hero) .feat .ic{width:44px;height:44px;border-radius:12px}
+  main:has(>.content-hero) .feat>span.ic{width:44px;height:44px;border-radius:12px}
+  main:has(>.content-hero) .feat>span.ic>svg.ic{width:24px;height:24px}
   main:has(>.content-hero) .providers__list li{min-height:48px;display:flex;align-items:center;justify-content:center}
   /* آکاردئون پرسش‌ها لمسی */
   main:has(>.content-hero) .acc__btn{min-height:56px;padding:14px 16px;font-size:14.5px;line-height:1.75}
@@ -446,7 +448,7 @@
   main:has(>.content-hero) .prose img{margin:16px 0}
   main:has(>.content-hero) .prose table{margin:16px 0}
   main:has(>.content-hero) .prose li{margin-bottom:6px}
-  main:has(>.content-hero) .prose .link{padding-block:8px}
+  main:has(>.content-hero) .prose .link{padding-block:14px;margin-block:-14px}
   /* عددهای کلیدی و تأمین‌کننده‌ها */
   main:has(>.content-hero) .fact-row{gap:10px;margin-bottom:20px}
   main:has(>.content-hero) .fact-row--5 .stat:last-child{grid-column:1/-1}
@@ -491,7 +493,7 @@
   main:has(>.content-hero) .job{position:relative}
   main:has(>.content-hero) .job>div{flex:1 1 100%!important}
   main:has(>.content-hero) .job h3{padding-left:112px;line-height:1.6}
-  main:has(>.content-hero) .job h3 a{display:inline-block;padding-block:4px}
+  main:has(>.content-hero) .job h3 a{display:inline-block;padding-block:8px;margin-block:-8px}
   main:has(>.content-hero) .job .meta{gap:6px 14px}
   main:has(>.content-hero) .job .badge{position:absolute;left:16px;top:16px;padding:4px 10px}
   /* نقشه‌ی سایت، نمادها، دانلود اپ، کارت نوشته */
@@ -535,10 +537,11 @@
   .account .card .row.mb .small{font-size:12px;line-height:1.7;white-space:nowrap}
   .account .card .row.mb .btn{padding-inline:8px}
   /* لینک داخل متن: سطح لمس بزرگ‌تر بدون تغییر فاصله‌ی خط‌ها */
-  .account .alert .link,main:has(>.content-hero) .alert .link,
+  .account .alert .link,main:has(>.content-hero) .alert .link{
+    display:inline-block;padding-block:10px;margin-block:-10px}
   main:has(>.content-hero) .c-support .link,main:has(>.content-hero) .card p .link{
-    display:inline-block;padding-block:6px;margin-block:-6px}
-  main:has(>.content-hero) .post-card h3 a{display:block;padding-block:4px}
+    display:inline-flex;align-items:center;min-height:44px;padding-block:6px;margin-block:0}
+  main:has(>.content-hero) .post-card h3 a{display:block;min-height:44px;padding-block:8px}
 }
 @media (max-width:760px){
   .account .cmp th,.account .cmp td{white-space:normal;line-height:1.7}
