@@ -5,7 +5,7 @@ let R = ''; // پیشوند مسیر نسبی تا ریشه‌ی پروژه، ب
 export const setRoot = r => { R = r; };
 export const root = () => R;
 // شماره‌ی نسخه‌ی دارایی‌ها: هر بار CSS یا JS عوض شد این را بالا ببر تا کش مرورگرها نسخه‌ی تازه بگیرند
-export const ASSET_V = '6';
+export const ASSET_V = '7';
 export const url = p => R + p.replace(/^\//, '');
 export const img = name => R + 'assets/img/' + name;
 
@@ -140,7 +140,7 @@ export function header(active='', { mheader = true } = {}) {
       <a class="btn btn--line login-btn" href="${url('login/')}">ورود | ثبت‌نام</a>
       <a class="icon-btn login-ic" href="${url('login/')}" aria-label="ورود یا ثبت‌نام">${icon('user')}</a>
       <button class="cart" type="button" data-open-cart aria-label="سبد خرید">
-        ${icon('cart')}<span class="cart__n" data-cart-count>۲</span>
+        ${icon('cart')}<span class="cart__n" data-cart-count>۳</span>
       </button>
     </div>
   </div>
@@ -207,7 +207,7 @@ export function bottomNav() {
   <a href="${R || './'}" data-mnav-item="home">${icon('home')}<span>خانه</span></a>
   <a href="${url('category/')}" data-mnav-item="category">${icon('grid')}<span>دسته‌بندی</span></a>
   <button type="button" data-mnav-item="search" data-open-search aria-haspopup="dialog">${icon('search')}<span>جست‌وجو</span></button>
-  <a href="${url('cart/')}" data-mnav-item="cart"><span class="mnav__ic">${icon('cart')}<span class="mnav__n" data-cart-count>۲</span></span><span>سبد</span></a>
+  <a href="${url('cart/')}" data-mnav-item="cart"><span class="mnav__ic">${icon('cart')}<span class="mnav__n" data-cart-count>۳</span></span><span>سبد</span></a>
   <a href="${url('account/')}" data-mnav-item="account">${icon('user')}<span>حساب من</span></a>
 </nav>`;
 }
@@ -287,7 +287,7 @@ ${overlays()}`;
 }
 
 export function overlays() {
-  const cartItems = [PRODUCTS[0], PRODUCTS[10]];
+  const cartItems = [[PRODUCTS[10], 1], [PRODUCTS[13], 2], [PRODUCTS[19], 1]];
   const popular = ['جهیزیه', 'یخچال', 'مبل راحتی', 'فرش', 'ماشین لباسشویی', 'خرید اقساطی'];
   return `
 <div class="msearch" id="msearch" role="dialog" aria-modal="true" aria-label="جست‌وجو" aria-hidden="true">
@@ -331,22 +331,22 @@ export function overlays() {
   <div class="drawer__head"><strong>سبد خرید شما</strong>
     <button class="icon-btn" type="button" data-close aria-label="بستن">${icon('x')}</button></div>
   <div class="drawer__body">
-    ${cartItems.map(p=>`
+    ${cartItems.map(([p, q])=>`
     <div class="row" style="align-items:flex-start;margin-bottom:18px">
       <img src="${img(p.img)}" alt="" width="76" height="68" style="border-radius:10px;object-fit:cover;background:var(--canvas)">
       <div style="flex:1;min-width:0">
         <strong style="font-size:14px;color:var(--navy);display:block;line-height:1.7">${p.name}</strong>
         <span class="small muted">${sellerById(p.offers[0].seller).name}</span>
         <div class="row row--between mt-s">
-          <span class="qty"><button type="button" data-qty="-1" aria-label="کم کردن">−</button><output>۱</output><button type="button" data-qty="1" aria-label="زیاد کردن">+</button></span>
-          <strong class="num">${toman(p.price)}</strong>
+          <span class="qty"><button type="button" data-qty="-1" aria-label="کم کردن">−</button><output>${fa(q)}</output><button type="button" data-qty="1" aria-label="زیاد کردن">+</button></span>
+          <strong class="num">${toman(p.price * q)}</strong>
         </div>
       </div>
     </div>`).join('')}
     <div class="alert alert--ok" style="margin-top:6px"><span>سبد شما به سقف ارسال رایگان رسیده است؛ ارسال این سفارش رایگان است.</span></div>
   </div>
   <div class="drawer__foot">
-    <div class="price-line"><span>جمع کالاها</span><span>${toman(98900000)}</span></div>
+    <div class="price-line"><span>جمع کالاها</span><span>${toman(17900000)}</span></div>
     <div class="price-line"><span>هزینه‌ی ارسال</span><span class="free-ship">رایگان</span></div>
     <a class="btn btn--primary btn--block mt-s" href="${url('checkout/')}">ادامه و تسویه</a>
     <a class="btn btn--line btn--block mt-s" href="${url('cart/')}">دیدن سبد خرید</a>

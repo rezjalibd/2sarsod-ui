@@ -241,7 +241,7 @@ function brand() {
     title: 'کالاهای چوبینه', crumbTrail: [['خانه', ''], ['برندها', 'brands/'], ['چوبینه']],
     head, list: list.concat(PRODUCTS.filter(p => p.cat === 'furniture' && p.brand !== 'چوبینه')),
     count: 84, chipList: ['همه‌ی کالاهای چوبینه', 'مبل راحتی', 'میز ناهارخوری', 'تخت و سرویس خواب', 'کمد و دراور'],
-    chipHref: 'brand/', activeCat: 'furniture',
+    chipHref: 'brand/',
     note: 'کالاهای چوبینه را می‌توانید قسطی هم بخرید. شرایط هر تأمین‌کننده پیش از پرداخت و در صفحه‌ی تسویه روشن نشان داده می‌شود. <a class="link" href="' + url('landing-instalments/') + '">خرید اقساطی چطور است؟</a>',
   });
 }
@@ -404,10 +404,11 @@ const SEARCH_JS = `<script>
   var bar = document.querySelector('.archive__bar .muted');
   if (bar) bar.textContent = fa(hits.length) + ' کالا';
   /* مرتب‌سازی و فیلتر روی کارت‌های تازه‌ی نتیجه‌ها هم کار کند */
+  var origOrder = [...grid.querySelectorAll('.pc')];
   document.querySelectorAll('[data-sort]').forEach(function (a) {
     a.addEventListener('click', function () {
       var key = a.dataset.sort;
-      [...grid.querySelectorAll('.pc')].sort(function (x, y) {
+      [...origOrder].sort(function (x, y) {
         return key === 'cheap' ? x.dataset.price - y.dataset.price
           : key === 'exp' ? y.dataset.price - x.dataset.price
           : key === 'rate' ? y.dataset.rating - x.dataset.rating : 0;
@@ -456,7 +457,7 @@ function search() {
       <div class="row mb b-chips" style="gap:8px"><span class="small muted b-chips__lbl">جست‌وجوهای مرتبط:</span>
       ${['یخچال دوقلو', 'یخچال اسنوا', 'فریزر', 'یخچال ساید بای ساید'].map(t =>
         `<a class="chip" href="${url('search/')}?q=${encodeURIComponent(t)}">${t}</a>`).join('')}</div>`,
-    list, count: 46, activeCat: 'appliances', pageClass: 'b-archive b-search', extraScripts: SEARCH_JS,
+    list, count: 46, pageClass: 'b-archive b-search', extraScripts: SEARCH_JS,
     note: 'کالای موردنظرتان را پیدا نکردید؟ با پشتیبانی ۲۴ ساعته در میان بگذارید تا راهنمایی‌تان کنیم: ۰۲۱-۸۲۸۰۴۹۸۰ تا ۸۴.',
   });
 }
@@ -683,7 +684,7 @@ const cartOld = cartGroups.flatMap(([, items]) => items).reduce((s, [p, n]) => s
 
 function cartItem(p, n, sellerId) {
   const o = p.offers.find(x => x.seller === sellerId) || p.offers[0];
-  return `<div class="cart-item">
+  return `<div class="cart-item" data-price="${p.price}" data-old="${p.old || p.price}">
     <img src="${img(p.img)}" alt="${p.name}">
     <div style="flex:1;min-width:200px">
       <a href="${url('product/')}" style="font-weight:700;color:var(--navy)">${p.name}</a>
@@ -695,12 +696,52 @@ function cartItem(p, n, sellerId) {
       </div>
     </div>
     <div style="text-align:left">
-      ${p.old ? `<div class="pc__old" style="margin:0">${fa(p.old * n)}</div>` : ''}
-      <strong class="num" style="font-size:19px">${toman(p.price * n)}</strong>
+      ${p.old ? `<div class="pc__old" style="margin:0" data-cart-item-old>${fa(p.old * n)}</div>` : ''}
+      <strong class="num" style="font-size:19px" data-cart-item-total>${toman(p.price * n)}</strong>
       ${n > 1 ? `<div class="small muted">هر عدد ${toman(p.price)}</div>` : ''}
     </div>
   </div>`;
 }
+
+/* تغییر تعداد در سبد: مبلغ هر قلم، خلاصه و نوار ثابت پایین با هم به‌روز می‌شوند */
+const CART_JS = `<script>
+(function () {
+  var fa = function (n) { return Number(n).toLocaleString('fa-IR'); };
+  var toman = function (n) { return fa(n) + ' <small>تومان</small>'; };
+  function qtyOf(item) {
+    var out = item.querySelector('.qty output');
+    return parseInt((out ? out.textContent : '1').replace(/[۰-۹]/g, function (d) {
+      return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);
+    }), 10) || 1;
+  }
+  function recalc() {
+    var total = 0, oldTotal = 0;
+    document.querySelectorAll('.cart-item').forEach(function (item) {
+      var n = qtyOf(item), price = Number(item.dataset.price) || 0, old = Number(item.dataset.old) || price;
+      total += price * n; oldTotal += old * n;
+      var t = item.querySelector('[data-cart-item-total]');
+      if (t) t.innerHTML = toman(price * n);
+      var o = item.querySelector('[data-cart-item-old]');
+      if (o) o.textContent = fa(old * n);
+    });
+    var set = function (sel, html) {
+      var el = document.querySelector(sel); if (el) el.innerHTML = html;
+    };
+    set('[data-cart-old-total]', toman(oldTotal));
+    set('[data-cart-discount]', toman(oldTotal - total));
+    set('[data-cart-total]', toman(total));
+    set('[data-cart-bar-total]', toman(total));
+    set('[data-cart-ship]', total >= 5000000 ? 'رایگان' : 'پس‌کرایه');
+    var rewards = document.querySelector('[data-cart-rewards]');
+    if (rewards) rewards.innerHTML = 'با این خرید ' + fa(Math.floor(total / 100000)) +
+      ' امتیاز باشگاه می‌گیرید و ' + toman(Math.min(Math.round(total * 0.02), 500000)) +
+      ' بازگشت نقدی به کیف پولتان می‌نشیند.';
+  }
+  document.querySelectorAll('.cart-item .qty button').forEach(function (b) {
+    b.addEventListener('click', recalc);
+  });
+})();
+</script>`;
 
 function cart() {
   const points = Math.floor(cartTotal / 100000);
@@ -722,17 +763,17 @@ function cart() {
       </div>
       <aside class="card b-sticky b-cart-summary" aria-label="خلاصه‌ی سبد">
         <h2 style="font-size:20px;margin-bottom:12px">خلاصه‌ی سبد</h2>
-        <div class="price-line"><span>جمع قیمت کالاها</span><span>${toman(cartOld)}</span></div>
-        <div class="price-line"><span>تخفیف کالاها</span><span class="free-ship">${toman(cartOld - cartTotal)}</span></div>
+        <div class="price-line"><span>جمع قیمت کالاها</span><span data-cart-old-total>${toman(cartOld)}</span></div>
+        <div class="price-line"><span>تخفیف کالاها</span><span class="free-ship" data-cart-discount>${toman(cartOld - cartTotal)}</span></div>
         <form class="mt-s" data-demo-form data-toast="کد تخفیف بررسی شد و در خلاصه‌ی سبد نشست.">
           <div class="field" style="margin-bottom:10px"><label for="coupon">کد تخفیف</label>
             <div class="row" style="flex-wrap:nowrap"><input class="input" id="coupon" placeholder="کدتان را بنویسید">
             <button class="btn btn--navy" type="submit" style="flex:none">اعمال</button></div>
             <p class="hint">اگر کد شرطی داشته باشد، همان‌جا روشن گفته می‌شود.</p></div>
         </form>
-        <div class="price-line"><span>هزینه‌ی ارسال</span><span class="free-ship">رایگان</span></div>
-        <div class="price-line total"><span>مبلغ قابل پرداخت</span><span>${toman(cartTotal)}</span></div>
-        <p class="small muted">با این خرید ${fa(points)} امتیاز باشگاه می‌گیرید و ${toman(cashback)} بازگشت نقدی به کیف پولتان می‌نشیند.</p>
+        <div class="price-line"><span>هزینه‌ی ارسال</span><span class="free-ship" data-cart-ship>رایگان</span></div>
+        <div class="price-line total"><span>مبلغ قابل پرداخت</span><span data-cart-total>${toman(cartTotal)}</span></div>
+        <p class="small muted" data-cart-rewards>با این خرید ${fa(points)} امتیاز باشگاه می‌گیرید و ${toman(cashback)} بازگشت نقدی به کیف پولتان می‌نشیند.</p>
         <a class="btn btn--primary btn--block mt b-cart-cta" href="${url('checkout/')}">ادامه و تسویه</a>
         <a class="btn btn--line btn--block mt-s" href="${url('checkout/')}">خرید قسطی همین سبد</a>
         <hr class="divider">
@@ -745,10 +786,10 @@ function cart() {
     </div>
   </div>
   <div class="b-m m-actionbar">
-    <div class="m-actionbar__price"><small>مبلغ قابل پرداخت</small><strong>${toman(cartTotal)}</strong></div>
+    <div class="m-actionbar__price"><small>مبلغ قابل پرداخت</small><strong data-cart-bar-total>${toman(cartTotal)}</strong></div>
     <a class="btn btn--primary" href="${url('checkout/')}">ادامه‌ی خرید</a>
   </div></section>`;
-  return shell({ title: 'سبد خرید', body });
+  return shell({ title: 'سبد خرید', body, extraScripts: CART_JS });
 }
 
 /* ---------- تسویه ---------- */
@@ -940,9 +981,9 @@ function checkout() {
           </div>
           <hr class="divider">
           <label class="check"><input type="checkbox" checked><span class="box"></span>
-            <span>از امتیاز باشگاهم استفاده کنم <span class="small muted">(موجودی نمونه: ۱٬۲۵۰ امتیاز، تا ۲۰٪ مبلغ سفارش)</span></span></label>
+            <span>از امتیاز باشگاهم استفاده کنم <span class="small muted">(موجودی نمونه: ۱۸۵ امتیاز، تا ۲۰٪ مبلغ سفارش)</span></span></label>
           <label class="check"><input type="checkbox"><span class="box"></span>
-            <span>از کیف پولم استفاده کنم <span class="small muted">(موجودی نمونه: ${toman(850000)})</span></span></label>
+            <span>از کیف پولم استفاده کنم <span class="small muted">(موجودی نمونه: ${toman(680000)})</span></span></label>
           <p class="small muted mt-s">سهم امتیاز و کیف پول در خلاصه‌ی سفارش جدا دیده می‌شود.</p>
         </div>
       </div>
@@ -1289,6 +1330,7 @@ function deliverySubscription() {
       <h1>ارسال رایگان، هر ماه</h1>
       <p>اگر برای خانه‌تان مرتب خرید می‌کنید، با اشتراک ارسال ویژه هزینه‌ی ارسال سفارش‌هایتان رایگان می‌شود و تحویل سریع‌تر و در بازه‌ی دلخواهتان انجام می‌شود.</p>
     </div>
+    <p class="small muted" style="margin-bottom:14px">قیمت‌های این طرح‌ها در این نسخه‌ی بررسی طراحی نمونه‌اند.</p>
     <div class="grid grid--3 b-plan-grid">
       ${plans.map(([name, price, per, feats, hot]) => `
       <div class="card b-plan${hot ? ' b-plan--hot' : ''}">
