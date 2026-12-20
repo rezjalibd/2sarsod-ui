@@ -1031,7 +1031,7 @@ function appNotifications() {
 
 /* ================= قالب ایمیل‌های سیستمی ================= */
 const mailFoot = (marketing = false) => `<div class="sys-mail__foot">
-  <p>پشتیبانی دوسر سود شبانه‌روزی پاسخ‌گوی شماست: <a href="tel:+982182804980">۰۲۱-۸۲۸۰۴۹۸۰</a> تا ۸۴ · <a href="mailto:info@2sarsod.com" dir="ltr">info@2sarsod.com</a></p>
+  <p>پشتیبانی دوسر سود شبانه‌روزی پاسخ‌گوی شماست: <a href="tel:+982122407790">۰۲۱-۲۲۴۰۷۷۹۰</a> · <a href="mailto:info@2sarsod.com" dir="ltr">info@2sarsod.com</a></p>
   <p>شرکت «کسب و کار ارزش آفرینی رشد و نوآوری» · <span dir="ltr">2sarsod.com</span>${marketing ? ' · <a href="#">لغو اشتراک خبرنامه</a>' : ''}</p>
 </div>`;
 
