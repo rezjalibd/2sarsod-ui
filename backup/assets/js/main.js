@@ -437,7 +437,7 @@
       body.lastElementChild.textContent = v;
       input.value = ''; body.scrollTop = body.scrollHeight;
       setTimeout(() => {
-        body.insertAdjacentHTML('beforeend', '<p class="bubble">پیامتان رسید. کارشناس پشتیبانی تا چند دقیقه‌ی دیگر همین‌جا پاسخ می‌دهد. اگر عجله دارید، با ۰۲۱-۸۲۸۰۴۹۸۰ تماس بگیرید.</p>');
+        body.insertAdjacentHTML('beforeend', '<p class="bubble">پیامتان رسید. کارشناس پشتیبانی تا چند دقیقه‌ی دیگر همین‌جا پاسخ می‌دهد. اگر عجله دارید، با ۰۲۱-۲۲۴۰۷۷۹۰ تماس بگیرید.</p>');
         body.scrollTop = body.scrollHeight;
       }, 800);
     });
