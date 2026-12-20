@@ -138,7 +138,7 @@ const DOCS = {
   ],
   [
    "p",
-   "دوسر سود متعلق به هلدینگ کارن است. شرکت ما «کسب و کار ارزش آفرینی رشد و نوآوری» است و دفتر آن در اصفهان است: خیابان رباط دوم، مجتمع پدیده، طبقه‌ی ۴، واحد ۴۰۱. مدیرعامل شرکت، مهندس امیر رجبی است."
+   "دوسر سود متعلق به هلدینگ کارن است. شرکت ما «کسب و کار ارزش آفرینی رشد و نوآوری» است و دفتر آن در تهران است: زعفرانیه، مقدس اردبیلی، نبش خیابان کردوانی، پلاک ۳۷، واحد ۴. کد پستی دفتر: ۱۹۸۶۹۳۳۹۱۴. مدیرعامل شرکت، مهندس امیر رجبی است."
   ],
   [
    "h",
@@ -158,7 +158,7 @@ const DOCS = {
   ],
   [
    "b",
-   "تلفن: ۰۲۱-۸۲۸۰۴۹۸۰ تا ۸۴"
+   "تلفن: ۰۲۱-۲۲۴۰۷۷۹۰"
   ],
   [
    "b",
@@ -392,7 +392,7 @@ const DOCS = {
   ],
   [
    "b",
-   "تلفن: ۰۲۱-۸۲۸۰۴۹۸۰ تا ۸۴"
+   "تلفن: ۰۲۱-۲۲۴۰۷۷۹۰"
   ],
   [
    "b",
@@ -610,7 +610,7 @@ const DOCS = {
   ],
   [
    "b",
-   "تلفن پشتیبانی: ۰۲۱-۸۲۸۰۴۹۸۰ تا ۸۴"
+   "تلفن پشتیبانی: ۰۲۱-۲۲۴۰۷۷۹۰"
   ]
  ],
  "privacy": [
@@ -756,7 +756,7 @@ const DOCS = {
   ],
   [
    "b",
-   "تلفن: ۰۲۱-۸۲۸۰۴۹۸۰"
+   "تلفن: ۰۲۱-۲۲۴۰۷۷۹۰"
   ]
  ],
  "shipping": [
@@ -854,7 +854,7 @@ const DOCS = {
   ],
   [
    "b",
-   "تلفن پشتیبانی: ۰۲۱-۸۲۸۰۴۹۸۰ تا ۸۴"
+   "تلفن پشتیبانی: ۰۲۱-۲۲۴۰۷۷۹۰"
   ],
   [
    "h",
@@ -984,7 +984,7 @@ const DOCS = {
   ],
   [
    "b",
-   "تلفن: ۰۲۱-۸۲۸۰۴۹۸۰ تا ۸۴"
+   "تلفن: ۰۲۱-۲۲۴۰۷۷۹۰"
   ]
  ],
  "instalments": [
@@ -1230,7 +1230,7 @@ const DOCS = {
   ],
   [
    "b",
-   "تلفن: ۰۲۱-۸۲۸۰۴۹۸۰ تا ۸۴"
+   "تلفن: ۰۲۱-۲۲۴۰۷۷۹۰"
   ]
  ],
  "faq": [
@@ -1444,7 +1444,7 @@ const DOCS = {
   ],
   [
    "p",
-   "پشتیبانی ما ۲۴ ساعته است: تلفن، گفت‌وگو و تیکت. تلفن: ۰۲۱-۸۲۸۰۴۹۸۰ تا ۸۴. ایمیل: info@2sarsod.com."
+   "پشتیبانی ما ۲۴ ساعته است: تلفن، گفت‌وگو و تیکت. تلفن: ۰۲۱-۲۲۴۰۷۷۹۰. ایمیل: info@2sarsod.com."
   ],
   [
    "q",
@@ -1486,7 +1486,7 @@ const DOCS = {
   ],
   [
    "b",
-   "تلفن پشتیبانی: ۰۲۱-۸۲۸۰۴۹۸۰ تا ۸۴"
+   "تلفن پشتیبانی: ۰۲۱-۲۲۴۰۷۷۹۰"
   ],
   [
    "b",
@@ -1570,15 +1570,15 @@ const DOCS = {
   ],
   [
    "p",
-   "دفتر ما در اصفهان است:"
+   "دفتر ما در تهران است:"
   ],
   [
    "b",
-   "اصفهان، خیابان رباط دوم، مجتمع پدیده، طبقه‌ی ۴، واحد ۴۰۱."
+   "تهران، زعفرانیه، مقدس اردبیلی، نبش خیابان کردوانی، پلاک ۳۷، واحد ۴. کد پستی: ۱۹۸۶۹۳۳۹۱۴."
   ],
   [
    "p",
-   "برای رسیدن، به خیابان رباط دوم بروید و مجتمع پدیده را پیدا کنید. ورودی مجتمع از خیابان است. با آسانسور یا پله به طبقه‌ی چهارم بروید؛ واحد ۴۰۱ همان طبقه است."
+   "برای رسیدن، به زعفرانیه و خیابان مقدس اردبیلی بروید؛ دفتر ما نبش خیابان کردوانی، پلاک ۳۷، واحد ۴ است."
   ],
   [
    "p",
@@ -1849,7 +1849,7 @@ const DOCS = {
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const rich = s => esc(s)
-  .replace(/۰۲۱-۸۲۸۰۴۹۸۰/g, '<a class="link" dir="ltr" href="tel:+982182804980">۰۲۱-۸۲۸۰۴۹۸۰</a>')
+  .replace(/۰۲۱-۲۲۴۰۷۷۹۰/g, '<a class="link" dir="ltr" href="tel:+982122407790">۰۲۱-۲۲۴۰۷۷۹۰</a>')
   .replace(/info@2sarsod\.com/g, '<a class="link lat" dir="ltr" href="mailto:info@2sarsod.com">info@2sarsod.com</a>')
   .replace(/(^|\s)2sarsod\.com/g, '$1<span class="lat" dir="ltr">2sarsod.com</span>')
   .replace(/(^|\s)2sarsod(?=[\s،.؛:]|$)/g, '$1<span class="lat" dir="ltr">2sarsod</span>');
@@ -1935,7 +1935,7 @@ const cta = (title, text, btn, href, btn2, href2) => `
 const supportCard = () => `<div class="card c-support">
   <h3>پرسشی دارید؟</h3>
   <p class="small muted" style="line-height:1.95">پشتیبانی ما ۲۴ ساعته و همه‌ی روزهای هفته پاسخ‌گوی شماست: تلفن، گفت‌وگوی آنلاین و تیکت.</p>
-  <p class="mt-s"><a class="link" dir="ltr" href="tel:+982182804980">۰۲۱-۸۲۸۰۴۹۸۰</a> تا ۸۴</p>
+  <p class="mt-s"><a class="link" dir="ltr" href="tel:+982122407790">۰۲۱-۲۲۴۰۷۷۹۰</a></p>
   <p class="mt-s"><a class="link" href="${url('contact/')}">راه‌های تماس با ما</a></p>
 </div>`;
 
@@ -2107,10 +2107,10 @@ const contact = () => docPage('contact', {
   image: 'room-6.webp', imageAlt: 'فضای روشن یک خانه',
   related: [['پرسش‌های پرتکرار', 'faq/'], ['پیگیری سفارش', 'track-order/'], ['درباره‌ی دوسر سود', 'about/']],
   before: `<div class="fact-row">
-    ${stat('تلفن پشتیبانی', '<span dir="ltr">۰۲۱-۸۲۸۰۴۹۸۰</span>', 'تا ۸۴، پنج شماره و همه به پشتیبانی')}
+    ${stat('تلفن پشتیبانی', '<span dir="ltr">۰۲۱-۲۲۴۰۷۷۹۰</span>', 'شش شماره و همه به پشتیبانی')}
     ${stat('ایمیل', '<span class="lat" dir="ltr">info@2sarsod.com</span>', 'برای توضیح و مدرک')}
     ${stat('ساعت پشتیبانی', '۲۴ ساعته', 'همه‌ی روزهای هفته')}
-    ${stat('دفتر', 'اصفهان', 'خیابان رباط دوم، مجتمع پدیده، طبقه‌ی ۴، واحد ۴۰۱')}
+    ${stat('دفتر', 'تهران', 'زعفرانیه، مقدس اردبیلی، نبش خیابان کردوانی، پلاک ۳۷، واحد ۴ · کد پستی ۱۹۸۶۹۳۳۹۱۴')}
   </div>`,
   after: `
   <div class="grid grid--2 mt" style="margin-top:48px;align-items:start">
@@ -2129,13 +2129,13 @@ const contact = () => docPage('contact', {
       </form>
     </div>
     <div>
-      <div class="map-ph" role="img" aria-label="جای نقشه‌ی دفتر دوسر سود در اصفهان"><span class="pin" aria-hidden="true"></span>
-        <span style="margin-top:120px">اصفهان، خیابان رباط دوم، مجتمع پدیده</span></div>
+      <div class="map-ph" role="img" aria-label="جای نقشه‌ی دفتر دوسر سود در تهران"><span class="pin" aria-hidden="true"></span>
+        <span style="margin-top:120px">تهران، زعفرانیه، مقدس اردبیلی، نبش خیابان کردوانی</span></div>
       <div class="card mt">
         <h3 style="font-size:17px;margin-bottom:10px">نشانی دفتر</h3>
-        <p class="muted" style="line-height:2">اصفهان، خیابان رباط دوم، مجتمع پدیده، طبقه‌ی ۴، واحد ۴۰۱.<br>
+        <p class="muted" style="line-height:2">تهران، زعفرانیه، مقدس اردبیلی، نبش خیابان کردوانی، پلاک ۳۷، واحد ۴. کد پستی: ۱۹۸۶۹۳۳۹۱۴.<br>
         شرکت «کسب و کار ارزش آفرینی رشد و نوآوری». پیش از آمدن با ما تماس بگیرید تا مطمئن شوید کسی منتظر شماست.</p>
-        <p class="mt-s"><a class="link" dir="ltr" href="tel:+982182804980">۰۲۱-۸۲۸۰۴۹۸۰</a> تا ۸۴ ·
+        <p class="mt-s" style="line-height:2">تلفن‌ها: <a class="link" dir="ltr" href="tel:+982122407790">۰۲۱-۲۲۴۰۷۷۹۰</a> · <a class="link" dir="ltr" href="tel:+982182804980">۰۲۱-۸۲۸۰۴۹۸۰</a> · <a class="link" dir="ltr" href="tel:+982182804981">۰۲۱-۸۲۸۰۴۹۸۱</a> · <a class="link" dir="ltr" href="tel:+982182804982">۰۲۱-۸۲۸۰۴۹۸۲</a> · <a class="link" dir="ltr" href="tel:+982182804983">۰۲۱-۸۲۸۰۴۹۸۳</a> · <a class="link" dir="ltr" href="tel:+982182804984">۰۲۱-۸۲۸۰۴۹۸۴</a> ·
         <a class="link lat" dir="ltr" href="mailto:info@2sarsod.com">info@2sarsod.com</a></p>
       </div>
     </div>
@@ -2521,7 +2521,7 @@ ${hero('فرصت‌های شغلی', 'کارشناس پشتیبانی مشتری
         <li>گفت‌وگوی گرم و روشن با مشتری، با لحن «شما» و جمله‌های ساده.</li>
         <li>آشنایی با خرید آنلاین و کار با پنل‌های پشتیبانی.</li>
         <li>توانایی کار در شیفت، از جمله شیفت شب، در برنامه‌ی چرخشی تیم.</li>
-        <li>ساکن اصفهان یا آماده‌ی رفت‌وآمد به دفتر اصفهان.</li>
+        <li>ساکن تهران یا آماده‌ی رفت‌وآمد به دفتر تهران.</li>
       </ul>
       <h2>چه چیزی می‌گیرید؟</h2>
       <ul>
@@ -2627,7 +2627,7 @@ ${hero('اعتماد و مجوزها', 'نمادها و مجوزها', 'نماد
   <div class="grid grid--3 mb">
     ${seal('نماد اعتماد الکترونیکی', 'جای نماد اعتماد الکترونیکی برای دامنه‌ی 2sarsod.com این‌جا و در پایین همه‌ی صفحه‌های سایت است. با کلیک روی نماد، صفحه‌ی رسمی بررسی آن باز می‌شود.')}
     ${seal('نشان اتحادیه‌ی کسب‌وکارهای مجازی', 'جای نشان اتحادیه‌ی کشوری کسب‌وکارهای مجازی این‌جا و در پایین همه‌ی صفحه‌های سایت است تا عضویت و مجوز فعالیت فروشگاه را بررسی کنید.')}
-    ${seal('مجوزهای شرکت', 'دوسر سود متعلق به شرکت «کسب و کار ارزش آفرینی رشد و نوآوری» در اصفهان است. مشخصات ثبتی شرکت در همین صفحه و در صفحه‌ی درباره‌ی ما آمده است.')}
+    ${seal('مجوزهای شرکت', 'دوسر سود متعلق به شرکت «کسب و کار ارزش آفرینی رشد و نوآوری» در تهران است. مشخصات ثبتی شرکت در همین صفحه و در صفحه‌ی درباره‌ی ما آمده است.')}
   </div>
   <div class="c-grid">
     <article class="prose">
@@ -2637,10 +2637,11 @@ ${hero('اعتماد و مجوزها', 'نمادها و مجوزها', 'نماد
       <table>
         <tbody>
           <tr><th>نام شرکت</th><td>کسب و کار ارزش آفرینی رشد و نوآوری</td></tr>
-          <tr><th>شهر</th><td>اصفهان</td></tr>
-          <tr><th>نشانی دفتر</th><td>اصفهان، خیابان رباط دوم، مجتمع پدیده، طبقه‌ی ۴، واحد ۴۰۱</td></tr>
+          <tr><th>شهر</th><td>تهران</td></tr>
+          <tr><th>نشانی دفتر</th><td>تهران، زعفرانیه، مقدس اردبیلی، نبش خیابان کردوانی، پلاک ۳۷، واحد ۴</td></tr>
+          <tr><th>کد پستی</th><td>۱۹۸۶۹۳۳۹۱۴</td></tr>
           <tr><th>دامنه‌ی سایت</th><td><span class="lat" dir="ltr">2sarsod.com</span></td></tr>
-          <tr><th>تلفن پشتیبانی</th><td><span dir="ltr">۰۲۱-۸۲۸۰۴۹۸۰</span> تا ۸۴، شبانه‌روزی</td></tr>
+          <tr><th>تلفن پشتیبانی</th><td><a class="link" dir="ltr" href="tel:+982122407790">۰۲۱-۲۲۴۰۷۷۹۰</a> · <a class="link" dir="ltr" href="tel:+982182804980">۰۲۱-۸۲۸۰۴۹۸۰</a> · <a class="link" dir="ltr" href="tel:+982182804981">۰۲۱-۸۲۸۰۴۹۸۱</a> · <a class="link" dir="ltr" href="tel:+982182804982">۰۲۱-۸۲۸۰۴۹۸۲</a> · <a class="link" dir="ltr" href="tel:+982182804983">۰۲۱-۸۲۸۰۴۹۸۳</a> · <a class="link" dir="ltr" href="tel:+982182804984">۰۲۱-۸۲۸۰۴۹۸۴</a>، شبانه‌روزی</td></tr>
           <tr><th>ایمیل</th><td><span class="lat" dir="ltr">info@2sarsod.com</span></td></tr>
         </tbody>
       </table>
@@ -2673,7 +2674,7 @@ function errorPage({ title, code, head, text, actions, extra = '' }) {
     <p>${text}</p>
     ${extra}
     <div class="row">${actions}</div>
-    <p class="small muted" style="margin-top:26px">پشتیبانی ما ۲۴ ساعته پاسخ‌گوی شماست: <a class="link" dir="ltr" href="tel:+982182804980">۰۲۱-۸۲۸۰۴۹۸۰</a> تا ۸۴</p>
+    <p class="small muted" style="margin-top:26px">پشتیبانی ما ۲۴ ساعته پاسخ‌گوی شماست: <a class="link" dir="ltr" href="tel:+982122407790">۰۲۱-۲۲۴۰۷۷۹۰</a></p>
   </div></section>`;
   // eyebrow در وسط صفحه
   return bareShell({ title, body: body.replace('class="eyebrow"', 'class="eyebrow" style="justify-content:center"'), extraCss: CSS });
@@ -2710,7 +2711,7 @@ const maintenance = () => errorPage({
   extra: `<form data-demo-form data-toast="شماره‌تان ثبت شد؛ وقتی سایت برگشت خبرتان می‌کنیم." style="max-width:440px;margin:26px auto 0">
     ${field('mt-mobile', 'شماره‌ی موبایل برای خبر برگشت سایت', '<input class="input" id="mt-mobile" inputmode="tel" placeholder="۰۹۱۲ ـــ ـــ ـــ" style="text-align:center">')}
     <button class="btn btn--navy btn--block" type="submit">خبرم کنید</button></form>`,
-  actions: `<a class="btn btn--ghost" href="tel:+982182804980">تماس با پشتیبانی</a>`,
+  actions: `<a class="btn btn--ghost" href="tel:+982122407790">تماس با پشتیبانی</a>`,
 });
 
 const expiredLink = () => errorPage({

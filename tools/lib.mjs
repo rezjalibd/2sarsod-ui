@@ -5,7 +5,7 @@ let R = ''; // پیشوند مسیر نسبی تا ریشه‌ی پروژه، ب
 export const setRoot = r => { R = r; };
 export const root = () => R;
 // شماره‌ی نسخه‌ی دارایی‌ها: هر بار CSS یا JS عوض شد این را بالا ببر تا کش مرورگرها نسخه‌ی تازه بگیرند
-export const ASSET_V = '7';
+export const ASSET_V = '8';
 export const url = p => R + p.replace(/^\//, '');
 export const img = name => R + 'assets/img/' + name;
 
@@ -220,7 +220,8 @@ export function footer({ mfooter = true } = {}) {
       <img src="${R}assets/logo/2sarsoud-logo-white.svg" alt="دوسر سود" width="120" height="45" loading="lazy">
       <p>بازار آنلاین کالای خانه و جهیزیه، از چند فروشنده، با امکان خرید اقساطی.</p>
       <ul class="footer__contact">
-        <li>تلفن پشتیبانی: <a href="tel:+982182804980" dir="ltr">۰۲۱-۸۲۸۰۴۹۸۰</a> تا <a href="tel:+982182804984" dir="ltr">۸۴</a></li>
+        <li>نشانی: تهران، زعفرانیه، مقدس اردبیلی، نبش خیابان کردوانی، پلاک ۳۷، واحد ۴ · کد پستی ۱۹۸۶۹۳۳۹۱۴</li>
+        <li>تلفن‌ها: <a class="link" dir="ltr" href="tel:+982122407790">۰۲۱-۲۲۴۰۷۷۹۰</a> · <a class="link" dir="ltr" href="tel:+982182804980">۰۲۱-۸۲۸۰۴۹۸۰</a> · <a class="link" dir="ltr" href="tel:+982182804981">۰۲۱-۸۲۸۰۴۹۸۱</a> · <a class="link" dir="ltr" href="tel:+982182804982">۰۲۱-۸۲۸۰۴۹۸۲</a> · <a class="link" dir="ltr" href="tel:+982182804983">۰۲۱-۸۲۸۰۴۹۸۳</a> · <a class="link" dir="ltr" href="tel:+982182804984">۰۲۱-۸۲۸۰۴۹۸۴</a></li>
         <li>ایمیل: <a href="mailto:info@2sarsod.com" dir="ltr" class="lat">info@2sarsod.com</a></li>
         <li>شبکه‌های اجتماعی: <span dir="ltr" class="lat">@2sarsod</span></li>
       </ul>
@@ -260,10 +261,10 @@ export function footer({ mfooter = true } = {}) {
   </div>
 </footer>
 ${mfooter ? `<div class="mfooter">
-  <a class="mfooter__support" href="tel:+982182804980">
+  <a class="mfooter__support" href="tel:+982122407790">
     <span class="mfooter__support-ic">${icon('phone')}</span>
     <span><strong>پشتیبانی ۲۴ ساعته</strong><small>هر ساعت از شبانه‌روز پاسخ‌گوی شما هستیم</small></span>
-    <span class="mfooter__phone" dir="ltr">۰۲۱-۸۲۸۰۴۹۸۰</span>
+    <span class="mfooter__phone" dir="ltr">۰۲۱-۲۲۴۰۷۷۹۰</span>
   </a>
   <nav class="mfooter__links" aria-label="پیوندهای مهم">
     <a href="${url('shipping/')}">ارسال و تحویل</a>
