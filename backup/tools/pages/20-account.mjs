@@ -638,7 +638,7 @@ function tickets() {
     <div class="row row--between"><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy)"><a href="#ticket-thread">${t}</a></strong>${badge(status, kind)}</div>
     <p class="small muted mt-s">شماره‌ی پیگیری: <span class="lat" dir="ltr">${id}</span> · ${when}</p></article>`;
   const body = `${head('تیکت و پشتیبانی', 'پشتیبانی دوسر سود شبانه‌روزی و همه‌ی روزهای هفته پاسخ‌گوی شماست: تلفن، گفت‌وگوی آنلاین و تیکت.')}
-  <div class="alert alert--ok mb"><span>${icon('phone')} <strong>اگر عجله دارید</strong> با <a class="link" href="tel:+982122407790">۰۲۱-۲۲۴۰۷۷۹۰</a> تماس بگیرید؛ هر ساعت از شبانه‌روز پاسخ می‌دهیم.</span></div>
+  <div class="alert alert--ok mb"><span>${icon('phone')} <strong>اگر عجله دارید</strong> با <a class="link" href="tel:+982182802984">۰۲۱ ۸۲۸۰ ۲۹۸۴</a> تماس بگیرید؛ هر ساعت از شبانه‌روز پاسخ می‌دهیم.</span></div>
   <div class="grid grid--2">
     <div>
       <h2 style="font-size:18px;margin-bottom:14px">تیکت‌های شما</h2>
