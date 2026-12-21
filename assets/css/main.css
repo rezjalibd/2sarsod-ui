@@ -253,6 +253,15 @@ input[type=range]{width:100%;accent-color:var(--navy);cursor:pointer;height:28px
 .footer__contact{margin-top:18px;display:grid;gap:6px}
 .footer__contact a{color:#fff}
 .footer__contact a:hover{text-decoration:underline}
+.socials{display:flex;flex-wrap:wrap;gap:8px}
+.social{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:6px 10px;border:1px solid var(--line);border-radius:20px;color:inherit;background:transparent}
+.social .ic{width:17px;height:17px;flex:none}
+.social:hover{border-color:var(--orange);color:var(--orange)}
+.socials--footer{margin-top:12px}
+.socials--footer .social{border-color:rgba(255,255,255,.35);color:#fff}
+.socials--footer .social:hover{border-color:var(--orange);color:#fff;background:rgba(245,73,39,.18)}
+.socials--mfooter{margin:14px 0 4px}
+.socials--card .social{background:#fff}
 .footer__col{display:flex;flex-direction:column;gap:10px}
 .footer__col h3{color:#fff;font-size:16px;margin-bottom:6px}
 .footer__col a{color:#C9D6E8;cursor:pointer}
