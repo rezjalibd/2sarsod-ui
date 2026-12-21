@@ -5,7 +5,7 @@ let R = ''; // پیشوند مسیر نسبی تا ریشه‌ی پروژه، ب
 export const setRoot = r => { R = r; };
 export const root = () => R;
 // شماره‌ی نسخه‌ی دارایی‌ها: هر بار CSS یا JS عوض شد این را بالا ببر تا کش مرورگرها نسخه‌ی تازه بگیرند
-export const ASSET_V = '9';
+export const ASSET_V = '10';
 export const url = p => R + p.replace(/^\//, '');
 export const img = name => R + 'assets/img/' + name;
 
@@ -289,7 +289,7 @@ ${mfooter ? `<div class="mfooter">
   <a class="mfooter__support" href="tel:+982182802984">
     <span class="mfooter__support-ic">${icon('phone')}</span>
     <span><strong>پشتیبانی ۲۴ ساعته</strong><small>هر ساعت از شبانه‌روز پاسخ‌گوی شما هستیم</small></span>
-    <span class="mfooter__phone" dir="ltr">۰۲۱ ۸۲۸۰ ۲۹۸۴</span>
+    <span class="mfooter__phone" dir="rtl">۰۲۱۸۲۸۰۲۹۸۰ تا ۸۴</span>
   </a>
   <nav class="mfooter__links" aria-label="پیوندهای مهم">
     <a href="${url('shipping/')}">ارسال و تحویل</a>
