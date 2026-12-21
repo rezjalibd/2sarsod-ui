@@ -347,7 +347,7 @@ function verificationStatus() {
           <form data-demo-form data-toast="مدرک تازه‌تان دریافت شد و برای بررسی رفت." class="mt">
             <button class="btn btn--primary btn--block" type="submit">فرستادن مدرک تازه</button></form>`)}
         ${alertBox('ok', 'در این مدت می‌توانید وارد پنل شوید، دوره‌ی آشنایی فروشندگان را بگذرانید و پیش‌نویس کالاهایتان را آماده کنید.')}
-        ${card('کمک می‌خواهید؟', `<p class="muted" style="line-height:1.95">پشتیبانی فروشندگان شبانه‌روزی پاسخ‌گوی شماست: تلفن <strong class="num">۰۲۱-۲۲۴۰۷۷۹۰</strong>، گفت‌وگوی آنلاین و تیکت داخل پنل.</p>
+        ${card('کمک می‌خواهید؟', `<p class="muted" style="line-height:1.95">پشتیبانی فروشندگان شبانه‌روزی پاسخ‌گوی شماست: تلفن <strong class="num">۰۲۱ ۸۲۸۰ ۲۹۸۴</strong>، گفت‌وگوی آنلاین و تیکت داخل پنل.</p>
           <a class="btn btn--navy mt-s" href="${url('seller/support/')}">رفتن به پشتیبانی</a>`)}
       </div>
     </div>
@@ -1068,7 +1068,7 @@ function invoicePrint() {
         ${moneyLine('مبلغ خالص فروشنده', toman(total - commission))}
       </div>
       <hr class="divider">
-      <p class="small muted" style="line-height:1.95">خریدار تا ۷ روز پس از تحویل می‌تواند درخواست مرجوعی ثبت کند. پشتیبانی دوسر سود شبانه‌روزی پاسخ‌گوست: تلفن ۰۲۱-۲۲۴۰۷۷۹۰. این فاکتور نمونه‌ی نسخه‌ی بررسی طراحی است و داده‌های آن نمونه‌اند.</p>
+      <p class="small muted" style="line-height:1.95">خریدار تا ۷ روز پس از تحویل می‌تواند درخواست مرجوعی ثبت کند. پشتیبانی دوسر سود شبانه‌روزی پاسخ‌گوست: تلفن ۰۲۱ ۸۲۸۰ ۲۹۸۴. این فاکتور نمونه‌ی نسخه‌ی بررسی طراحی است و داده‌های آن نمونه‌اند.</p>
       <div class="row row--between mt" style="align-items:flex-end">
         <span class="small muted">مهر و امضای فروشنده</span>
         <span class="small muted" dir="ltr">2sarsod.com</span>
@@ -1663,7 +1663,7 @@ function support() {
   <div class="grid grid--4 mb">
     ${statCard('تیکت باز', fa(1), 'در حال بررسی کارشناس مالی')}
     ${statCard('پاسخ‌داده‌شده', fa(1), 'منتظر خواندن شما')}
-    ${statCard('پشتیبانی تلفنی', '۰۲۱-۲۲۴۰۷۷۹۰', 'شبانه‌روزی')}
+    ${statCard('پشتیبانی تلفنی', '۰۲۱ ۸۲۸۰ ۲۹۸۴', 'شبانه‌روزی')}
     ${statCard('گفت‌وگوی آنلاین', 'همین حالا', 'از داخل پنل فروشنده')}
   </div>
   <div style="${COLS}" class="mb">
@@ -1681,7 +1681,7 @@ function support() {
       </form>`)}
     <div style="display:grid;gap:20px">
       ${card('راه‌های تماس با پشتیبانی', `<ul class="muted" style="display:grid;gap:12px;line-height:1.95;font-size:14.5px">
-        <li>${icon('phone')} تلفن: <strong class="num">۰۲۱-۲۲۴۰۷۷۹۰</strong></li>
+        <li>${icon('phone')} تلفن: <strong class="num">۰۲۱ ۸۲۸۰ ۲۹۸۴</strong></li>
         <li>${icon('msg')} گفت‌وگوی آنلاین داخل پنل، شبانه‌روزی</li>
         <li>${icon('mail')} ایمیل: <span dir="ltr">info@2sarsod.com</span></li>
         <li>${icon('book')} مرکز راهنما و آکادمی فروشندگان، با جست‌وجو</li></ul>

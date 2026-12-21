@@ -188,7 +188,7 @@ const trustRow = `<ul class="b-trust">
   <li>${icon('refresh')}<strong>۷ روز مهلت بازگشت</strong><span>تا ۷ روز بعد از تحویل می‌توانید درخواست بازگشت بدهید.</span></li>
   <li>${icon('truck')}<strong>ارسال بالای ۵ میلیون رایگان</strong><span>زیر این مبلغ، هزینه‌ی ارسال پس‌کرایه است.</span></li>
   <li>${icon('card')}<strong>خرید اقساطی</strong><span>با بانک تجارت، بانک مهر، دیجی‌پی و تارا.</span></li>
-  <li>${icon('phone')}<strong>پشتیبانی ۲۴ ساعته</strong><span>تلفن ۰۲۱-۲۲۴۰۷۷۹۰، هر روز هفته.</span></li>
+  <li>${icon('phone')}<strong>پشتیبانی ۲۴ ساعته</strong><span>تلفن ۰۲۱ ۸۲۸۰ ۲۹۸۴، هر روز هفته.</span></li>
 </ul>`;
 
 const acc = (items, openFirst = true) => `<div class="acc">${items.map(([q, a], i) => `
@@ -458,7 +458,7 @@ function search() {
       ${['یخچال دوقلو', 'یخچال اسنوا', 'فریزر', 'یخچال ساید بای ساید'].map(t =>
         `<a class="chip" href="${url('search/')}?q=${encodeURIComponent(t)}">${t}</a>`).join('')}</div>`,
     list, count: 46, pageClass: 'b-archive b-search', extraScripts: SEARCH_JS,
-    note: 'کالای موردنظرتان را پیدا نکردید؟ با پشتیبانی ۲۴ ساعته در میان بگذارید تا راهنمایی‌تان کنیم: ۰۲۱-۲۲۴۰۷۷۹۰.',
+    note: 'کالای موردنظرتان را پیدا نکردید؟ با پشتیبانی ۲۴ ساعته در میان بگذارید تا راهنمایی‌تان کنیم: ۰۲۱ ۸۲۸۰ ۲۹۸۴.',
   });
 }
 
@@ -661,7 +661,7 @@ function jahizieh() {
         <ul class="small muted" style="display:grid;gap:8px">
           <li>${icon('refresh')} ۷ روز مهلت بازگشت هر قلم بعد از تحویل</li>
           <li>${icon('star')} با هر ۱۰۰ هزار تومان خرید، ۱ امتیاز باشگاه</li>
-          <li>${icon('phone')} پشتیبانی ۲۴ ساعته: ۰۲۱-۲۲۴۰۷۷۹۰</li>
+          <li>${icon('phone')} پشتیبانی ۲۴ ساعته: ۰۲۱ ۸۲۸۰ ۲۹۸۴</li>
         </ul>
       </aside>
     </div>
@@ -780,7 +780,7 @@ function cart() {
         <ul class="small muted" style="display:grid;gap:8px">
           <li>${icon('refresh')} ۷ روز مهلت بازگشت بعد از تحویل</li>
           <li>${icon('shield')} پرداخت امن از درگاه بانکی</li>
-          <li>${icon('phone')} پشتیبانی ۲۴ ساعته: ۰۲۱-۲۲۴۰۷۷۹۰</li>
+          <li>${icon('phone')} پشتیبانی ۲۴ ساعته: ۰۲۱ ۸۲۸۰ ۲۹۸۴</li>
         </ul>
       </aside>
     </div>
@@ -1006,7 +1006,7 @@ function checkout() {
         <ul class="small muted" style="display:grid;gap:8px">
           <li>${icon('shield')} پرداخت امن و سفارش قطعی پس از تأیید پرداخت</li>
           <li>${icon('refresh')} ۷ روز مهلت بازگشت بعد از تحویل</li>
-          <li>${icon('phone')} پشتیبانی ۲۴ ساعته: ۰۲۱-۲۲۴۰۷۷۹۰</li>
+          <li>${icon('phone')} پشتیبانی ۲۴ ساعته: ۰۲۱ ۸۲۸۰ ۲۹۸۴</li>
         </ul>
       </aside>
     </div>
@@ -1102,7 +1102,7 @@ function paymentResult(kind) {
           <a class="btn btn--primary" href="${url('track-order/')}">پیگیری سفارش</a>
           <a class="btn btn--line" href="${url('account/orders/')}">سفارش‌های من</a>
         </div>`}
-        <p class="small muted mt">پرسشی دارید؟ پشتیبانی ۲۴ ساعته پاسخ‌گوی شماست: ۰۲۱-۲۲۴۰۷۷۹۰</p>
+        <p class="small muted mt">پرسشی دارید؟ پشتیبانی ۲۴ ساعته پاسخ‌گوی شماست: ۰۲۱ ۸۲۸۰ ۲۹۸۴</p>
       </div>
     </div>
   </div></section>`;
@@ -1223,7 +1223,7 @@ function trackOrder() {
         </form>
         <hr class="divider">
         <p class="small muted">حساب کاربری دارید؟ در <a class="link" href="${url('account/orders/')}">سفارش‌های من</a> جزئیات کامل هر سفارش و مرسوله را می‌بینید.</p>
-        <p class="small muted mt-s">پشتیبانی ۲۴ ساعته: ۰۲۱-۲۲۴۰۷۷۹۰</p>
+        <p class="small muted mt-s">پشتیبانی ۲۴ ساعته: ۰۲۱ ۸۲۸۰ ۲۹۸۴</p>
       </div>
       <div class="card" aria-label="نمونه‌ی نتیجه‌ی پیگیری">
         <div class="row row--between">

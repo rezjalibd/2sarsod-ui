@@ -2,7 +2,7 @@
 // متن ۱۱ صفحه‌ی اول از فایل‌های ورد محتوای وب‌سایت آمده است (عین متن، بدون باکس بازبینی و کپشن عکس).
 // تنها تغییرها: عددهای باشگاه با تصمیم تازه‌ی رضا (هر ۱۰۰ هزار تومان یک امتیاز، سقف ۵٬۰۰۰)،
 // شماره تلفن با رقم فارسی و حذف خط تیره‌ی بلند.
-import { shell, bareShell, url, img, icon, eyebrow, crumbs, productGrid, postCard, emptyState, badge, motif } from '../lib.mjs';
+import { shell, bareShell, url, img, icon, eyebrow, crumbs, productGrid, postCard, emptyState, badge, motif, socialLinks } from '../lib.mjs';
 import { PRODUCTS, POSTS, fa, toman, sellerById } from '../data.mjs';
 import { PAGES, GROUPS } from '../registry.mjs';
 
@@ -158,7 +158,7 @@ const DOCS = {
   ],
   [
    "b",
-   "تلفن: ۰۲۱-۲۲۴۰۷۷۹۰"
+   "تلفن: ۰۲۱ ۸۲۸۰ ۲۹۸۴"
   ],
   [
    "b",
@@ -392,7 +392,7 @@ const DOCS = {
   ],
   [
    "b",
-   "تلفن: ۰۲۱-۲۲۴۰۷۷۹۰"
+   "تلفن: ۰۲۱ ۸۲۸۰ ۲۹۸۴"
   ],
   [
    "b",
@@ -610,7 +610,7 @@ const DOCS = {
   ],
   [
    "b",
-   "تلفن پشتیبانی: ۰۲۱-۲۲۴۰۷۷۹۰"
+   "تلفن پشتیبانی: ۰۲۱ ۸۲۸۰ ۲۹۸۴"
   ]
  ],
  "privacy": [
@@ -756,7 +756,7 @@ const DOCS = {
   ],
   [
    "b",
-   "تلفن: ۰۲۱-۲۲۴۰۷۷۹۰"
+   "تلفن: ۰۲۱ ۸۲۸۰ ۲۹۸۴"
   ]
  ],
  "shipping": [
@@ -854,7 +854,7 @@ const DOCS = {
   ],
   [
    "b",
-   "تلفن پشتیبانی: ۰۲۱-۲۲۴۰۷۷۹۰"
+   "تلفن پشتیبانی: ۰۲۱ ۸۲۸۰ ۲۹۸۴"
   ],
   [
    "h",
@@ -984,7 +984,7 @@ const DOCS = {
   ],
   [
    "b",
-   "تلفن: ۰۲۱-۲۲۴۰۷۷۹۰"
+   "تلفن: ۰۲۱ ۸۲۸۰ ۲۹۸۴"
   ]
  ],
  "instalments": [
@@ -1230,7 +1230,7 @@ const DOCS = {
   ],
   [
    "b",
-   "تلفن: ۰۲۱-۲۲۴۰۷۷۹۰"
+   "تلفن: ۰۲۱ ۸۲۸۰ ۲۹۸۴"
   ]
  ],
  "faq": [
@@ -1444,7 +1444,7 @@ const DOCS = {
   ],
   [
    "p",
-   "پشتیبانی ما ۲۴ ساعته است: تلفن، گفت‌وگو و تیکت. تلفن: ۰۲۱-۲۲۴۰۷۷۹۰. ایمیل: info@2sarsod.com."
+   "پشتیبانی ما ۲۴ ساعته است: تلفن، گفت‌وگو و تیکت. تلفن: ۰۲۱ ۸۲۸۰ ۲۹۸۴. ایمیل: info@2sarsod.com."
   ],
   [
    "q",
@@ -1486,7 +1486,7 @@ const DOCS = {
   ],
   [
    "b",
-   "تلفن پشتیبانی: ۰۲۱-۲۲۴۰۷۷۹۰"
+   "تلفن پشتیبانی: ۰۲۱ ۸۲۸۰ ۲۹۸۴"
   ],
   [
    "b",
@@ -1606,7 +1606,19 @@ const DOCS = {
   ],
   [
    "li",
-   "بله"
+   "واتساپ"
+  ],
+  [
+   "li",
+   "ایکس"
+  ],
+  [
+   "li",
+   "یوتیوب"
+  ],
+  [
+   "li",
+   "آپارات"
   ],
   [
    "li",
@@ -1614,11 +1626,11 @@ const DOCS = {
   ],
   [
    "li",
-   "روبیکا"
+   "بله"
   ],
   [
    "li",
-   "توییتر (ایکس)"
+   "روبیکا"
   ],
   [
    "p",
@@ -1849,7 +1861,7 @@ const DOCS = {
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const rich = s => esc(s)
-  .replace(/۰۲۱-۲۲۴۰۷۷۹۰/g, '<a class="link" dir="ltr" href="tel:+982122407790">۰۲۱-۲۲۴۰۷۷۹۰</a>')
+  .replace(/۰۲۱ ۸۲۸۰ ۲۹۸۴/g, '<a class="link" dir="ltr" href="tel:+982182802984">۰۲۱ ۸۲۸۰ ۲۹۸۴</a>')
   .replace(/info@2sarsod\.com/g, '<a class="link lat" dir="ltr" href="mailto:info@2sarsod.com">info@2sarsod.com</a>')
   .replace(/(^|\s)2sarsod\.com/g, '$1<span class="lat" dir="ltr">2sarsod.com</span>')
   .replace(/(^|\s)2sarsod(?=[\s،.؛:]|$)/g, '$1<span class="lat" dir="ltr">2sarsod</span>');
@@ -1935,7 +1947,7 @@ const cta = (title, text, btn, href, btn2, href2) => `
 const supportCard = () => `<div class="card c-support">
   <h3>پرسشی دارید؟</h3>
   <p class="small muted" style="line-height:1.95">پشتیبانی ما ۲۴ ساعته و همه‌ی روزهای هفته پاسخ‌گوی شماست: تلفن، گفت‌وگوی آنلاین و تیکت.</p>
-  <p class="mt-s"><a class="link" dir="ltr" href="tel:+982122407790">۰۲۱-۲۲۴۰۷۷۹۰</a></p>
+  <p class="mt-s"><a class="link" dir="ltr" href="tel:+982182802984">۰۲۱ ۸۲۸۰ ۲۹۸۴</a></p>
   <p class="mt-s"><a class="link" href="${url('contact/')}">راه‌های تماس با ما</a></p>
 </div>`;
 
@@ -2107,7 +2119,7 @@ const contact = () => docPage('contact', {
   image: 'room-6.webp', imageAlt: 'فضای روشن یک خانه',
   related: [['پرسش‌های پرتکرار', 'faq/'], ['پیگیری سفارش', 'track-order/'], ['درباره‌ی دوسر سود', 'about/']],
   before: `<div class="fact-row">
-    ${stat('تلفن پشتیبانی', '<span dir="ltr">۰۲۱-۲۲۴۰۷۷۹۰</span>', 'شش شماره و همه به پشتیبانی')}
+    ${stat('تلفن پشتیبانی', '<span dir="ltr">۰۲۱ ۸۲۸۰ ۲۹۸۴</span>', 'شش شماره و همه به پشتیبانی')}
     ${stat('ایمیل', '<span class="lat" dir="ltr">info@2sarsod.com</span>', 'برای توضیح و مدرک')}
     ${stat('ساعت پشتیبانی', '۲۴ ساعته', 'همه‌ی روزهای هفته')}
     ${stat('دفتر', 'تهران', 'زعفرانیه، مقدس اردبیلی، نبش خیابان کردوانی، پلاک ۳۷، واحد ۴ · کد پستی ۱۹۸۶۹۳۳۹۱۴')}
@@ -2135,8 +2147,13 @@ const contact = () => docPage('contact', {
         <h3 style="font-size:17px;margin-bottom:10px">نشانی دفتر</h3>
         <p class="muted" style="line-height:2">تهران، زعفرانیه، مقدس اردبیلی، نبش خیابان کردوانی، پلاک ۳۷، واحد ۴. کد پستی: ۱۹۸۶۹۳۳۹۱۴.<br>
         شرکت «کسب و کار ارزش آفرینی رشد و نوآوری». پیش از آمدن با ما تماس بگیرید تا مطمئن شوید کسی منتظر شماست.</p>
-        <p class="mt-s" style="line-height:2">تلفن‌ها: <a class="link" dir="ltr" href="tel:+982122407790">۰۲۱-۲۲۴۰۷۷۹۰</a> · <a class="link" dir="ltr" href="tel:+982182804980">۰۲۱-۸۲۸۰۴۹۸۰</a> · <a class="link" dir="ltr" href="tel:+982182804981">۰۲۱-۸۲۸۰۴۹۸۱</a> · <a class="link" dir="ltr" href="tel:+982182804982">۰۲۱-۸۲۸۰۴۹۸۲</a> · <a class="link" dir="ltr" href="tel:+982182804983">۰۲۱-۸۲۸۰۴۹۸۳</a> · <a class="link" dir="ltr" href="tel:+982182804984">۰۲۱-۸۲۸۰۴۹۸۴</a> ·
+        <p class="mt-s" style="line-height:2">تلفن‌ها: <a class="link" dir="ltr" href="tel:+982122407790">۰۲۱-۲۲۴۰۷۷۹۰</a> · <a class="link" dir="ltr" href="tel:+982182802980">۰۲۱-۸۲۸۰۲۹۸۰</a> · <a class="link" dir="ltr" href="tel:+982182802981">۰۲۱-۸۲۸۰۲۹۸۱</a> · <a class="link" dir="ltr" href="tel:+982182802982">۰۲۱-۸۲۸۰۲۹۸۲</a> · <a class="link" dir="ltr" href="tel:+982182802983">۰۲۱-۸۲۸۰۲۹۸۳</a> · <a class="link" dir="ltr" href="tel:+982182802984">۰۲۱-۸۲۸۰۲۹۸۴</a> ·
         <a class="link lat" dir="ltr" href="mailto:info@2sarsod.com">info@2sarsod.com</a></p>
+      </div>
+      <div class="card mt">
+        <h3 style="font-size:17px;margin-bottom:6px">شبکه‌های اجتماعی</h3>
+        <p class="muted small mb">در همه‌ی شبکه‌ها با نام <span dir="ltr" class="lat">@2sarsod</span> هستیم؛ واتساپ با شماره‌ی ۰۲۱ ۸۲۸۰ ۲۹۸۴.</p>
+        ${socialLinks('socials--card')}
       </div>
     </div>
   </div>`,
@@ -2641,7 +2658,7 @@ ${hero('اعتماد و مجوزها', 'نمادها و مجوزها', 'نماد
           <tr><th>نشانی دفتر</th><td>تهران، زعفرانیه، مقدس اردبیلی، نبش خیابان کردوانی، پلاک ۳۷، واحد ۴</td></tr>
           <tr><th>کد پستی</th><td>۱۹۸۶۹۳۳۹۱۴</td></tr>
           <tr><th>دامنه‌ی سایت</th><td><span class="lat" dir="ltr">2sarsod.com</span></td></tr>
-          <tr><th>تلفن پشتیبانی</th><td><a class="link" dir="ltr" href="tel:+982122407790">۰۲۱-۲۲۴۰۷۷۹۰</a> · <a class="link" dir="ltr" href="tel:+982182804980">۰۲۱-۸۲۸۰۴۹۸۰</a> · <a class="link" dir="ltr" href="tel:+982182804981">۰۲۱-۸۲۸۰۴۹۸۱</a> · <a class="link" dir="ltr" href="tel:+982182804982">۰۲۱-۸۲۸۰۴۹۸۲</a> · <a class="link" dir="ltr" href="tel:+982182804983">۰۲۱-۸۲۸۰۴۹۸۳</a> · <a class="link" dir="ltr" href="tel:+982182804984">۰۲۱-۸۲۸۰۴۹۸۴</a>، شبانه‌روزی</td></tr>
+          <tr><th>تلفن پشتیبانی</th><td><a class="link" dir="ltr" href="tel:+982122407790">۰۲۱-۲۲۴۰۷۷۹۰</a> · <a class="link" dir="ltr" href="tel:+982182802980">۰۲۱-۸۲۸۰۲۹۸۰</a> · <a class="link" dir="ltr" href="tel:+982182802981">۰۲۱-۸۲۸۰۲۹۸۱</a> · <a class="link" dir="ltr" href="tel:+982182802982">۰۲۱-۸۲۸۰۲۹۸۲</a> · <a class="link" dir="ltr" href="tel:+982182802983">۰۲۱-۸۲۸۰۲۹۸۳</a> · <a class="link" dir="ltr" href="tel:+982182802984">۰۲۱-۸۲۸۰۲۹۸۴</a>، شبانه‌روزی</td></tr>
           <tr><th>ایمیل</th><td><span class="lat" dir="ltr">info@2sarsod.com</span></td></tr>
         </tbody>
       </table>
@@ -2674,7 +2691,7 @@ function errorPage({ title, code, head, text, actions, extra = '' }) {
     <p>${text}</p>
     ${extra}
     <div class="row">${actions}</div>
-    <p class="small muted" style="margin-top:26px">پشتیبانی ما ۲۴ ساعته پاسخ‌گوی شماست: <a class="link" dir="ltr" href="tel:+982122407790">۰۲۱-۲۲۴۰۷۷۹۰</a></p>
+    <p class="small muted" style="margin-top:26px">پشتیبانی ما ۲۴ ساعته پاسخ‌گوی شماست: <a class="link" dir="ltr" href="tel:+982182802984">۰۲۱ ۸۲۸۰ ۲۹۸۴</a></p>
   </div></section>`;
   // eyebrow در وسط صفحه
   return bareShell({ title, body: body.replace('class="eyebrow"', 'class="eyebrow" style="justify-content:center"'), extraCss: CSS });
@@ -2711,7 +2728,7 @@ const maintenance = () => errorPage({
   extra: `<form data-demo-form data-toast="شماره‌تان ثبت شد؛ وقتی سایت برگشت خبرتان می‌کنیم." style="max-width:440px;margin:26px auto 0">
     ${field('mt-mobile', 'شماره‌ی موبایل برای خبر برگشت سایت', '<input class="input" id="mt-mobile" inputmode="tel" placeholder="۰۹۱۲ ـــ ـــ ـــ" style="text-align:center">')}
     <button class="btn btn--navy btn--block" type="submit">خبرم کنید</button></form>`,
-  actions: `<a class="btn btn--ghost" href="tel:+982122407790">تماس با پشتیبانی</a>`,
+  actions: `<a class="btn btn--ghost" href="tel:+982182802984">تماس با پشتیبانی</a>`,
 });
 
 const expiredLink = () => errorPage({
