@@ -5,7 +5,7 @@ let R = ''; // پیشوند مسیر نسبی تا ریشه‌ی پروژه، ب
 export const setRoot = r => { R = r; };
 export const root = () => R;
 // شماره‌ی نسخه‌ی دارایی‌ها: هر بار CSS یا JS عوض شد این را بالا ببر تا کش مرورگرها نسخه‌ی تازه بگیرند
-export const ASSET_V = '10';
+export const ASSET_V = '11';
 export const url = p => R + p.replace(/^\//, '');
 export const img = name => R + 'assets/img/' + name;
 
@@ -60,7 +60,6 @@ const ICONS = {
   back:'<path d="M9 5l7 7-7 7"/>',
   more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
   instagram:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/>',
-  telegram:'<path d="M21 4L3.5 11.2l5.6 2.1L11 19l3-3.4 4.6 3.4z"/><path d="M9.1 13.3L18 6.5"/>',
   whatsapp:'<path d="M12 3.5a8.5 8.5 0 00-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1012 3.5z"/><path d="M9 8.5c.3 3.2 3.3 6.2 6.5 6.5l1-2-2.5-1-1 .8a6.6 6.6 0 01-2.3-2.3l.8-1-1-2.5z"/>',
   xlogo:'<path d="M4 4l16 16M20 4L4 20"/>',
   youtube:'<rect x="2.5" y="6" width="19" height="12.5" rx="3.5"/><path d="M10.5 9.8l4.5 2.5-4.5 2.5z"/>',
@@ -73,19 +72,37 @@ export const icon = (name, cls='') =>
   `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||''}</svg>`;
 
 
-/* شبکه‌های اجتماعی دوسر سود؛ نام کاربری همه 2sarsod و واتساپ با شماره‌ی پیش‌فرض */
+/* شبکه‌های اجتماعی نهایی دوسر سود (۱۴۰۵-۱۰-۰۲): دو صفحه‌ی اینستاگرام، واتساپ فقط پاسخگو و بدون شماره */
 export const SOCIALS = [
-  ['instagram','اینستاگرام','https://instagram.com/2sarsod'],
-  ['telegram','تلگرام','https://t.me/2sarsod'],
-  ['whatsapp','واتساپ','https://wa.me/982182802984'],
-  ['xlogo','ایکس','https://x.com/2sarsod'],
-  ['youtube','یوتیوب','https://youtube.com/@2sarsod'],
-  ['aparat','آپارات','https://aparat.com/2sarsod'],
-  ['eitaa','ایتا','https://eitaa.com/2sarsod'],
-  ['bale','بله','https://ble.ir/2sarsod'],
-  ['rubika','روبیکا','https://rubika.ir/2sarsod'],
+  ['instagram','اینستاگرام خریداران','https://instagram.com/2sarsod_shop','@2sarsod_shop'],
+  ['instagram','اینستاگرام فروشندگان','https://instagram.com/2sarsod_seller','@2sarsod_seller'],
+  ['whatsapp','واتساپ (فقط پاسخگو)','','@2sarsod'],
+  ['eitaa','ایتا','https://eitaa.com/dosarsod','@dosarsod'],
+  ['rubika','روبیکا','https://rubika.ir/dosarsod','@dosarsod'],
+  ['bale','بله','https://ble.ir/dosarsod','@dosarsod'],
+  ['xlogo','ایکس','https://x.com/2sarsod','@2sarsod'],
+  ['youtube','یوتیوب','https://youtube.com/@2sarsod','@2sarsod'],
+  ['aparat','آپارات','https://aparat.com/2Sarsod','@2Sarsod'],
 ];
-export const socialLinks = (cls='') => `<nav class="socials ${cls}" aria-label="شبکه‌های اجتماعی دوسر سود">${SOCIALS.map(([ic,name,href])=>`<a class="social" href="${href}" target="_blank" rel="noopener" aria-label="${name} دوسر سود">${icon(ic)}<span>${name}</span></a>`).join('')}</nav>`;
+export const socialLinks = (cls='') => `<nav class="socials ${cls}" aria-label="شبکه‌های اجتماعی دوسر سود">${SOCIALS.map(([ic,name,href,handle])=> href
+  ? `<a class="social" href="${href}" target="_blank" rel="noopener" aria-label="${name} دوسر سود، ${handle}">${icon(ic)}<span>${name}</span><span class="lat" dir="ltr">${handle}</span></a>`
+  : `<span class="social" aria-label="${name} دوسر سود، ${handle}">${icon(ic)}<span>${name}</span><span class="lat" dir="ltr">${handle}</span></span>`).join('')}</nav>`;
+
+/* سوت نقره: متن ثابت و یکدست در باشگاه، کیف پول و صفحه‌ی سوت نقره */
+export const SILVER = {
+  earn: 'با هر خرید، هر فروش، دعوت از یک کاربر تازه و هر ورود به حساب، ۱ سوت نقره می‌گیرید.',
+  rate: 'هر ۱٬۰۰۰ سوت، ۱ گرم نقره است.',
+  card: 'سوت‌های جمع‌شده به کارت نقره‌ی یک‌گرمی تبدیل می‌شود و در کیف پول نقره‌ی شما می‌نشیند.',
+  wallet: 'در کیف پول نقره، کارت‌های نقره‌تان را نگه می‌دارید و می‌بینید و مدیریت می‌کنید.',
+  pickup: 'کارت نقره را می‌توانید از نمایندگی‌های معرفی‌شده، فیزیکی تحویل بگیرید.',
+  sell: 'می‌توانید نقره‌تان را به خود پلتفرم بفروشید تا مبلغش در کیف پولتان بنشیند.',
+  fee: 'کارمزد فروش نقره ۱۰٪ است اگر ارزش آن در کیف پولتان بماند و ۱۵٪ است اگر آن را نقد بگیرید.',
+};
+export const silverBlock = (cls='') => `<div class="silver-block ${cls}">
+  <p>${SILVER.earn} ${SILVER.rate}</p>
+  <p>${SILVER.card} ${SILVER.wallet}</p>
+  <p>${SILVER.pickup} ${SILVER.sell} ${SILVER.fee}</p>
+</div>`;
 
 export const stars = r => {
   const full = Math.round(r);
@@ -247,7 +264,7 @@ export function footer({ mfooter = true } = {}) {
         <li>نشانی: تهران، زعفرانیه، مقدس اردبیلی، نبش خیابان کردوانی، پلاک ۳۷، واحد ۴ · کد پستی ۱۹۸۶۹۳۳۹۱۴</li>
         <li>تلفن‌ها: <a class="link" dir="ltr" href="tel:+982122407790">۰۲۱-۲۲۴۰۷۷۹۰</a> · <a class="link" dir="ltr" href="tel:+982182802980">۰۲۱-۸۲۸۰۲۹۸۰</a> · <a class="link" dir="ltr" href="tel:+982182802981">۰۲۱-۸۲۸۰۲۹۸۱</a> · <a class="link" dir="ltr" href="tel:+982182802982">۰۲۱-۸۲۸۰۲۹۸۲</a> · <a class="link" dir="ltr" href="tel:+982182802983">۰۲۱-۸۲۸۰۲۹۸۳</a> · <a class="link" dir="ltr" href="tel:+982182802984">۰۲۱-۸۲۸۰۲۹۸۴</a></li>
         <li>ایمیل: <a href="mailto:info@2sarsod.com" dir="ltr" class="lat">info@2sarsod.com</a></li>
-        <li>شبکه‌های اجتماعی با نام <span dir="ltr" class="lat">@2sarsod</span>:</li>
+        <li>شبکه‌های اجتماعی ما:</li>
       </ul>
       ${socialLinks('socials--footer')}
     </div>

@@ -1,5 +1,5 @@
 // حساب کاربری خریدار: داشبورد تا امنیت (۱۵ صفحه)
-import { accountShell, subhead, url, img, icon, productCard, emptyState, statCard, badge, stars, pager } from '../lib.mjs';
+import { accountShell, subhead, url, img, icon, productCard, emptyState, statCard, badge, stars, pager, silverBlock, SILVER } from '../lib.mjs';
 import { PRODUCTS, ORDERS, fa, toman, sellerById, productById } from '../data.mjs';
 
 const STYLE = `<style>
@@ -497,6 +497,19 @@ function club() {
       <p class="small muted mt-s">امتیاز و کش‌بک پس از پایان مهلت ۷ روزه‌ی مرجوعی قطعی می‌شود. با لغو یا مرجوعی، امتیاز همان خرید کم و امتیاز خرج‌شده برگردانده می‌شود.</p>
     </div>
   </div>
+  <div class="card mt">
+    <div class="row row--between"><h2 style="font-size:18px">سوت نقره‌ی شما</h2>${badge(fa(2340) + ' سوت، برابر ' + fa(2) + ' گرم نقره و ' + fa(340) + ' سوت', 'orange')}</div>
+    <p class="small muted" style="line-height:2">${SILVER.earn} ${SILVER.rate} ${SILVER.card}</p>
+    <div class="silver-cards">
+      <div class="silver-card"><span>کارت نقره‌ی دوسر سود</span><b>۱ گرم نقره</b><span>در کیف پول نقره‌ی شما</span></div>
+      <div class="silver-card"><span>کارت نقره‌ی دوسر سود</span><b>۱ گرم نقره</b><span>در کیف پول نقره‌ی شما</span></div>
+      <div class="silver-card"><span>سوت‌های در راه کارت بعدی</span><b>${fa(340)} سوت</b><span>از ${fa(1000)} سوت تا کارت یک‌گرمی بعدی</span></div>
+    </div>
+    <div class="prog" role="img" aria-label="۳۴۰ سوت از ۱۰۰۰ سوت کارت نقره‌ی بعدی"><i style="width:34%"></i></div>
+    <p class="small muted" style="line-height:2">${SILVER.pickup} ${SILVER.sell} ${SILVER.fee}</p>
+    <div class="row mt-s"><a class="btn btn--navy" href="${url('account/wallet/')}">کیف پول نقره‌ی من</a>
+    <a class="btn btn--line" href="${url('loyalty/silver/')}">سوت نقره چطور کار می‌کند؟</a></div>
+  </div>
   <h2 class="st">تاریخچه‌ی امتیاز و کش‌بک</h2>
   <div class="tbl-wrap"><table class="tbl ac-tx-table ac-club-table">
     <thead><tr><th>تاریخ</th><th>دلیل</th><th>امتیاز</th><th>کش‌بک کیف پول</th><th>وضعیت</th></tr></thead>
@@ -532,6 +545,22 @@ function wallet() {
           <p class="hint">شارژ از ${toman(10000)} تا ${toman(50000000)} ممکن است و سقف موجودی کیف پول ${toman(100000000)} است.</p></div>
         <button class="btn btn--primary btn--block" type="submit">شارژ از درگاه بانکی</button>
       </form>
+    </div>
+  </div>
+  <div class="card mb">
+    <div class="row row--between"><h2 style="font-size:18px">کیف پول نقره</h2>${badge(fa(2) + ' کارت یک‌گرمی · ' + fa(340) + ' سوت در راه', 'orange')}</div>
+    <p class="small muted" style="line-height:2">${SILVER.wallet} ${SILVER.earn} ${SILVER.rate} ${SILVER.card}</p>
+    <div class="silver-cards">
+      <div class="silver-card"><span>کارت نقره‌ی دوسر سود</span><b>۱ گرم نقره</b><span>در کیف پول نقره‌ی شما</span></div>
+      <div class="silver-card"><span>کارت نقره‌ی دوسر سود</span><b>۱ گرم نقره</b><span>در کیف پول نقره‌ی شما</span></div>
+      <div class="silver-card"><span>سوت‌های در راه کارت بعدی</span><b>${fa(340)} سوت</b><span>از ${fa(1000)} سوت تا کارت یک‌گرمی بعدی</span></div>
+    </div>
+    <p class="small muted" style="line-height:2">${SILVER.pickup} ${SILVER.sell} ${SILVER.fee}</p>
+    <div class="row mt-s">
+      <button class="btn btn--navy" type="button" data-demo-toast="درخواست تحویل فیزیکی کارت نقره از نمایندگی معرفی‌شده ثبت شد.">تحویل فیزیکی کارت نقره</button>
+      <button class="btn btn--line" type="button" data-demo-toast="فروش نقره به پلتفرم با کارمزد ۱۰٪ و نشستن مبلغ در کیف پول انتخاب شد.">فروش نقره، مبلغ در کیف پول بماند (کارمزد ۱۰٪)</button>
+      <button class="btn btn--line" type="button" data-demo-toast="فروش نقره به پلتفرم و گرفتن نقدی مبلغ با کارمزد ۱۵٪ انتخاب شد.">فروش نقره و گرفتن نقدی (کارمزد ۱۵٪)</button>
+      <a class="btn btn--line" href="${url('loyalty/silver/')}">سوت نقره چطور کار می‌کند؟</a>
     </div>
   </div>
   <h2 class="st">تراکنش‌های کیف پول</h2>
@@ -638,7 +667,7 @@ function tickets() {
     <div class="row row--between"><strong style="font-family:Peyda,IRANSansX,Tahoma,sans-serif;color:var(--navy)"><a href="#ticket-thread">${t}</a></strong>${badge(status, kind)}</div>
     <p class="small muted mt-s">شماره‌ی پیگیری: <span class="lat" dir="ltr">${id}</span> · ${when}</p></article>`;
   const body = `${head('تیکت و پشتیبانی', 'پشتیبانی دوسر سود شبانه‌روزی و همه‌ی روزهای هفته پاسخ‌گوی شماست: تلفن، گفت‌وگوی آنلاین و تیکت.')}
-  <div class="alert alert--ok mb"><span>${icon('phone')} <strong>اگر عجله دارید</strong> با <a class="link" href="tel:+982182802984">۰۲۱ ۸۲۸۰ ۲۹۸۴</a> تماس بگیرید؛ هر ساعت از شبانه‌روز پاسخ می‌دهیم.</span></div>
+  <div class="alert alert--ok mb"><span>${icon('phone')} <strong>اگر عجله دارید</strong> با <a class="link" href="tel:+982182802984">۰۲۱۸۲۸۰۲۹۸۰ تا ۸۴</a> تماس بگیرید؛ هر ساعت از شبانه‌روز پاسخ می‌دهیم.</span></div>
   <div class="grid grid--2">
     <div>
       <h2 style="font-size:18px;margin-bottom:14px">تیکت‌های شما</h2>

@@ -62,6 +62,7 @@ export const PAGES = [
   ['faq/', 'پرسش‌های پرتکرار', 'content', '56-faq'],
   ['pricing/', 'شیوه‌ی قیمت‌گذاری', 'content', '57-pricing'],
   ['loyalty/', 'باشگاه مشتریان', 'content', '58-loyalty'],
+  ['loyalty/silver/', 'سوت نقره', 'content', '58b-silver-sot'],
   ['buying-guide/', 'راهنمای خرید', 'content', '59-buying-guide'],
   ['sell/', 'فروشنده شوید', 'content', '60-sell'],
   ['social/', 'سمت اجتماعی دوسر سود', 'content', '61-social'],
