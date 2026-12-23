@@ -1145,3 +1145,9 @@ li>svg,.alert svg,.btn svg,.chip svg,.badge svg{width:18px;height:18px;vertical-
 @media (max-width:760px) and (prefers-reduced-motion:reduce){
   .m-skel{animation:none}
 }
+.social .lat{opacity:.75;font-size:11.5px}
+.silver-block{background:linear-gradient(135deg,#EEF2F7,#F8FAFC);border:1px solid var(--line);border-radius:var(--r-m);padding:20px 22px;line-height:2}
+.silver-block p{margin:0 0 8px}.silver-block p:last-child{margin-bottom:0}
+.silver-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.silver-card{background:linear-gradient(135deg,#DCE4EE,#F4F7FA 55%,#C9D4E2);border:1px solid #B9C7D8;border-radius:14px;padding:16px;color:var(--navy)}
+.silver-card b{font-size:19px;display:block}.silver-card span{font-size:12.5px;color:#46586E}
