@@ -902,8 +902,8 @@ function content() {
       `<div class="row mt"><button class="btn btn--primary" type="button" data-demo-toast="چیدمان صفحه‌ی اصلی در نسخه‌ی بررسی طراحی نمونه ذخیره شد.">ذخیره‌ی چیدمان صفحه‌ی اصلی</button></div>`)}
     ${card('اطلاعات مرکزی تماس و نمادها', 'این اطلاعات در همه‌ی صفحه‌ها و فوتر از همین‌جا خوانده می‌شود تا هیچ‌جا عدد متفاوتی دیده نشود', `
       <form data-demo-form data-toast="اطلاعات مرکزی در نسخه‌ی بررسی طراحی نمونه ذخیره شد.">
-        ${formGrid(field('تلفن پشتیبانی', inp('', '۰۲۱ ۸۲۸۰ ۲۹۸۴')) + field('ایمیل رسمی', inp('', 'info@2sarsod.com', 'dir="ltr" style="text-align:left"')))}
-        ${formGrid(field('شبکه‌های اجتماعی', inp('', '@2sarsod', 'dir="ltr" style="text-align:left"')) + field('شهرهای تحت پوشش ارسال', inp('', 'تهران و اصفهان')))}
+        ${formGrid(field('تلفن پشتیبانی', inp('', '۰۲۱۸۲۸۰۲۹۸۰ تا ۸۴')) + field('ایمیل رسمی', inp('', 'info@2sarsod.com', 'dir="ltr" style="text-align:left"')))}
+        ${formGrid(field('شبکه‌های اجتماعی', inp('', 'اینستاگرام خریداران @2sarsod_shop · اینستاگرام فروشندگان @2sarsod_seller · واتساپ پاسخگو @2sarsod · ایتا و روبیکا و بله @dosarsod · ایکس و یوتیوب @2sarsod · آپارات @2Sarsod')) + field('شهرهای تحت پوشش ارسال', inp('', 'تهران و اصفهان')))}
         ${sw('نمایش نماد اعتماد الکترونیکی در فوتر', 'برای دامنه‌ی 2sarsod.com', true)}
         ${sw('نمایش نشان اتحادیه‌ی کسب‌وکارهای مجازی', 'برای دامنه‌ی 2sarsod.com', true)}
         <button class="btn btn--navy mt" type="submit">ذخیره‌ی اطلاعات مرکزی</button>
