@@ -5,7 +5,7 @@ let R = ''; // پیشوند مسیر نسبی تا ریشه‌ی پروژه، ب
 export const setRoot = r => { R = r; };
 export const root = () => R;
 // شماره‌ی نسخه‌ی دارایی‌ها: هر بار CSS یا JS عوض شد این را بالا ببر تا کش مرورگرها نسخه‌ی تازه بگیرند
-export const ASSET_V = '11';
+export const ASSET_V = '12';
 export const url = p => R + p.replace(/^\//, '');
 export const img = name => R + 'assets/img/' + name;
 
@@ -84,9 +84,12 @@ export const SOCIALS = [
   ['youtube','یوتیوب','https://youtube.com/@2sarsod','@2sarsod'],
   ['aparat','آپارات','https://aparat.com/2Sarsod','@2Sarsod'],
 ];
-export const socialLinks = (cls='') => `<nav class="socials ${cls}" aria-label="شبکه‌های اجتماعی دوسر سود">${SOCIALS.map(([ic,name,href,handle])=> href
-  ? `<a class="social" href="${href}" target="_blank" rel="noopener" aria-label="${name} دوسر سود، ${handle}">${icon(ic)}<span>${name}</span><span class="lat" dir="ltr">${handle}</span></a>`
-  : `<span class="social" aria-label="${name} دوسر سود، ${handle}">${icon(ic)}<span>${name}</span><span class="lat" dir="ltr">${handle}</span></span>`).join('')}</nav>`;
+export const socialLinks = (cls='') => `<nav class="socials ${cls}" aria-label="شبکه‌های اجتماعی دوسر سود">${SOCIALS.map(([ic,name,href,handle])=> {
+  const inner = `<span class="social__ic">${icon(ic)}</span><span class="social__text"><span class="social__name">${name}</span><span class="social__handle lat" dir="ltr">${handle}</span></span>`;
+  return href
+    ? `<a class="social" href="${href}" target="_blank" rel="noopener" aria-label="${name} دوسر سود، ${handle}">${inner}</a>`
+    : `<span class="social" aria-label="${name} دوسر سود، ${handle}">${inner}</span>`;
+}).join('')}</nav>`;
 
 /* سوت نقره: متن ثابت و یکدست در باشگاه، کیف پول و صفحه‌ی سوت نقره */
 export const SILVER = {
@@ -264,9 +267,7 @@ export function footer({ mfooter = true } = {}) {
         <li>نشانی: تهران، زعفرانیه، مقدس اردبیلی، نبش خیابان کردوانی، پلاک ۳۷، واحد ۴ · کد پستی ۱۹۸۶۹۳۳۹۱۴</li>
         <li>تلفن‌ها: <a class="link" dir="ltr" href="tel:+982122407790">۰۲۱-۲۲۴۰۷۷۹۰</a> · <a class="link" dir="ltr" href="tel:+982182802980">۰۲۱-۸۲۸۰۲۹۸۰</a> · <a class="link" dir="ltr" href="tel:+982182802981">۰۲۱-۸۲۸۰۲۹۸۱</a> · <a class="link" dir="ltr" href="tel:+982182802982">۰۲۱-۸۲۸۰۲۹۸۲</a> · <a class="link" dir="ltr" href="tel:+982182802983">۰۲۱-۸۲۸۰۲۹۸۳</a> · <a class="link" dir="ltr" href="tel:+982182802984">۰۲۱-۸۲۸۰۲۹۸۴</a></li>
         <li>ایمیل: <a href="mailto:info@2sarsod.com" dir="ltr" class="lat">info@2sarsod.com</a></li>
-        <li>شبکه‌های اجتماعی ما:</li>
       </ul>
-      ${socialLinks('socials--footer')}
     </div>
     <nav class="footer__col" aria-label="خرید"><h3>خرید</h3>
       <a href="${url('buying-guide/')}">راهنمای خرید</a>
@@ -297,6 +298,10 @@ export function footer({ mfooter = true } = {}) {
       <div class="seal">جای نشان اتحادیه‌ی کسب‌وکارهای مجازی</div>
     </div>
   </div>
+  <div class="wrap footer__socials">
+    <h3>شبکه‌های اجتماعی ما</h3>
+    ${socialLinks('socials--footer')}
+  </div>
   <div class="wrap footer__bottom">
     <p>همه‌ی حقوق برای شرکت «کسب و کار ارزش آفرینی رشد و نوآوری» محفوظ است. این نسخه برای بررسی طراحی است و داده‌های آن نمونه‌اند.</p>
     <p dir="ltr" class="lat">2sarsod.com</p>
@@ -320,6 +325,7 @@ ${mfooter ? `<div class="mfooter">
     <a href="${url('sell/')}">فروشنده شوید</a>
     <a href="${url('track-order/')}">پیگیری سفارش</a>
   </nav>
+  <h3 class="mfooter__social-title">شبکه‌های اجتماعی ما</h3>
   ${socialLinks('socials--mfooter')}
   <div class="mfooter__seals">
     <div class="mfooter__seal">جای نماد اعتماد الکترونیکی</div>

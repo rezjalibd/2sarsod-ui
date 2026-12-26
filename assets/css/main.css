@@ -254,13 +254,30 @@ input[type=range]{width:100%;accent-color:var(--navy);cursor:pointer;height:28px
 .footer__contact a{color:#fff}
 .footer__contact a:hover{text-decoration:underline}
 .socials{display:flex;flex-wrap:wrap;gap:8px}
-.social{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:6px 10px;border:1px solid var(--line);border-radius:20px;color:inherit;background:transparent}
+.social{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;padding:6px 10px;border:1px solid var(--line);border-radius:20px;color:inherit;background:transparent;min-width:0}
 .social .ic{width:17px;height:17px;flex:none}
+.social__ic{display:grid;place-items:center;flex:none}
+.social__text{display:flex;align-items:center;gap:6px;min-width:0}
+.social__name{white-space:nowrap}
 .social:hover{border-color:var(--orange);color:var(--orange)}
-.socials--footer{margin-top:12px}
-.socials--footer .social{border-color:rgba(255,255,255,.35);color:#fff}
-.socials--footer .social:hover{border-color:var(--orange);color:#fff;background:rgba(245,73,39,.18)}
-.socials--mfooter{margin:14px 0 4px}
+/* شبکه‌های اجتماعی فوتر: نوار تمام‌عرض با شبکه‌ی یکدست، نه قرص‌های نابرابر در ستون باریک */
+.footer__socials{border-top:1px solid var(--line-d);padding-top:26px;padding-bottom:30px}
+.footer__socials h3{color:#fff;font-size:16px;margin-bottom:16px}
+.socials--footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.socials--footer .social,.socials--mfooter .social{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.045);color:#fff;min-height:58px}
+.socials--footer .social__ic,.socials--mfooter .social__ic{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.09);color:#fff}
+.socials--footer .social .ic,.socials--mfooter .social .ic{width:19px;height:19px}
+.socials--footer .social__text,.socials--mfooter .social__text{flex-direction:column;align-items:flex-start;gap:1px;line-height:1.55}
+.socials--footer .social__name,.socials--mfooter .social__name{font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-weight:700;font-size:13.5px;color:#fff}
+.socials--footer .social__handle,.socials--mfooter .social__handle{font-size:12px;color:#AFC0D6;opacity:1}
+.socials--footer a.social:hover,.socials--mfooter a.social:hover{border-color:var(--orange);color:#fff;background:rgba(245,73,39,.16)}
+.socials--footer a.social:hover .social__ic,.socials--mfooter a.social:hover .social__ic{background:var(--orange)}
+.socials--mfooter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 4px}
+.socials--mfooter .social{flex-direction:column;justify-content:center;gap:7px;padding:12px 6px 10px;min-height:96px;text-align:center}
+.socials--mfooter .social__ic{width:38px;height:38px}
+.socials--mfooter .social__text{align-items:center;gap:0;line-height:1.5}
+.socials--mfooter .social__name{font-size:11.5px;white-space:normal;text-wrap:balance}
+.socials--mfooter .social__handle{font-size:10.5px;white-space:nowrap}
 .socials--card .social{background:#fff}
 .footer__col{display:flex;flex-direction:column;gap:10px}
 .footer__col h3{color:#fff;font-size:16px;margin-bottom:6px}
@@ -934,6 +951,7 @@ li>svg,.alert svg,.btn svg,.chip svg,.badge svg{width:18px;height:18px;vertical-
   .mfooter__phone{margin-right:auto;font-family:Peyda,IRANSansX,Tahoma,sans-serif;font-weight:700;font-size:14.5px;white-space:nowrap;padding-inline-start:2px}
   .mfooter__links{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin:14px 0 4px}
   .mfooter__links a{display:flex;align-items:center;min-height:44px;color:#DCE4EF;border-bottom:1px solid rgba(255,255,255,.08)}
+  .mfooter__social-title{color:#fff;font-size:15px;margin:20px 0 12px}
   .mfooter__seals{display:flex;gap:10px;margin-top:14px}
   .mfooter__seal{flex:1;border:1.5px dashed rgba(255,255,255,.35);border-radius:12px;padding:12px 10px;
     text-align:center;font-size:11.5px;color:#AFC0D6;line-height:1.8;min-height:56px;display:grid;place-items:center}
@@ -1145,7 +1163,7 @@ li>svg,.alert svg,.btn svg,.chip svg,.badge svg{width:18px;height:18px;vertical-
 @media (max-width:760px) and (prefers-reduced-motion:reduce){
   .m-skel{animation:none}
 }
-.social .lat{opacity:.75;font-size:11.5px}
+.socials--card .lat{opacity:.75;font-size:11.5px}
 .silver-block{background:linear-gradient(135deg,#EEF2F7,#F8FAFC);border:1px solid var(--line);border-radius:var(--r-m);padding:20px 22px;line-height:2}
 .silver-block p{margin:0 0 8px}.silver-block p:last-child{margin-bottom:0}
 .silver-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
