@@ -5,7 +5,7 @@ let R = ''; // پیشوند مسیر نسبی تا ریشه‌ی پروژه، ب
 export const setRoot = r => { R = r; };
 export const root = () => R;
 // شماره‌ی نسخه‌ی دارایی‌ها: هر بار CSS یا JS عوض شد این را بالا ببر تا کش مرورگرها نسخه‌ی تازه بگیرند
-export const ASSET_V = '12';
+export const ASSET_V = '13';
 export const url = p => R + p.replace(/^\//, '');
 export const img = name => R + 'assets/img/' + name;
 
@@ -495,6 +495,27 @@ export function productCard(p) {
     <a class="pc__btn" href="${url('product/')}">${n>1?'مقایسه‌ی فروشنده‌ها':'دیدن کالا'}</a>
   </article>`;
 }
+
+export function recCard(p, reason) {
+  const monthly = Math.round(p.price / 12 / 10000) * 10000;
+  return `<article class="rec-card">
+    <a class="rec-card__img" href="${url('product/')}" aria-label="${p.name}">
+      <img src="${img(p.img)}" alt="${p.name}" loading="lazy">
+      ${p.off ? `<span class="rec-card__off">٪${fa(p.off)}</span>` : ''}
+    </a>
+    <div class="rec-card__body">
+      <span class="rec-card__why">${reason}</span>
+      <h3><a href="${url('product/')}">${p.name}</a></h3>
+      <p class="rec-card__price">${fa(p.price)} <small>تومان</small></p>
+      <p class="rec-card__inst">قسطی ماهی ${fa(monthly)} تومان</p>
+    </div>
+  </article>`;
+}
+export const REC_REASONS = ['شبیه بازدید اخیر شما', 'در دسته‌ی مورد علاقه‌ی شما',
+  'چون این دسته را دیدید', 'پیشنهاد بر اساس سلیقه‌ی شما'];
+export const recGrid = list => `<div class="rec-grid">${list.map((p, i) =>
+  recCard(p, REC_REASONS[i % REC_REASONS.length])).join('')}</div>`;
+
 export const productGrid = list => `<div class="products">${list.map(productCard).join('')}</div>`;
 
 export function shopCard(s) {

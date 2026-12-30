@@ -1,7 +1,7 @@
 // صفحه‌ی اصلی، آرشیو دسته‌بندی و صفحه‌ی کالا (مرجع زبان طراحی)
 import { shell, url, img, icon, eyebrow, productGrid, productCard, crumbs, filters, sortBar, pager, stars, badge } from '../lib.mjs';
 import { CATS, PRODUCTS, POSTS, fa, toman, sellerById, productById } from '../data.mjs';
-import { postCard } from '../lib.mjs';
+import { postCard, recGrid } from '../lib.mjs';
 
 function home() {
   const featured = [PRODUCTS[0], PRODUCTS[1], PRODUCTS[3], PRODUCTS[2], PRODUCTS[4], PRODUCTS[5], PRODUCTS[6], PRODUCTS[7]];
@@ -151,10 +151,12 @@ function home() {
   </ul>
 </div></section>
 
-<section class="sec" aria-labelledby="bl-h"><div class="wrap">
-  <div class="sec__head"><h2 id="bl-h">مجله‌ی دوسر سود</h2>
-    <a class="link" href="${url('blog/')}">همه‌ی مقاله‌ها</a></div>
-  <div class="grid grid--3">${POSTS.slice(0,3).map(postCard).join('')}</div>
+<section class="sec rec-sec" aria-labelledby="rec-h"><div class="wrap">
+  <div class="sec__head"><div><h2 id="rec-h">پیشنهاد دوسر سود برای شما</h2>
+    <p class="rec-sec__sub">بر اساس آخرین بازدیدهای شما</p></div>
+    <a class="link" href="${url('bestsellers/')}">دیدن پیشنهادهای بیشتر</a></div>
+  ${recGrid([PRODUCTS[8], PRODUCTS[3], PRODUCTS[12], PRODUCTS[0], PRODUCTS[15], PRODUCTS[5], PRODUCTS[1], PRODUCTS[7]])}
+  <p class="rec-sec__note">سابقه‌ی بازدیدی ندارید؟ در این حالت پرفروش‌های این هفته را این‌جا می‌بینید.</p>
 </div></section>
 
 <section class="story" aria-labelledby="st-h"><div class="wrap story__in">
