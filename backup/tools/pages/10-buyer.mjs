@@ -1,6 +1,6 @@
 // صفحه‌های خریدار دوسر سود: آرشیوها، آریس، جهیزیه، سبد و تسویه، ورود، مجله و لندینگ‌ها
 import { shell, url, img, icon, eyebrow, crumbs, productCard, productGrid,
-  shopCard, brandCard, postCard, pager, filters, sortBar, emptyState, statCard, badge, stars, sheet } from '../lib.mjs';
+  shopCard, brandCard, postCard, recGrid, pager, filters, sortBar, emptyState, statCard, badge, stars, sheet } from '../lib.mjs';
 import { CATS, BRANDS, SELLERS, PRODUCTS, POSTS, ORDERS, fa, toman, sellerById, productById, catBySlug } from '../data.mjs';
 /* خانه، دسته‌بندی و کالا در 00-reference.mjs هستند و آن فایل مال این گروه نیست؛
    نسخه‌ی موبایل آن سه صفحه پایین همین فایل، روی خروجی همان قالب‌ها سوار می‌شود
@@ -1833,9 +1833,10 @@ function mobileHome() {
       </ul>
     </section>
 
-    <section class="b-mhome__sec" aria-labelledby="b-blog-h">
-      <div class="m-sec"><h2 id="b-blog-h">مجله‌ی دوسر سود</h2><a href="${url('blog/')}">مشاهده‌ی همه</a></div>
-      <div class="m-rail m-rail--wide b-post-rail">${POSTS.slice(0, 4).map(postCard).join('')}</div>
+    <section class="b-mhome__sec" aria-labelledby="b-rec-h">
+      <div class="m-sec"><h2 id="b-rec-h">پیشنهاد دوسر سود برای شما</h2><a href="${url('bestsellers/')}">مشاهده‌ی همه</a></div>
+      <p class="rec-sec__sub rec-sec__sub--m">بر اساس آخرین بازدیدهای شما</p>
+      ${recGrid([PRODUCTS[8], PRODUCTS[3], PRODUCTS[12], PRODUCTS[0], PRODUCTS[15], PRODUCTS[5], PRODUCTS[1], PRODUCTS[7]])}
     </section>
 
     <section class="b-mhome__sec b-mhome__end" aria-label="درباره‌ی دوسر سود">
